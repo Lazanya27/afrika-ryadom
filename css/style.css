@@ -58,6 +58,7 @@ h2 { font-size: clamp(30px, 3.6vw, 52px); line-height: 1.06; }
 }
 .subscribe__row input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 .subscribe__row .btn { min-height: 54px; }
+.subscribe__legal { margin-top: 10px; font-size: 12px; line-height: 1.45; color: var(--taupe); }
 .subscribe__ok { margin-top: 14px; font: 600 16px/1.4 var(--font-head); color: var(--accent); }
 
 /* Африка из картинок (первый экран, только компьютер) */
@@ -116,6 +117,28 @@ h2 { font-size: clamp(30px, 3.6vw, 52px); line-height: 1.06; }
 .country { fill: var(--land); stroke: var(--black); stroke-width: .6; cursor: pointer; transition: fill .2s ease; outline: none; }
 .country.has-info { fill: var(--ochre); }
 .country:hover, .country:focus-visible, .country.is-active { fill: var(--accent); }
+/* режим фильтра: неподходящие страны гаснут, подходящие — цветом темы */
+.is-filtering .country { fill: #3a2f28; stroke: var(--black); }
+.is-filtering .country.is-match { fill: var(--c); }
+.is-filtering .country:hover, .is-filtering .country:focus-visible { filter: brightness(1.18); stroke: #F4F1EA; stroke-width: 1.4; }
+.is-filtering .country.is-active { stroke: #F4F1EA; stroke-width: 2; }
+
+.map-filters { margin-top: clamp(22px, 3vw, 32px); }
+.map-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.map-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 16px 0 12px; border-radius: 99px; border: 2px solid rgba(244, 241, 234, .25); background: transparent; color: #F4F1EA; font: 600 14px/1 var(--font-head); cursor: pointer; transition: background .2s, border-color .2s, color .2s; }
+.map-chip i { width: 12px; height: 12px; border-radius: 50%; background: var(--c); flex: none; box-shadow: 0 0 0 2px rgba(0,0,0,.25); }
+.map-chip:hover { border-color: var(--c); }
+.map-chip[aria-pressed="true"] { background: var(--c); border-color: var(--c); color: var(--black); }
+.map-chip[aria-pressed="true"] i { background: var(--black); box-shadow: none; }
+.map-chip:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.map-filters__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin-top: 14px; }
+.map-count { font: 600 14px/1.4 var(--font-head); color: var(--pebble); }
+.map-reset { min-height: 40px; padding: 0 18px; border-radius: 99px; border: 2px solid #F4F1EA; background: transparent; color: #F4F1EA; font: 700 14px/1 var(--font-head); cursor: pointer; }
+.map-reset:hover:not(:disabled) { background: #F4F1EA; color: var(--black); }
+.map-reset:disabled { opacity: .35; cursor: default; }
+.map-themes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.map-themes span { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 99px; background: rgba(244, 241, 234, .08); font: 600 12px/1 var(--font-head); color: #F4F1EA; }
+.map-themes i { width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
 
 .map-tip {
   position: absolute; pointer-events: none; z-index: 3;
@@ -167,6 +190,19 @@ h2 { font-size: clamp(30px, 3.6vw, 52px); line-height: 1.06; }
   .art-feature__img { max-width: 260px; order: -1; }
   .art-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+/* ---------- Юридические страницы ---------- */
+.legal { padding-top: clamp(40px, 6vw, 72px); }
+.legal .wide { max-width: 760px; }
+.legal h1 { font-size: clamp(28px, 4vw, 44px); line-height: 1.1; }
+.legal__date { margin-top: 10px; color: var(--taupe); font-size: 14px; }
+.legal h2 { font-size: clamp(19px, 2vw, 23px); line-height: 1.25; margin: 34px 0 10px; }
+.legal p, .legal li { font-size: 16px; line-height: 1.6; }
+.legal p + p { margin-top: 10px; }
+.legal ul { margin: 8px 0 0 1.2em; display: grid; gap: 6px; }
+.legal a { color: var(--black); text-decoration-color: var(--accent); text-underline-offset: 3px; }
+.legal .fill { background: #fff3c4; padding: 0 4px; border-radius: 3px; }
+.legal__note { margin-top: 28px; padding: 14px 16px; border-left: 3px solid var(--accent); background: #fff; font-size: 14px !important; }
 
 /* ---------- Страницы-заглушки (магазин, о проекте, контакты) ---------- */
 .stub { min-height: 62vh; display: flex; align-items: center; }

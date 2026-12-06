@@ -14,8 +14,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Unbounded:wght@400;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/layout.css?v=202612061916">
-  <link rel="stylesheet" href="css/style.css?v=202612061916">
+  <link rel="stylesheet" href="css/layout.css?v=202612062025">
+  <link rel="stylesheet" href="css/style.css?v=202612062025">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -76,6 +76,7 @@
             <button type="submit" class="btn btn--accent">Подписаться</button>
           </div>
           <p class="subscribe__ok" aria-live="polite"></p>
+          <p class="subscribe__legal">Нажимая «Подписаться», вы соглашаетесь с&nbsp;<a href="privacy.html">политикой конфиденциальности</a> и&nbsp;даёте <a href="consent.html">согласие на&nbsp;рассылку</a>.</p>
         </form>
       </div>
 
@@ -104,7 +105,7 @@
               <span>Фото: Килиманджаро, саванна, Занзибар</span>
             </div>
             <p class="card__text">Выберем страну и посмотрим, что в ней интересного</p>
-            <a href="guides.html#ready" class="btn btn--gold">Купить чек-лист</a>
+            <a href="#map" class="btn btn--gold">Выбрать страну</a>
           </article>
 
           <article class="card reveal">
@@ -118,12 +119,12 @@
           </article>
 
           <article class="card reveal">
-            <p class="card__tag">Интерьер</p>
+            <p class="card__tag">Арт-объекты</p>
             <div class="ph ph--interior" role="img" aria-label="Заглушка: фигуры и книга">
               <span>Фото: статуэтки в бисере и альбом African Arts</span>
             </div>
-            <p class="card__text">Развиртуализируемся и присмотрим что-то в интерьер</p>
-            <a href="shop.html" class="btn btn--gold">Примерить к интерьеру</a>
+            <p class="card__text">Развиртуализируемся и выберем что-то для домашней коллекции</p>
+            <a href="shop.html" class="btn btn--gold">Смотреть арт-объекты</a>
           </article>
         </div>
       </div>
@@ -134,7 +135,15 @@
       <div class="wide">
         <p class="lbl">Карта</p>
         <h2 class="reveal">Выберите страну</h2>
-        <p class="sub reveal">Наведите курсор или нажмите на страну. Цветом охры отмечены страны, о которых уже есть материалы.</p>
+        <p class="sub reveal">Отметьте, что вам интересно, — страны подсветятся цветом темы. Можно выбрать несколько тем сразу. Нажмите на страну, чтобы узнать, что в ней есть.</p>
+
+        <div class="map-filters reveal" role="group" aria-label="Темы путешествия">
+          <div class="map-chips" id="mapChips"></div>
+          <div class="map-filters__row">
+            <p class="map-count" id="mapCount" aria-live="polite">Выберите одну или несколько тем</p>
+            <button type="button" class="map-reset" id="mapReset" disabled>Сбросить</button>
+          </div>
+        </div>
 
         <div class="map-grid">
           <div class="map-wrap reveal" id="mapWrap">
@@ -147,10 +156,7 @@
             <p class="map-card__name" id="mapName">54 страны</p>
             <p class="map-card__text" id="mapText">Гайды уже есть по Танзании с Занзибаром, Марокко и Египту. Остальные страны добавим следом — подпишитесь, чтобы узнать первыми.</p>
             <a class="btn btn--gold" id="mapLink" href="guides.html#builder">Собрать свой гайд</a>
-            <div class="map-legend">
-              <span><i style="background:var(--ochre)"></i>Есть материалы</span>
-              <span><i style="background:var(--land)"></i>Скоро</span>
-            </div>
+            <div class="map-legend" id="mapLegend"></div>
           </div>
         </div>
       </div>
@@ -194,6 +200,7 @@
           <button type="submit">Подписаться</button>
         </div>
         <p class="news__msg" id="newsMsg" aria-live="polite">Конверт уже ждёт — осталось вписать адрес.</p>
+        <p class="news__legal">Нажимая «Подписаться», вы соглашаетесь с&nbsp;<a href="privacy.html">политикой конфиденциальности</a> и&nbsp;даёте <a href="consent.html">согласие на&nbsp;получение рассылки</a>.</p>
       </form>
 
       <div class="news__done" id="newsDone" hidden>
@@ -240,16 +247,22 @@
         <p class="footer__share-msg" data-share-msg aria-live="polite"></p>
       </div>
     </div>
-    <p class="footer__copy">Автор — Анна Блинова · Декабрь 2026</p>
+    <div class="footer__legal">
+      <p class="footer__copy-text">Автор — Анна Блинова · Декабрь 2026</p>
+      <nav class="footer__docs" aria-label="Документы">
+        <a href="privacy.html">Политика конфиденциальности</a>
+        <a href="consent.html">Согласие на получение рассылок</a>
+      </nav>
+    </div>
   </footer>
 
   <!-- Библиотеки для карты (только на главной) -->
   <script src="https://cdn.jsdelivr.net/npm/d3-array@3"></script>
   <script src="https://cdn.jsdelivr.net/npm/d3-geo@3"></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
-  <script src="js/main.js?v=202612061916"></script>
-  <script src="js/collage.js?v=202612061916"></script>
-  <script src="js/cursor.js?v=202612061916"></script>
-  <script src="js/map.js?v=202612061916"></script>
+  <script src="js/main.js?v=202612062025"></script>
+  <script src="js/collage.js?v=202612062025"></script>
+  <script src="js/cursor.js?v=202612062025"></script>
+  <script src="js/map.js?v=202612062025"></script>
 </body>
 </html>

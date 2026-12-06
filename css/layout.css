@@ -150,7 +150,12 @@
 .social:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 .footer a { text-decoration: none; overflow-wrap: anywhere; }
 .footer__nav a:hover { color: var(--bg); }
-.footer__copy { max-width: var(--wide); margin: 44px auto 0; padding-top: 20px; border-top: 1px solid rgba(185, 169, 154, .25); font-size: 14px; }
+.footer__legal { max-width: var(--wide); margin: 44px auto 0; padding-top: 20px; border-top: 1px solid rgba(185, 169, 154, .25); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 28px; font-size: 14px; }
+.footer__docs { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.footer__docs a { text-decoration: underline; text-decoration-color: rgba(185, 169, 154, .5); text-underline-offset: 3px; }
+.footer__docs a:hover { color: var(--bg); text-decoration-color: var(--accent); }
+.news__legal { margin-top: 8px; font-size: 12px; line-height: 1.45; color: var(--taupe); }
+.news__legal a, .subscribe__legal a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 
 
 /* ---------- Кнопка «Назад» (на всех страницах, кроме главной) ---------- */

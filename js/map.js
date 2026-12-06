@@ -10,6 +10,23 @@
   var tip = document.getElementById('mapTip');
   var nameEl = document.getElementById('mapName');
   var textEl = document.getElementById('mapText');
+
+  /* Темы путешествия: цвет и страны, где это есть (коды ISO). Добавлять страны — сюда */
+  var THEMES = [
+    { id: 'safari',   name: 'Сафари',                 c: '#FFC81F', ids: ['834','404','710','072','516','894','716','800','646','454'] },
+    { id: 'beach',    name: 'Пляжи и океан',          c: '#3FC1C9', ids: ['834','404','508','450','818','788','504','686'] },
+    { id: 'desert',   name: 'Пустыня',                c: '#E8A86B', ids: ['504','818','516','788','012','478'] },
+    { id: 'mountain', name: 'Горы и треккинг',        c: '#7DBE6A', ids: ['834','504','404','800','231','426','710'] },
+    { id: 'history',  name: 'Древняя история',        c: '#B8A2FF', ids: ['818','231','729','788','716','504'] },
+    { id: 'masks',    name: 'Маски и традиционное искусство', c: '#FF7A45', ids: ['266','384','466','180','120','566','854','204'] },
+    { id: 'modern',   name: 'Современное искусство',  c: '#5B8CFF', ids: ['686','566','710','504','288','404'] },
+    { id: 'fashion',  name: 'Неделя моды',            c: '#FF9ED2', ids: ['566','710','686','288','404','231'] },
+    { id: 'music',    name: 'Музыкальный фестиваль',  c: '#F4F1EA', ids: ['504','834','454','686','710','566','288','404','508'] }
+  ];
+  var MULTI = '#FF1F8F';
+  var selected = [];
+  function themesOf(id) { return THEMES.filter(function (t) { return t.ids.indexOf(id) > -1; }); }
+
   var linkEl = document.getElementById('mapLink');
 
   /* Страны Африки: код ISO → название по-русски */
@@ -40,6 +57,45 @@
     link: '#subscribe', cta: 'Подписаться на обновления'
   };
 
+  var chips = document.getElementById('mapChips');
+  var countEl = document.getElementById('mapCount');
+  var resetBtn = document.getElementById('mapReset');
+  var legend = document.getElementById('mapLegend');
+  THEMES.forEach(function (t) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'map-chip'; b.setAttribute('aria-pressed', 'false'); b.dataset.theme = t.id;
+    b.style.setProperty('--c', t.c);
+    b.innerHTML = '<i aria-hidden="true"></i>';
+    b.appendChild(document.createTextNode(t.name));
+    chips.appendChild(b);
+  });
+  function word(n) { var a = n % 10, b = n % 100; return a === 1 && b !== 11 ? 'страна' : a >= 2 && a <= 4 && (b < 12 || b > 14) ? 'страны' : 'стран'; }
+  function applyFilter() {
+    chips.querySelectorAll('.map-chip').forEach(function (b) { b.setAttribute('aria-pressed', selected.indexOf(b.dataset.theme) > -1 ? 'true' : 'false'); });
+    resetBtn.disabled = !selected.length;
+    var n = window.__mapApply ? window.__mapApply() : null;
+    if (!selected.length) countEl.textContent = 'Выберите одну или несколько тем';
+    else if (n === null) countEl.textContent = 'Выбрано тем: ' + selected.length;
+    else countEl.textContent = n ? 'Подходит ' + n + ' ' + word(n) : 'Таких стран пока нет';
+    var sel = THEMES.filter(function (t) { return selected.indexOf(t.id) > -1; });
+    legend.innerHTML = '';
+    var items = sel.length
+      ? sel.map(function (t) { return [t.c, t.name]; }).concat(sel.length > 1 ? [[MULTI, 'Несколько тем сразу']] : [])
+      : [['var(--ochre)', 'Есть гайды и чек-листы'], ['var(--land)', 'Скоро']];
+    items.forEach(function (it) {
+      var s = document.createElement('span'), i = document.createElement('i');
+      i.style.background = it[0]; s.appendChild(i); s.appendChild(document.createTextNode(it[1])); legend.appendChild(s);
+    });
+  }
+  chips.addEventListener('click', function (e) {
+    var b = e.target.closest('.map-chip'); if (!b) return;
+    var id = b.dataset.theme, k = selected.indexOf(id);
+    if (k > -1) selected.splice(k, 1); else selected.push(id);
+    applyFilter();
+  });
+  resetBtn.addEventListener('click', function () { selected = []; applyFilter(); });
+  applyFilter();
+
   function fail() { status.textContent = 'Карта не загрузилась. Обновите страницу.'; }
 
   if (!window.d3 || !d3.geoPath || !window.topojson) { fail(); return; }
@@ -60,6 +116,7 @@
     var path = d3.geoPath(projection);
     var NS = 'http://www.w3.org/2000/svg';
     var active = null;
+    var els = [];
 
     africa.forEach(function (f) {
       var name = nameOf(f);
@@ -70,18 +127,20 @@
       el.setAttribute('role', 'button');
       el.setAttribute('aria-label', name);
 
-      el.addEventListener('pointermove', function (e) { showTip(name, e); });
+      el.addEventListener('pointermove', function (e) { showTip(tipText(f.id, name), e); });
       el.addEventListener('pointerleave', hideTip);
       el.addEventListener('pointerup', function (e) { if (e.pointerType !== 'mouse') setTimeout(hideTip, 900); });
       el.addEventListener('focus', function () {
         var b = el.getBBox(), box = svg.getBoundingClientRect(), k = box.width / 600;
-        placeTip(name, (b.x + b.width / 2) * k, b.y * k);
+        placeTip(tipText(f.id, name), (b.x + b.width / 2) * k, b.y * k);
       });
       el.addEventListener('blur', hideTip);
       el.addEventListener('click', function () { select(el, f.id, name); });
       el.addEventListener('keydown', function (e) {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(el, f.id, name); }
       });
+      el._id = f.id; el._name = name;
+      els.push(el);
       svg.appendChild(el);
     });
     status.hidden = true;
@@ -91,13 +150,41 @@
       active = el;
       el.classList.add('is-active');
       var info = INFO[id] || SOON;
+      var th = themesOf(id);
       nameEl.textContent = name;
       textEl.textContent = info.text;
       linkEl.textContent = info.cta;
       linkEl.setAttribute('href', info.link);
+      var box = document.getElementById('mapThemes');
+      if (!box) { box = document.createElement('div'); box.id = 'mapThemes'; box.className = 'map-themes'; textEl.parentNode.insertBefore(box, textEl.nextSibling); }
+      box.innerHTML = '';
+      th.forEach(function (t) {
+        var s = document.createElement('span'); s.style.setProperty('--c', t.c);
+        var i = document.createElement('i'); s.appendChild(i); s.appendChild(document.createTextNode(t.name)); box.appendChild(s);
+      });
+      box.hidden = !th.length;
     }
+
+    window.__mapApply = function () {
+      var sel = THEMES.filter(function (t) { return selected.indexOf(t.id) > -1; });
+      svg.parentNode.classList.toggle('is-filtering', sel.length > 0);
+      var n = 0;
+      els.forEach(function (el) {
+        var hit = sel.filter(function (t) { return t.ids.indexOf(el._id) > -1; });
+        el.classList.toggle('is-match', hit.length > 0);
+        if (hit.length) { n++; el.style.setProperty('--c', hit.length > 1 ? MULTI : hit[0].c); }
+        else el.style.removeProperty('--c');
+        el.setAttribute('aria-label', el._name + (hit.length ? ': ' + hit.map(function (t) { return t.name; }).join(', ') : ''));
+      });
+      return n;
+    };
+    applyFilter();
   }
 
+  function tipText(id, name) {
+    var hit = THEMES.filter(function (t) { return selected.indexOf(t.id) > -1 && t.ids.indexOf(id) > -1; });
+    return hit.length ? name + ' — ' + hit.map(function (t) { return t.name.toLowerCase(); }).join(', ') : name;
+  }
   function showTip(name, e) {
     var r = wrap.getBoundingClientRect();
     placeTip(name, e.clientX - r.left, e.clientY - r.top);
