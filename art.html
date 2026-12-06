@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Искусство — Африка рядом</title>
+  <meta name="description" content="Традиционное и современное искусство Африки и виртуальная галерея: маски, скульптура, художники и выставки.">
+  <meta property="og:title" content="Искусство — Африка рядом">
+  <meta property="og:description" content="Традиционное и современное искусство Африки и виртуальная галерея: маски, скульптура, художники и выставки.">
+  <meta property="og:image" content="https://lazanya27.github.io/afrika-ryadom/img/hero_og.jpg">
+  <meta property="og:url" content="https://lazanya27.github.io/afrika-ryadom/art.html">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23FF1F8F%22/%3E%3Ctext x=%2232%22 y=%2246%22 text-anchor=%22middle%22 font-family=%22Arial,Helvetica,sans-serif%22 font-size=%2242%22 font-weight=%22700%22 fill=%22%23FFF8E7%22%3E%D0%90%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Unbounded:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/layout.css?v=202612061916">
+  <link rel="stylesheet" href="css/style.css?v=202612061916">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+  <!-- ===== ХЕДЕР (общий для всех страниц) ===== -->
+  <header class="bar">
+    <div class="bar__in">
+      <a class="logo" href="index.html"><img class="logo__img" src="img/logo.webp" alt="" width="50" height="32"><b class="logo__text">Африка <span>рядом</span></b></a>
+
+      <nav class="nav" id="nav" aria-label="Разделы сайта">
+        <a href="guides.html">Путешествия</a>
+        <div class="nav__drop is-current" data-section="art">
+          <button class="nav__drop-btn" type="button" aria-expanded="false">Искусство ▾</button>
+          <div class="nav__drop-list">
+            <a href="art.html#traditional">Традиционное</a>
+            <a href="art.html#modern">Современное</a>
+            <a href="art.html#gallery">Виртуальная галерея</a>
+          </div>
+        </div>
+        <div class="nav__drop" data-section="shop">
+          <button class="nav__drop-btn" type="button" aria-expanded="false">Магазин ▾</button>
+          <div class="nav__drop-list">
+            <a href="guides.html#ready">Чек-листы</a>
+            <a href="guides.html#builder">Гайды</a>
+            <a href="shop.html">Арт-объекты</a>
+          </div>
+        </div>
+        <a href="about.html">О проекте</a>
+        <a href="contacts.html">Контакты</a>
+      </nav>
+
+
+
+      <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Меню"><i aria-hidden="true"></i><span class="burger__txt">Меню</span></button>
+
+      <!-- Корзина: всегда в правом верхнем углу -->
+      <a href="guides.html#cart" class="cart" aria-label="Корзина: товаров нет" data-cart-link>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20.5" r="1.4" fill="currentColor"/><circle cx="17" cy="20.5" r="1.4" fill="currentColor"/></svg>
+        <span class="cart__count" data-cart-count hidden>0</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="art-hero">
+      <div class="wide reveal">
+        <p class="lbl">Искусство</p>
+        <h1>Искусство Африки&nbsp;— от&nbsp;масок до&nbsp;современных художников</h1>
+        <p class="sub">Рассказываем о&nbsp;традиционном и&nbsp;современном искусстве без клише: кто, зачем и&nbsp;для кого это сделал — и&nbsp;как это смотреть.</p>
+        <nav class="art-tabs" aria-label="Разделы искусства">
+          <a href="#traditional">Традиционное</a>
+          <a href="#modern">Современное</a>
+          <a href="#gallery">Виртуальная галерея</a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="art-sec" id="traditional">
+      <div class="wide">
+        <p class="lbl">Традиционное искусство</p>
+        <h2 class="reveal">Маски, скульптура, ритуальные предметы</h2>
+        <p class="sub reveal">Вещи, которые веками работали в&nbsp;обрядах, а&nbsp;потом оказались в&nbsp;музеях и&nbsp;на&nbsp;аукционах. Учимся отличать древность от&nbsp;сувенира и&nbsp;видеть в&nbsp;маске не&nbsp;экзотику, а&nbsp;смысл.</p>
+        <a class="art-feature reveal" href="masks.html">
+          <div class="art-feature__text">
+            <span class="art-feature__tag">Спецпроект</span>
+            <h3>Если бы африканские маски <em>заговорили…</em></h3>
+            <p>Артефакт за&nbsp;$100&nbsp;000 или сувенир за&nbsp;$100? Лонгрид о&nbsp;том, как понимать непонятное искусство, — или судебно-медицинская экспертиза против древности.</p>
+            <span class="art-feature__go">Читать спецпроект <i aria-hidden="true">→</i></span>
+          </div>
+          <img class="art-feature__img" src="img/mask-punu.jpg" alt="Белая маска пуну из Габона" width="770" height="813" loading="lazy">
+        </a>
+      </div>
+    </section>
+
+    <section class="art-sec art-sec--alt" id="modern">
+      <div class="wide">
+        <p class="lbl">Современное искусство</p>
+        <h2 class="reveal">Художники, которые говорят своим языком</h2>
+        <p class="sub reveal">Современные авторы из&nbsp;Африки и&nbsp;те, на&nbsp;кого повлияло африканское искусство, — от&nbsp;Баския до&nbsp;сенегальских художников из&nbsp;Дакара. Истории, работы и&nbsp;выставки, на&nbsp;которые стоит сходить.</p>
+        <div class="art-soon reveal">
+          <p><b>Скоро:</b> первые истории художников. Подпишитесь, чтобы не&nbsp;пропустить.</p>
+          <a class="btn btn--gold" href="#news">Подписаться на рассылку</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="art-sec" id="gallery">
+      <div class="wide">
+        <p class="lbl">Виртуальная галерея</p>
+        <h2 class="reveal">Выставка, которую можно обойти с&nbsp;телефона</h2>
+        <p class="sub reveal">Виртуальная экспозиция о&nbsp;связи традиционного и&nbsp;современного искусства: маски рядом с&nbsp;картинами, которые они вдохновили.</p>
+        <div class="art-wall reveal" aria-hidden="true">
+          <img src="img/tiles/t10.webp" alt=""><img src="img/tiles/t42.webp" alt=""><img src="img/tiles/t36.webp" alt=""><img src="img/tiles/t38.webp" alt=""><img src="img/tiles/t02.webp" alt=""><img src="img/tiles/t39.webp" alt="">
+        </div>
+        <div class="art-soon reveal">
+          <p><b>Открытие скоро.</b> Пока можно пройтись по&nbsp;спецпроекту про маски.</p>
+          <a class="btn btn--gold" href="masks.html">К экспозиции</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== ПОДВАЛ (общий для всех страниц) ===== -->
+  <footer class="footer">
+    <section class="news" id="news" aria-labelledby="newsTitle">
+      <div class="news__art" aria-hidden="true">
+        <svg class="env" viewBox="0 0 120 100">
+          <rect class="env__back" x="10" y="40" width="100" height="56" rx="5"/>
+          <g class="env__letter">
+            <rect x="20" y="22" width="80" height="58" rx="3" fill="#FFF8E7"/>
+            <path d="M30 38h34M30 49h52M30 60h40" stroke="#E2B977" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="86" cy="36" r="7" fill="#FFC81F"/>
+          </g>
+          <path class="env__front" d="M10 44 L60 72 L110 44 V91 a5 5 0 0 1 -5 5 H15 a5 5 0 0 1 -5 -5Z"/>
+          <path class="env__flap" d="M10 45 Q10 40 15 40 H105 Q110 40 110 45 L60 74Z"/>
+          <g class="env__seal"><circle cx="60" cy="70" r="11" fill="#100D0B"/><path d="M55 70l4 4 7-8" fill="none" stroke="#FFC81F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+        </svg>
+      </div>
+
+      <div class="news__text">
+        <p class="news__kicker">Рассылка</p>
+        <h2 class="news__title" id="newsTitle">Африка рядом&nbsp;— в&nbsp;вашем почтовом ящике</h2>
+        <p class="news__lead">Раз в&nbsp;месяц — новые гайды, истории масок и&nbsp;выставки, на&nbsp;которые стоит сходить. Без спама: только то, что хочется прочитать за&nbsp;чашкой чая.</p>
+      </div>
+
+      <form class="news__form" id="newsForm" novalidate>
+        <fieldset class="news__topics">
+          <legend>О чём вам писать?</legend>
+          <label><input type="checkbox" name="topic" value="travel" checked><span>Путешествия</span></label>
+          <label><input type="checkbox" name="topic" value="art" checked><span>Искусство</span></label>
+          <label><input type="checkbox" name="topic" value="exhibitions"><span>Выставки</span></label>
+        </fieldset>
+        <div class="news__row">
+          <label class="sr" for="newsEmail">Электронная почта</label>
+          <input id="newsEmail" name="email" type="email" placeholder="ваша@почта.ru" autocomplete="email" required>
+          <button type="submit">Подписаться</button>
+        </div>
+        <p class="news__msg" id="newsMsg" aria-live="polite">Конверт уже ждёт — осталось вписать адрес.</p>
+      </form>
+
+      <div class="news__done" id="newsDone" hidden>
+        <p class="news__done-title">Письмо уже в пути!</p>
+        <p class="news__done-text" id="newsDoneText">Первое письмо прилетит, как только выйдет новый гайд.</p>
+        <button type="button" class="news__again" id="newsAgain">Подписать друга</button>
+      </div>
+    </section>
+
+    <div class="footer__in">
+      <div class="footer__brand">
+        <a class="logo" href="index.html">Африка <span>рядом</span></a>
+        <p class="footer__claim">Проект о знакомстве с другими культурами через искусство и путешествия</p>
+      </div>
+      <nav class="footer__nav" aria-label="Меню в подвале">
+        <a href="guides.html">Путешествия</a>
+        <a href="masks.html">Искусство</a>
+        <a href="guides.html#ready">Чек-листы</a>
+        <a href="guides.html#builder">Гайды</a>
+        <a href="shop.html">Арт-объекты</a>
+        <a href="about.html">О проекте</a>
+        <a href="contacts.html">Контакты</a>
+      </nav>
+      <div class="footer__social">
+        <p class="footer__social-title">Стать ближе в социальных сетях</p>
+        <div class="footer__icons">
+          <a class="social" href="https://t.me/africanearby" target="_blank" rel="noopener" aria-label="Telegram-канал «Африка рядом»">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 4.2 3.5 10.8c-1 .4-1 1.6 0 1.9l4.3 1.4 1.7 5.3c.2.7 1.1.9 1.6.4l2.4-2.3 4.4 3.3c.6.5 1.5.1 1.7-.6l2.8-13.1c.2-1-.8-1.9-1.8-1.5Zm-3.3 4.1-7.6 6.9-.3 3-1.3-4.2 8.7-5.9c.4-.3.8.1.5.2Z" fill="currentColor"/></svg>
+          </a>
+        </div>
+        <p class="footer__social-title footer__share-title">Поделиться страницей</p>
+        <div class="footer__icons" data-share>
+          <a class="share" data-net="tg" href="https://t.me/share/url" target="_blank" rel="noopener" aria-label="Поделиться в Telegram" title="Telegram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 4.2 3.5 10.8c-1 .4-1 1.6 0 1.9l4.3 1.4 1.7 5.3c.2.7 1.1.9 1.6.4l2.4-2.3 4.4 3.3c.6.5 1.5.1 1.7-.6l2.8-13.1c.2-1-.8-1.9-1.8-1.5Zm-3.3 4.1-7.6 6.9-.3 3-1.3-4.2 8.7-5.9c.4-.3.8.1.5.2Z" fill="currentColor"/></svg>
+          </a>
+          <a class="share" data-net="vk" href="https://vk.com/share.php" target="_blank" rel="noopener" aria-label="Поделиться во ВКонтакте" title="ВКонтакте"><b>VK</b></a>
+          <a class="share" data-net="pin" href="https://pinterest.com/pin/create/button/" target="_blank" rel="noopener" aria-label="Сохранить в Pinterest" title="Pinterest">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.3 2C6.8 2 4 5.9 4 9.2c0 2 .8 3.7 2.4 4.4.3.1.5 0 .6-.3l.2-.9c.1-.3 0-.4-.2-.7-.5-.6-.8-1.3-.8-2.4 0-3.1 2.3-5.8 6-5.8 3.3 0 5.1 2 5.1 4.7 0 3.5-1.6 6.5-3.9 6.5-1.3 0-2.2-1-1.9-2.3.4-1.5 1.1-3.2 1.1-4.3 0-1-.5-1.8-1.6-1.8-1.3 0-2.3 1.3-2.3 3.1 0 1.1.4 1.9.4 1.9l-1.5 6.5c-.4 1.9-.1 4.3 0 4.5 0 .1.2.2.3.1.1-.1 1.4-1.8 1.9-3.5l.7-2.9c.4.7 1.4 1.3 2.6 1.3 3.4 0 5.7-3.1 5.7-7.3C20.4 5.2 17.3 2 12.3 2Z" fill="currentColor"/></svg>
+          </a>
+          <button class="share" type="button" data-net="copy" aria-label="Скопировать ссылку" title="Скопировать ссылку">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <p class="footer__share-msg" data-share-msg aria-live="polite"></p>
+      </div>
+    </div>
+    <p class="footer__copy">Автор — Анна Блинова · Декабрь 2026</p>
+  </footer>
+
+  <script src="js/main.js?v=202612061916"></script>
+</body>
+</html>

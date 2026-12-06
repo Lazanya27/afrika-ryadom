@@ -14,8 +14,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Unbounded:wght@400;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/layout.css?v=202612061855">
-  <link rel="stylesheet" href="css/style.css?v=202612061855">
+  <link rel="stylesheet" href="css/layout.css?v=202612061916">
+  <link rel="stylesheet" href="css/style.css?v=202612061916">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -27,11 +27,19 @@
 
       <nav class="nav" id="nav" aria-label="Разделы сайта">
         <a href="guides.html">Путешествия</a>
-        <a href="masks.html">Искусство</a>
-        <div class="nav__drop">
+        <div class="nav__drop" data-section="art">
+          <button class="nav__drop-btn" type="button" aria-expanded="false">Искусство ▾</button>
+          <div class="nav__drop-list">
+            <a href="art.html#traditional">Традиционное</a>
+            <a href="art.html#modern">Современное</a>
+            <a href="art.html#gallery">Виртуальная галерея</a>
+          </div>
+        </div>
+        <div class="nav__drop is-current" data-section="shop">
           <button class="nav__drop-btn" type="button" aria-expanded="false">Магазин ▾</button>
           <div class="nav__drop-list">
             <a href="guides.html#ready">Чек-листы</a>
+            <a href="guides.html#builder">Гайды</a>
             <a href="shop.html" aria-current="page">Арт-объекты</a>
           </div>
         </div>
@@ -119,6 +127,7 @@
         <a href="guides.html">Путешествия</a>
         <a href="masks.html">Искусство</a>
         <a href="guides.html#ready">Чек-листы</a>
+        <a href="guides.html#builder">Гайды</a>
         <a href="shop.html">Арт-объекты</a>
         <a href="about.html">О проекте</a>
         <a href="contacts.html">Контакты</a>
@@ -149,6 +158,6 @@
     <p class="footer__copy">Автор — Анна Блинова · Декабрь 2026</p>
   </footer>
 
-  <script src="js/main.js?v=202612061855"></script>
+  <script src="js/main.js?v=202612061916"></script>
 </body>
 </html>

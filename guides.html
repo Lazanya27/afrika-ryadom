@@ -14,8 +14,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Unbounded:wght@400;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/layout.css?v=202612061855">
-  <link rel="stylesheet" href="css/style.css?v=202612061855">
+  <link rel="stylesheet" href="css/layout.css?v=202612061916">
+  <link rel="stylesheet" href="css/style.css?v=202612061916">
   <style>
 /* Страница «Гайды и чек-листы»: стили только этой страницы (общие — в css/style.css) */
 
@@ -49,6 +49,26 @@ button,input{font:inherit;color:inherit}
 .gph figcaption{position:relative;z-index:1;margin:14px;padding:6px 12px;border-radius:999px;background:rgba(19,18,17,.75);font-size:13px}
 .gph--hero{min-height:420px;background:radial-gradient(circle at 70% 30%,var(--g-fuchsia) 0 18%,transparent 19%),linear-gradient(160deg,var(--g-ochre),var(--g-taupe) 55%,var(--g-black))}
 .gph--hero::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 22px,rgba(255,252,234,.06) 22px 24px)}
+
+
+/* ---------- Подарок за подписку ---------- */
+.gift{padding:8px 0 40px}
+.gift__card{position:relative;display:grid;grid-template-columns:auto minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center;background:#fff;border:2px solid var(--g-black);border-radius:var(--g-r);padding:28px 32px;box-shadow:8px 8px 0 var(--g-fuchsia)}
+.gift__badge{width:96px;height:96px;border-radius:50%;background:var(--g-fuchsia);display:grid;place-items:center;transform:rotate(-12deg)}
+.gift__badge span{font-family:var(--g-display);font-weight:800;font-size:24px;color:var(--g-black)}
+.gift h2{font-size:clamp(24px,3vw,34px);margin-bottom:10px}
+.gift__text p{font-size:16px;color:#4a4443}
+.gift__form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.gift__form input{min-height:50px;padding:0 18px;border:2px solid var(--g-black);border-radius:999px;background:var(--g-latte);font-size:16px;min-width:0}
+.gift__form input:focus{outline:none;border-color:var(--g-fuchsia)}
+.gift__form button{min-height:50px;padding:0 22px;border:0;border-radius:999px;background:var(--g-black);color:var(--g-latte);font-weight:700;cursor:pointer;white-space:nowrap}
+.gift__form button:hover{background:var(--g-fuchsia);color:var(--g-black)}
+.gift__msg{grid-column:1/-1;font-size:13px;color:#6f6262;min-height:1.4em}
+.gift__msg.ok{color:var(--g-black);font-weight:700}
+.gift__msg.err{color:var(--g-fuchsia);font-weight:700}
+.gift.done .gift__form input,.gift.done .gift__form button{display:none}
+@media (max-width:1024px){.gift__card{grid-template-columns:auto minmax(0,1fr)}.gift__form{grid-column:1/-1}}
+@media (max-width:600px){.gift__card{grid-template-columns:1fr;padding:24px 20px;box-shadow:6px 6px 0 var(--g-fuchsia)}.gift__badge{width:72px;height:72px}.gift__badge span{font-size:19px}.gift__form{grid-template-columns:1fr}}
 
 /* ---------- Steps ---------- */
 .section{padding:72px 0}
@@ -96,7 +116,13 @@ button,input{font:inherit;color:inherit}
 .summary .gbtn{width:100%}
 
 /* ---------- Ready checklists ---------- */
-.gcards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.gcards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ready-pick{border:0;margin:0 0 32px}
+.ready-pick legend{font-family:var(--g-display);font-size:20px;margin-bottom:14px}
+.chips--light .chip label{border-color:rgba(19,18,17,.25)}
+.chips--light .chip label:hover{border-color:var(--g-black)}
+.gcard__for{font-size:14px;font-weight:700;color:var(--g-fuchsia)}
+.gcard__for.none{color:var(--g-taupe);font-weight:500}
 .gcard{display:flex;flex-direction:column;background:#fff;border-radius:var(--g-r);overflow:hidden;border:1px solid rgba(19,18,17,.08);transition:transform .25s,box-shadow .25s}
 .gcard:hover{transform:translateY(-4px);box-shadow:0 16px 40px -20px rgba(19,18,17,.35)}
 .gcard .gph{min-height:170px;border-radius:0}
@@ -178,11 +204,19 @@ button,input{font:inherit;color:inherit}
 
       <nav class="nav" id="nav" aria-label="Разделы сайта">
         <a href="guides.html" aria-current="page">Путешествия</a>
-        <a href="masks.html">Искусство</a>
-        <div class="nav__drop">
+        <div class="nav__drop" data-section="art">
+          <button class="nav__drop-btn" type="button" aria-expanded="false">Искусство ▾</button>
+          <div class="nav__drop-list">
+            <a href="art.html#traditional">Традиционное</a>
+            <a href="art.html#modern">Современное</a>
+            <a href="art.html#gallery">Виртуальная галерея</a>
+          </div>
+        </div>
+        <div class="nav__drop" data-section="shop">
           <button class="nav__drop-btn" type="button" aria-expanded="false">Магазин ▾</button>
           <div class="nav__drop-list">
             <a href="guides.html#ready">Чек-листы</a>
+            <a href="guides.html#builder">Гайды</a>
             <a href="shop.html">Арт-объекты</a>
           </div>
         </div>
@@ -208,7 +242,7 @@ button,input{font:inherit;color:inherit}
     <div class="wrap">
       <div class="reveal">
         <span class="kicker">Гайды и чек-листы</span>
-        <h1>Африка <em>рядом</em>: соберите поездку под себя</h1>
+        <h1>Африка <em>рядом</em>: соберите поездку для себя</h1>
         <p>Выберите страну и темы — маршруты, музеи и галереи, локальную кухню. Гайд придёт на почту, регистрация не нужна.</p>
         <div class="ghero__cta">
           <a href="#builder" class="gbtn gbtn--accent">Собрать свой гайд</a>
@@ -218,6 +252,26 @@ button,input{font:inherit;color:inherit}
       <figure class="gph gph--hero reveal">
         <figcaption>Фото: путешественница с гайдом на рынке Стоун-Тауна</figcaption>
       </figure>
+    </div>
+  </section>
+
+  <!-- ===== БЕСПЛАТНЫЙ ГАЙД ЗА ПОДПИСКУ ===== -->
+  <section class="gift" id="gift">
+    <div class="wrap">
+      <div class="gift__card reveal">
+        <div class="gift__badge" aria-hidden="true"><span>0 ₽</span></div>
+        <div class="gift__text">
+          <span class="kicker">Подарок за подписку</span>
+          <h2>Первый гайд — бесплатно</h2>
+          <p>«С чего начать знакомство с Африкой: как выбрать, куда поехать». Подпишитесь на рассылку — гайд придёт на почту сразу, а дальше раз в месяц новые маршруты и истории.</p>
+        </div>
+        <form class="gift__form" id="giftForm" novalidate>
+          <label class="sr" for="giftEmail">Электронная почта</label>
+          <input id="giftEmail" type="email" placeholder="ваша@почта.ru" autocomplete="email" required>
+          <button type="submit">Получить гайд</button>
+          <p class="gift__msg" id="giftMsg" aria-live="polite">Без спама — отписаться можно в один клик.</p>
+        </form>
+      </div>
     </div>
   </section>
 
@@ -268,7 +322,11 @@ button,input{font:inherit;color:inherit}
     <div class="wrap">
       <span class="kicker reveal">Готовые чек-листы</span>
       <h2 class="reveal">Взять и поехать</h2>
-      <p class="section__lead reveal">Короткие списки, которые закрывают главные вопросы перед поездкой.</p>
+      <p class="section__lead reveal">Короткие списки, которые закрывают главные вопросы перед поездкой. Всё зависит от страны — выберите её, и чек-листы подстроятся.</p>
+      <fieldset class="ready-pick reveal">
+        <legend>Для какой страны?</legend>
+        <div class="chips chips--light" id="readyCountries"></div>
+      </fieldset>
       <div class="gcards" id="cards"></div>
     </div>
   </section>
@@ -343,6 +401,7 @@ button,input{font:inherit;color:inherit}
         <a href="guides.html">Путешествия</a>
         <a href="masks.html">Искусство</a>
         <a href="guides.html#ready">Чек-листы</a>
+        <a href="guides.html#builder">Гайды</a>
         <a href="shop.html">Арт-объекты</a>
         <a href="about.html">О проекте</a>
         <a href="contacts.html">Контакты</a>
@@ -391,10 +450,9 @@ const MODULES = [
 ];
 const BUNDLE_PRICE = 1190; // все три темы
 const READY = [
-  {id:'ck-pack',  tag:'Чек-лист', title:'Что взять с собой в Африку', text:'Одежда, аптечка, техника и мелочи, о которых вспоминают в аэропорту.', price:290, color:'linear-gradient(140deg,#BB8757,#A58D8D)'},
-  {id:'ck-docs',  tag:'Чек-лист', title:'Документы и визы', text:'Что оформить заранее и что проверить перед вылетом.', price:290, color:'linear-gradient(140deg,#C80B83,#131211)'},
-  {id:'ck-etiq',  tag:'Гайд', title:'Этикет и уважение к культуре', text:'Как фотографировать людей, одеваться и торговаться на рынке.', price:390, color:'linear-gradient(140deg,#C8AF0B,#BB8757)'},
-  {id:'ck-art',   tag:'Гайд', title:'Как смотреть африканское искусство', text:'Маски, скульптура, современные художники: на что обращать внимание.', price:390, color:'linear-gradient(140deg,#131211,#A58D8D)'}
+  {id:'pack', tag:'Чек-лист', title:'Что взять с собой', text:'Одежда по сезону, аптечка, техника и мелочи, о которых вспоминают уже в аэропорту.', price:290, color:'linear-gradient(140deg,#BB8757,#A58D8D)'},
+  {id:'docs', tag:'Чек-лист', title:'Документы и визы', text:'Виза, страховка, прививки и что проверить перед вылетом.', price:290, color:'linear-gradient(140deg,#C80B83,#131211)'},
+  {id:'etiq', tag:'Гайд', title:'Этикет и уважение к культуре', text:'Как фотографировать людей, одеваться и торговаться на рынке.', price:390, color:'linear-gradient(140deg,#C8AF0B,#BB8757)'}
 ];
 
 /* ================= КОРЗИНА (общая для всех страниц сайта) ================= */
@@ -515,23 +573,47 @@ document.getElementById('addGuide').addEventListener('click', ()=>{
   renderSummary();
 });
 
-/* ================= ГОТОВЫЕ ЧЕК-ЛИСТЫ ================= */
-document.getElementById('cards').innerHTML = READY.map(r=>`
-  <article class="gcard reveal">
+/* ================= ГОТОВЫЕ ЧЕК-ЛИСТЫ (под выбранную страну) ================= */
+let readyCountry = null;
+const rcWrap = document.getElementById('readyCountries');
+rcWrap.innerHTML = COUNTRIES.map(c=>`<span class="chip"><input type="radio" name="rcountry" id="rc-${c.id}" value="${c.id}"><label for="rc-${c.id}">${c.name}</label></span>`).join('');
+function renderCards(){
+  const c = COUNTRIES.find(x=>x.id===readyCountry);
+  document.getElementById('cards').innerHTML = READY.map(r=>`
+  <article class="gcard reveal is-visible in">
     <figure class="gph" style="background:${r.color}"><figcaption>Иллюстрация: ${r.title.toLowerCase()}</figcaption></figure>
     <div class="gcard__body">
       <span class="gcard__tag">${r.tag}</span>
       <h3>${r.title}</h3>
+      <span class="card__for${c?'':' none'}">${c ? c.name : 'Сначала выберите страну'}</span>
       <p>${r.text}</p>
-      <div class="gcard__foot"><strong>${rub(r.price)}</strong><button class="gbtn gbtn--accent" type="button" data-add="${r.id}">В корзину</button></div>
+      <div class="gcard__foot"><strong>${rub(r.price)}</strong>${c
+        ? `<button class="gbtn gbtn--accent" type="button" data-add="${r.id}-${c.id}" data-base="${r.id}">В корзину</button>`
+        : `<button class="gbtn gbtn--accent" type="button" disabled>Выберите страну</button>`}</div>
     </div>
   </article>`).join('');
+  syncCardButtons();
+}
+function setReadyCountry(id){
+  readyCountry = id;
+  const r = document.getElementById('rc-'+id); if(r) r.checked = true;
+  renderCards();
+}
+rcWrap.addEventListener('change', e=>{
+  setReadyCountry(e.target.value);
+  /* та же страна сразу выбирается и в конструкторе */
+  const b = document.getElementById('c-'+e.target.value);
+  if(b && !document.querySelector('input[name=country]:checked')){ b.checked = true; renderSummary(); }
+});
+document.getElementById('builderForm').addEventListener('change', e=>{
+  if(e.target.name==='country' && !readyCountry) setReadyCountry(e.target.value);
+});
 document.getElementById('cards').addEventListener('click', e=>{
   const b = e.target.closest('[data-add]'); if(!b) return;
-  const r = READY.find(x=>x.id===b.dataset.add);
-  if(Cart.has(r.id)){ openCart(); return; }
-  Cart.add({id:r.id, title:r.title, sub:r.tag, price:r.price});
-  showToast('«'+r.title+'» в корзине');
+  const r = READY.find(x=>x.id===b.dataset.base), c = COUNTRIES.find(x=>x.id===readyCountry);
+  if(Cart.has(b.dataset.add)){ openCart(); return; }
+  Cart.add({id:b.dataset.add, title:r.title+': '+c.name, sub:r.tag, price:r.price});
+  showToast('«'+r.title+'» для страны «'+c.name+'» в корзине');
 });
 function syncCardButtons(){
   document.querySelectorAll('[data-add]').forEach(b=>{
@@ -540,6 +622,23 @@ function syncCardButtons(){
     b.classList.toggle('added', inCart);
   });
 }
+renderCards();
+
+/* ================= ПОДАРОК ЗА ПОДПИСКУ ================= */
+(function(){
+  const form=document.getElementById('giftForm'), input=document.getElementById('giftEmail'), msg=document.getElementById('giftMsg'), box=document.getElementById('gift');
+  const show=email=>{ box.classList.add('done'); msg.className='gift__msg ok'; msg.textContent='Готово! Гайд «С чего начать знакомство с Африкой» уже летит на '+email+'.'; };
+  try{ const s=JSON.parse(localStorage.getItem('ar_news')||'null'); if(s&&s.email) show(s.email); }catch(e){}
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    const v=input.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){ msg.className='gift__msg err'; msg.textContent='Кажется, в адресе опечатка — проверьте, пожалуйста.'; input.focus(); return; }
+    try{ localStorage.setItem('ar_news', JSON.stringify({email:v, topics:['путешествия']})); }catch(e){}
+    show(v);
+    /* Чтобы гайд реально приходил, подключите сервис рассылок и отправьте адрес здесь */
+  });
+})();
+
 
 /* ================= СТАРТ ================= */
 window.addEventListener('storage', e=>{ if(e.key===CART_KEY){ renderCount(true); renderCart(); renderSummary(); } });
@@ -553,7 +652,7 @@ function route(){
   if(h==='#cart'){ openCart(); return; }
   if(h.indexOf('#guide-')===0){
     const r = document.getElementById('c-'+h.slice(7));
-    if(r){ r.checked = true; renderSummary(); document.getElementById('builder').scrollIntoView({behavior:'smooth'}); }
+    if(r){ r.checked = true; renderSummary(); setReadyCountry(h.slice(7)); document.getElementById('builder').scrollIntoView({behavior:'smooth'}); }
   }
 }
 window.addEventListener('hashchange', route);
@@ -561,6 +660,6 @@ route();
 
 }
   </script>
-  <script src="js/main.js?v=202612061855"></script>
+  <script src="js/main.js?v=202612061916"></script>
 </body>
 </html>
