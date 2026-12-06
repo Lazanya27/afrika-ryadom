@@ -14,6 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Unbounded:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/style.css">
   <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -22,7 +23,7 @@
   <!-- ===== ХЕДЕР (общий для всех страниц) ===== -->
   <header class="bar">
     <div class="bar__in">
-      <a class="logo" href="index.html">Африка <span>рядом</span></a>
+      <a class="logo" href="index.html"><img class="logo__img" src="img/logo.webp" alt="" width="50" height="32"><b class="logo__text">Африка <span>рядом</span></b></a>
 
       <nav class="nav" id="nav" aria-label="Разделы сайта">
         <a href="guides.html">Путешествия</a>
@@ -40,7 +41,7 @@
 
 
 
-      <button class="burger" type="button" aria-expanded="false" aria-controls="nav"><i aria-hidden="true"></i>Меню</button>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Меню"><i aria-hidden="true"></i><span class="burger__txt">Меню</span></button>
 
       <!-- Корзина: всегда в правом верхнем углу -->
       <a href="guides.html#cart" class="cart" aria-label="Корзина: товаров нет" data-cart-link>
