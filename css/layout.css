@@ -152,22 +152,43 @@
 .footer__copy { max-width: var(--wide); margin: 44px auto 0; padding-top: 20px; border-top: 1px solid rgba(185, 169, 154, .25); font-size: 14px; }
 
 
+/* ---------- Кнопка «Назад» (на всех страницах, кроме главной) ---------- */
+.back {
+  position: fixed; left: max(16px, env(safe-area-inset-left)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 40;
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 48px; padding: 0 18px 0 14px; border-radius: 99px;
+  background: var(--bg); color: var(--black); border: 2px solid var(--black);
+  box-shadow: 0 6px 20px rgba(16, 13, 11, .25);
+  font: 700 14px/1 var(--font-head); text-decoration: none; cursor: pointer;
+  transition: transform .2s, background .2s, opacity .3s;
+}
+.back svg { width: 20px; height: 20px; flex: none; }
+.back:hover { transform: translateX(-3px); background: var(--accent); }
+.back:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.back.is-hidden { opacity: 0; pointer-events: none; }
+@media (max-width: 599px) {
+  .back { width: 48px; padding: 0; justify-content: center; }
+  .back span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+}
+@media print { .back { display: none; } }
+
 /* ---------- Рассылка в подвале (на всех страницах) ---------- */
 .news {
   position: relative; overflow: hidden;
   max-width: var(--wide); margin: 0 auto 56px;
   display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px;
   padding: clamp(24px, 4vw, 44px);
-  background: var(--accent); color: var(--black); border-radius: 18px;
+  background: var(--bg); color: var(--black); border-radius: 18px;
 }
 .news::after { /* полосы, как на почтовом конверте */
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 8px;
-  background: repeating-linear-gradient(-45deg, var(--black) 0 14px, var(--accent) 14px 28px, var(--bg) 28px 42px, var(--accent) 42px 56px);
+  background: repeating-linear-gradient(-45deg, var(--accent) 0 14px, var(--bg) 14px 28px, var(--black) 28px 42px, var(--bg) 42px 56px);
 }
 .news__art { width: 132px; }
 .env { display: block; width: 100%; height: auto; overflow: visible; }
-.env__back, .env__front { fill: var(--black); }
-.env__flap { fill: #2A221D; transform-box: fill-box; transform-origin: 50% 0; transition: transform .45s cubic-bezier(.3,.7,.3,1); }
+.env__back { fill: #C8137A; }
+.env__front { fill: var(--accent); }
+.env__flap { fill: #E0187F; transform-box: fill-box; transform-origin: 50% 0; transition: transform .45s cubic-bezier(.3,.7,.3,1); }
 .env__letter { transform: translateY(14px); transition: transform .5s cubic-bezier(.3,.7,.3,1.2); }
 .env__seal { opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(.4); transition: opacity .3s, transform .4s cubic-bezier(.3,.7,.3,1.4); }
 .news.is-open .env__flap { transform: scaleY(-1); }
@@ -182,7 +203,7 @@
 @keyframes envFly { 0% { transform: none; } 35% { transform: translate(14px, -18px) rotate(8deg); } 70% { transform: translate(-4px, 2px) rotate(-3deg); } 100% { transform: none; } }
 @keyframes envShake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
 
-.news__kicker { font: 700 12px/1 var(--font-head); letter-spacing: .12em; text-transform: uppercase; }
+.news__kicker { font: 700 12px/1 var(--font-head); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
 .news__title { margin-top: 10px; font: 800 clamp(24px, 3vw, 38px)/1.08 var(--font-head); letter-spacing: -.015em; color: var(--black); text-wrap: balance; }
 .news__lead { margin-top: 12px; font-size: 16px; line-height: 1.5; max-width: 44ch; }
 
@@ -200,18 +221,19 @@
 .news__topics input:checked + span::before { content: "✓"; }
 .news__topics input:focus-visible + span { outline: 3px solid var(--gold); outline-offset: 2px; }
 
-.news__row { display: flex; gap: 8px; margin-top: 16px; padding: 5px; background: var(--bg); border: 2px solid var(--black); border-radius: 99px; }
+.news__row { display: flex; gap: 8px; margin-top: 16px; padding: 5px; background: #fff; border: 2px solid var(--black); border-radius: 99px; }
 .news__row input { flex: 1; min-width: 0; min-height: 46px; padding: 0 16px; border: 0; background: transparent; font: 500 16px var(--font-text); color: var(--black); outline: none; }
-.news__row button { min-height: 46px; padding: 0 22px; border: 0; border-radius: 99px; background: var(--black); color: var(--bg); font: 700 15px/1 var(--font-head); cursor: pointer; transition: transform .2s; }
+.news__row button { min-height: 46px; padding: 0 22px; border: 0; border-radius: 99px; background: var(--accent); color: var(--black); font: 700 15px/1 var(--font-head); cursor: pointer; transition: transform .2s; }
 .news__row button:hover { transform: translateY(-1px); }
-.news__row:focus-within { box-shadow: 0 0 0 3px var(--gold); }
-.news__msg { margin-top: 10px; min-height: 1.5em; font: 600 14px/1.45 var(--font-head); }
+.news__row:focus-within { box-shadow: 0 0 0 3px rgba(255, 31, 143, .35); }
+.news__msg { margin-top: 10px; min-height: 1.5em; font: 600 14px/1.45 var(--font-head); color: var(--taupe); }
+.news__msg.is-ok { color: var(--black); }
 .news__msg.is-ok::before { content: "✓ "; }
 
 .news__done { align-self: center; }
-.news__done-title { font: 800 clamp(22px, 2.6vw, 30px)/1.1 var(--font-head); }
+.news__done-title { font: 800 clamp(22px, 2.6vw, 30px)/1.1 var(--font-head); color: var(--accent); }
 .news__done-text { margin-top: 8px; font-size: 16px; }
-.news__again { margin-top: 14px; background: none; border: 0; padding: 4px 0; font: 600 14px/1.3 var(--font-head); color: var(--black); border-bottom: 2px solid var(--black); cursor: pointer; }
+.news__again { margin-top: 14px; background: none; border: 0; padding: 4px 0; font: 600 14px/1.3 var(--font-head); color: var(--black); border-bottom: 2px solid var(--accent); cursor: pointer; }
 
 @media (min-width: 860px) {
   .news { grid-template-columns: 150px minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: 36px; }
@@ -228,7 +250,7 @@
   .news.is-bump .env__letter, .news.is-sent .env, .news.is-error .env { animation: none; }
 }
 
-@media (max-width: 859px) {
+@media (max-width: 1023px) {
   .burger { display: inline-flex; }
   .nav {
     position: absolute; top: 100%; left: 0; right: 0;

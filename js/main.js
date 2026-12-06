@@ -215,6 +215,33 @@ window.ArCart = (function () {
   });
 })();
 
+/* Кнопка «Назад»: возвращает на предыдущую страницу сайта (например, из гайдов обратно в «Искусство»).
+   Маршрут по страницам запоминается на время сессии; если пришли извне — ведёт на главную. На главной кнопки нет. */
+(function () {
+  var page = location.pathname.split('/').pop() || 'index.html';
+  var stack = [];
+  try { stack = JSON.parse(sessionStorage.getItem('ar_route') || '[]'); } catch (e) {}
+  if (stack[stack.length - 1] !== page) {
+    if (stack[stack.length - 2] === page) stack.pop(); else stack.push(page);
+  }
+  stack = stack.slice(-30);
+  try { sessionStorage.setItem('ar_route', JSON.stringify(stack)); } catch (e) {}
+  if (page === 'index.html') return;
+
+  var prev = stack.length > 1 ? stack[stack.length - 2] : 'index.html';
+  var a = document.createElement('a');
+  a.className = 'back';
+  a.href = prev;
+  a.setAttribute('aria-label', 'Назад');
+  a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-7-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Назад</span>';
+  document.body.appendChild(a);
+  /* когда показался подвал, прячем кнопку, чтобы не закрывала форму и ссылки */
+  var foot = document.querySelector('.footer');
+  if (foot && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) { a.classList.toggle('is-hidden', en[0].isIntersecting); }, { rootMargin: '0px 0px -72px 0px' }).observe(foot);
+  }
+})();
+
 /* Появление блоков при прокрутке */
 (function () {
   var items = document.querySelectorAll('.reveal');
