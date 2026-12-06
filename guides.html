@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Гайды и чек-листы — Африка рядом</title>
+  <meta name="description" content="Соберите свой гайд по Танзании, Занзибару, Марокко или Египту: маршруты, музеи и галереи, локальная кухня — без регистрации.">
+  <meta property="og:title" content="Гайды и чек-листы — Африка рядом">
+  <meta property="og:description" content="Соберите свой гайд по Танзании, Занзибару, Марокко или Египту: маршруты, музеи и галереи, локальная кухня — без регистрации.">
+  <meta property="og:image" content="https://lazanya27.github.io/afrika-ryadom/img/hero_og.jpg">
+  <meta property="og:url" content="https://lazanya27.github.io/afrika-ryadom/guides.html">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23FF1F8F%22/%3E%3Ctext x=%2232%22 y=%2246%22 text-anchor=%22middle%22 font-family=%22Arial,Helvetica,sans-serif%22 font-size=%2242%22 font-weight=%22700%22 fill=%22%23FFF8E7%22%3E%D0%90%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Unbounded:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+/* Страница «Гайды и чек-листы»: стили только этой страницы (общие — в css/style.css) */
+
+:root{
+  --g-latte:#FFF8E7; --g-black:#100D0B; --g-fuchsia:#FF1F8F; --g-gold:#C5AF0A;
+  --g-ochre:#BB8757; --g-taupe:#A58D8D; --g-ochre-soft:#EFE0C8;
+  --g-text:var(--font-text); --g-display:var(--font-head);
+  --g-wrap:1180px; --g-r:16px;
+}
+body.lock{overflow:hidden}
+button,input{font:inherit;color:inherit}
+.gp h1,.gp h2,.gp h3{font-family:var(--g-display);font-weight:800;line-height:1.1;letter-spacing:-.01em;color:inherit}
+.wrap{max-width:var(--g-wrap);margin:0 auto;padding:0 20px}
+.kicker{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--g-fuchsia);margin-bottom:14px}
+.gbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:999px;border:2px solid var(--g-black);background:var(--g-black);color:var(--g-latte);font-weight:700;cursor:pointer;text-decoration:none;transition:transform .2s,background .2s,border-color .2s}
+.gbtn:hover{transform:translateY(-2px)}
+.gbtn--accent{background:var(--g-fuchsia);border-color:var(--g-fuchsia);color:var(--g-black)}
+.gbtn--ghost{background:transparent;color:var(--g-black)}
+.gbtn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+:focus-visible{outline:3px solid var(--g-gold);outline-offset:3px}
+
+/* ---------- Hero ---------- */
+.ghero{padding:72px 0 56px}
+.ghero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.ghero h1{font-size:clamp(34px,6vw,72px);margin-bottom:22px}
+.ghero h1 em{font-style:normal;color:var(--g-fuchsia)}
+.ghero p{color:var(--text);font-size:19px;max-width:520px;margin-bottom:30px}
+.ghero__cta{display:flex;flex-wrap:wrap;gap:12px}
+
+.gph{position:relative;border-radius:var(--g-r);overflow:hidden;display:flex;align-items:flex-end;min-height:220px;color:var(--g-latte)}
+.gph figcaption{position:relative;z-index:1;margin:14px;padding:6px 12px;border-radius:999px;background:rgba(19,18,17,.75);font-size:13px}
+.gph--hero{min-height:420px;background:radial-gradient(circle at 70% 30%,var(--g-fuchsia) 0 18%,transparent 19%),linear-gradient(160deg,var(--g-ochre),var(--g-taupe) 55%,var(--g-black))}
+.gph--hero::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 22px,rgba(255,252,234,.06) 22px 24px)}
+
+/* ---------- Steps ---------- */
+.section{padding:72px 0}
+.section h2{font-size:clamp(28px,4.2vw,48px);margin-bottom:16px}
+.section__lead{max-width:640px;font-size:18px;margin-bottom:40px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
+.step{background:#fff;border:1px solid rgba(19,18,17,.08);border-radius:var(--g-r);padding:28px;counter-increment:s}
+.step::before{content:counter(s);display:inline-flex;width:44px;height:44px;border-radius:50%;background:var(--g-ochre-soft);color:var(--g-black);font-family:var(--g-display);font-weight:700;align-items:center;justify-content:center;margin-bottom:18px}
+.step h3{font-size:19px;margin-bottom:8px}
+
+/* ---------- Constructor ---------- */
+.builder{background:var(--g-black);color:var(--g-latte);border-radius:28px;margin:0 12px;padding:72px 0}
+.builder .kicker{color:var(--g-gold)}
+.builder__grid{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:start}
+.q{margin-bottom:36px;border:0}
+.q legend{font-family:var(--g-display);font-size:20px;margin-bottom:16px}
+.q legend small{display:block;font-family:var(--g-text);font-size:14px;color:var(--g-taupe);font-weight:400;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip input,.mod input{position:absolute;opacity:0;pointer-events:none}
+.chip label{display:inline-flex;align-items:center;min-height:46px;padding:10px 18px;border-radius:999px;border:2px solid rgba(255,252,234,.25);cursor:pointer;transition:.2s;font-weight:500}
+.chip label:hover{border-color:var(--g-taupe)}
+.chip input:checked+label{background:var(--g-fuchsia);border-color:var(--g-fuchsia);color:var(--g-black)}
+.chip input:focus-visible+label,.mod input:focus-visible+label{outline:3px solid var(--g-gold);outline-offset:3px}
+.mods{display:grid;gap:12px}
+.mod label{display:flex;gap:16px;align-items:center;padding:18px;border-radius:var(--g-r);border:2px solid rgba(255,252,234,.18);cursor:pointer;transition:.2s}
+.mod label:hover{border-color:var(--g-taupe)}
+.mod .box{flex:0 0 26px;height:26px;border-radius:8px;border:2px solid var(--g-taupe);display:flex;align-items:center;justify-content:center;transition:.2s}
+.mod .box::after{content:"";width:12px;height:7px;border-left:3px solid var(--g-black);border-bottom:3px solid var(--g-black);transform:rotate(-45deg) translate(1px,-2px);opacity:0}
+.mod input:checked+label{border-color:var(--g-gold);background:rgba(200,175,11,.08)}
+.mod input:checked+label .box{background:var(--g-gold);border-color:var(--g-gold)}
+.mod input:checked+label .box::after{opacity:1}
+.mod b{display:block;font-size:17px}
+.mod small{color:var(--g-taupe);font-size:14px}
+.mod .price{margin-left:auto;white-space:nowrap;font-weight:700}
+
+.summary{position:sticky;top:92px;background:var(--g-latte);color:var(--g-black);border-radius:var(--g-r);padding:28px}
+.summary h3{font-size:20px;margin-bottom:6px}
+.summary__country{color:var(--g-fuchsia);font-weight:700;min-height:1.5em;margin-bottom:14px}
+.summary ul{list-style:none;border-top:1px solid rgba(19,18,17,.12);margin-bottom:16px}
+.summary li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(19,18,17,.12);font-size:15px}
+.summary li.empty{color:var(--g-taupe)}
+.summary__total{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.summary__total strong{font-family:var(--g-display);font-size:28px}
+.summary__note{font-size:13px;color:#6f6262;margin-bottom:18px;min-height:1.4em}
+.summary .gbtn{width:100%}
+
+/* ---------- Ready checklists ---------- */
+.gcards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.gcard{display:flex;flex-direction:column;background:#fff;border-radius:var(--g-r);overflow:hidden;border:1px solid rgba(19,18,17,.08);transition:transform .25s,box-shadow .25s}
+.gcard:hover{transform:translateY(-4px);box-shadow:0 16px 40px -20px rgba(19,18,17,.35)}
+.gcard .gph{min-height:170px;border-radius:0}
+.gcard__body{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.gcard__tag{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--g-ochre)}
+.gcard h3{font-size:18px}
+.gcard p{font-size:15px;color:#4a4443;flex:1}
+.gcard__foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px}
+.gcard__foot strong{font-size:18px}
+.gcard .gbtn{min-height:42px;padding:8px 16px;font-size:14px}
+.gbtn.added{background:var(--g-latte);color:var(--g-black);border-color:var(--g-ochre)}
+
+/* ---------- Cart drawer ---------- */
+.overlay{position:fixed;inset:0;background:rgba(19,18,17,.5);opacity:0;visibility:hidden;transition:.3s;z-index:90}
+.drawer{position:fixed;top:0;right:0;height:100%;height:100dvh;width:min(440px,100%);background:var(--g-latte);z-index:100;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.cart-open .overlay{opacity:1;visibility:visible}
+.cart-open .drawer{transform:none}
+.drawer__head{display:flex;justify-content:space-between;align-items:center;padding:20px;border-bottom:1px solid rgba(19,18,17,.1)}
+.drawer__head h2{font-size:22px}
+.x{width:44px;height:44px;border-radius:50%;border:2px solid var(--g-black);background:none;font-size:22px;cursor:pointer;line-height:1}
+.drawer__body{flex:1;overflow-y:auto;padding:20px;-webkit-overflow-scrolling:touch}
+.c-item{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid rgba(19,18,17,.1)}
+.c-item__dot{flex:0 0 40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--g-fuchsia),var(--g-ochre))}
+.c-item__info{flex:1;font-size:15px}
+.c-item__info b{display:block}
+.c-item__info small{color:#6f6262}
+.c-item__price{font-weight:700;white-space:nowrap}
+.c-item__rm{border:0;background:none;color:var(--g-fuchsia);font-size:13px;text-decoration:underline;cursor:pointer;padding:4px 0}
+.c-empty{text-align:center;padding:40px 0;color:#6f6262}
+.drawer__foot{padding:20px;border-top:1px solid rgba(19,18,17,.1);background:#fff}
+.c-total{display:flex;justify-content:space-between;font-weight:700;font-size:18px;margin-bottom:14px}
+.form{display:grid;gap:10px}
+.form input[type=text],.form input[type=email]{width:100%;min-height:48px;padding:10px 16px;border-radius:12px;border:2px solid var(--g-taupe);background:var(--g-latte);font-size:16px}
+.form input:focus{border-color:var(--g-fuchsia);outline:none}
+.consent{display:flex;gap:10px;font-size:13px;align-items:flex-start;color:#4a4443}
+.consent input{margin-top:3px;width:18px;height:18px;accent-color:var(--g-fuchsia)}
+.form .gbtn{width:100%}
+.form__hint{font-size:12px;color:#6f6262;text-align:center}
+.done{text-align:center;padding:30px 0}
+.done h3{font-size:22px;margin-bottom:10px;color:var(--g-fuchsia)}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,calc(100% + 48px));visibility:hidden;background:var(--g-black);color:var(--g-latte);padding:14px 20px;border-radius:999px;font-size:15px;z-index:120;transition:transform .35s,visibility .35s;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px)}
+.toast.show{transform:translate(-50%,0);visibility:visible}
+.toast button{background:none;border:0;color:var(--g-gold);font-weight:700;cursor:pointer;text-decoration:underline;white-space:nowrap}
+
+/* ---------- Adaptive ---------- */
+@media (max-width:1024px){
+  .gcards{grid-template-columns:repeat(2,1fr)}
+  .builder__grid{grid-template-columns:1fr}
+  .summary{position:static}
+}
+@media (max-width:820px){
+  .ghero .wrap{grid-template-columns:1fr;gap:32px}
+  .gph--hero{min-height:280px}
+  .steps{grid-template-columns:1fr}
+}
+@media (max-width:480px){
+  body{font-size:16px}
+  .ghero{padding:40px 0 32px}
+  .ghero p{color:var(--text);font-size:17px}
+  .ghero__cta .gbtn{width:100%}
+  .section{padding:52px 0}
+  .builder{margin:0 8px;padding:48px 0;border-radius:22px}
+  .builder .wrap{padding:0 16px}
+  .gcards{grid-template-columns:1fr}
+  .mod label{padding:14px;gap:12px}
+  .mod .price{font-size:14px}
+}
+
+  </style>
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+  <!-- ===== ХЕДЕР (общий для всех страниц) ===== -->
+  <header class="bar">
+    <div class="bar__in">
+      <a class="logo" href="index.html">Африка <span>рядом</span></a>
+
+      <nav class="nav" id="nav" aria-label="Разделы сайта">
+        <a href="guides.html" aria-current="page">Путешествия</a>
+        <a href="masks.html">Искусство</a>
+        <div class="nav__drop">
+          <button class="nav__drop-btn" type="button" aria-expanded="false">Магазин ▾</button>
+          <div class="nav__drop-list">
+            <a href="guides.html#ready">Чек-листы</a>
+            <a href="shop.html">Арт-объекты</a>
+          </div>
+        </div>
+        <a href="about.html">О проекте</a>
+        <a href="contacts.html">Контакты</a>
+      </nav>
+
+
+
+      <button class="burger" type="button" aria-expanded="false" aria-controls="nav"><i aria-hidden="true"></i>Меню</button>
+
+      <!-- Корзина: всегда в правом верхнем углу -->
+      <a href="guides.html#cart" class="cart" aria-label="Корзина: товаров нет" data-cart-link>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20.5" r="1.4" fill="currentColor"/><circle cx="17" cy="20.5" r="1.4" fill="currentColor"/></svg>
+        <span class="cart__count" data-cart-count hidden>0</span>
+      </a>
+    </div>
+  </header>
+
+<main class="gp">
+  <!-- ===== HERO ===== -->
+  <section class="ghero">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="kicker">Гайды и чек-листы</span>
+        <h1>Африка <em>рядом</em>: соберите поездку под себя</h1>
+        <p>Выберите страну и темы — маршруты, музеи и галереи, локальную кухню. Гайд придёт на почту, регистрация не нужна.</p>
+        <div class="ghero__cta">
+          <a href="#builder" class="gbtn gbtn--accent">Собрать свой гайд</a>
+          <a href="#ready" class="gbtn gbtn--ghost">Готовые чек-листы</a>
+        </div>
+      </div>
+      <figure class="gph gph--hero reveal">
+        <figcaption>Фото: путешественница с гайдом на рынке Стоун-Тауна</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section class="section" style="padding-top:24px">
+    <div class="wrap">
+      <span class="kicker reveal">Как это работает</span>
+      <h2 class="reveal">Три шага без регистрации</h2>
+      <div class="steps">
+        <div class="step reveal"><h3>Выберите страну</h3><p>Танзания, Занзибар, Марокко или Египет — список будет пополняться.</p></div>
+        <div class="step reveal"><h3>Отметьте темы</h3><p>Маршруты, культурный досуг, локальная кухня — одна тема или все сразу.</p></div>
+        <div class="step reveal"><h3>Оформите заказ</h3><p>Укажите имя и email в корзине — файлы придут на почту.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONSTRUCTOR ===== -->
+  <section class="builder" id="builder">
+    <div class="wrap">
+      <span class="kicker reveal">Конструктор</span>
+      <h2 class="reveal" style="font-size:clamp(28px,4.2vw,48px);margin-bottom:36px">Собери свой гайд</h2>
+      <div class="builder__grid">
+        <form id="builderForm" class="reveal" onsubmit="return false">
+          <fieldset class="q">
+            <legend>1. Страна<small>Пока в наличии — будем добавлять новые направления</small></legend>
+            <div class="chips" id="countries"></div>
+          </fieldset>
+          <fieldset class="q">
+            <legend>2. Что войдёт в гайд<small>Можно выбрать одно или всё</small></legend>
+            <div class="mods" id="modules"></div>
+          </fieldset>
+        </form>
+
+        <aside class="summary reveal" aria-live="polite">
+          <h3>Ваш гайд</h3>
+          <div class="summary__country" id="sumCountry">Выберите страну</div>
+          <ul id="sumList"><li class="empty">Отметьте хотя бы одну тему</li></ul>
+          <div class="summary__total"><span>Итого</span><strong id="sumTotal">0 ₽</strong></div>
+          <div class="summary__note" id="sumNote"></div>
+          <button class="gbtn gbtn--accent" id="addGuide" type="button" disabled>Добавить в корзину</button>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== READY CHECKLISTS ===== -->
+  <section class="section" id="ready">
+    <div class="wrap">
+      <span class="kicker reveal">Готовые чек-листы</span>
+      <h2 class="reveal">Взять и поехать</h2>
+      <p class="section__lead reveal">Короткие списки, которые закрывают главные вопросы перед поездкой.</p>
+      <div class="gcards" id="cards"></div>
+    </div>
+  </section>
+</main>
+
+
+<!-- ===== CART DRAWER ===== -->
+<div class="overlay" data-cart-close></div>
+<aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true">
+  <div class="drawer__head">
+    <h2 id="cartTitle">Корзина</h2>
+    <button class="x" type="button" data-cart-close aria-label="Закрыть">×</button>
+  </div>
+  <div class="drawer__body" id="cartBody"></div>
+  <div class="drawer__foot" id="cartFoot"></div>
+</aside>
+
+<div class="toast" id="toast" role="status"><span id="toastText"></span><button type="button" data-cart-open>В корзину</button></div>
+
+
+  <!-- ===== ПОДВАЛ (общий для всех страниц) ===== -->
+  <footer class="footer">
+    <div class="footer__in">
+      <div class="footer__brand">
+        <a class="logo" href="index.html">Африка <span>рядом</span></a>
+        <p class="footer__claim">Проект о знакомстве с другими культурами через искусство и путешествия</p>
+      </div>
+      <nav class="footer__nav" aria-label="Меню в подвале">
+        <a href="guides.html">Путешествия</a>
+        <a href="masks.html">Искусство</a>
+        <a href="guides.html#ready">Чек-листы</a>
+        <a href="shop.html">Арт-объекты</a>
+        <a href="about.html">О проекте</a>
+        <a href="contacts.html">Контакты</a>
+      </nav>
+      <div class="footer__contacts">
+        <a href="https://t.me/">Telegram</a>
+        <a href="mailto:hello@example.com">hello@example.com</a>
+      </div>
+    </div>
+    <p class="footer__copy">Автор — Анна Блинова · Декабрь 2026</p>
+  </footer>
+
+  <script>
+{
+
+/* ================= ДАННЫЕ (цены — заглушки, поменяйте) ================= */
+const COUNTRIES = [
+  {id:'tz-full', name:'Танзания (материковая) и Занзибар'},
+  {id:'tz-main', name:'Танзания (только материк)'},
+  {id:'tz-zanz', name:'Танзания (только Занзибар)'},
+  {id:'ma',      name:'Марокко'},
+  {id:'eg',      name:'Египет'}
+];
+const MODULES = [
+  {id:'routes',  name:'Туристические маршруты', hint:'Дни, логистика, точки на карте', price:490},
+  {id:'culture', name:'Культурный досуг: галереи и музеи', hint:'Адреса, часы, что смотреть', price:490},
+  {id:'food',    name:'Знакомство с локальной кухней', hint:'Блюда, рынки, где попробовать', price:490}
+];
+const BUNDLE_PRICE = 1190; // все три темы
+const READY = [
+  {id:'ck-pack',  tag:'Чек-лист', title:'Что взять с собой в Африку', text:'Одежда, аптечка, техника и мелочи, о которых вспоминают в аэропорту.', price:290, color:'linear-gradient(140deg,#BB8757,#A58D8D)'},
+  {id:'ck-docs',  tag:'Чек-лист', title:'Документы и визы', text:'Что оформить заранее и что проверить перед вылетом.', price:290, color:'linear-gradient(140deg,#C80B83,#131211)'},
+  {id:'ck-etiq',  tag:'Гайд', title:'Этикет и уважение к культуре', text:'Как фотографировать людей, одеваться и торговаться на рынке.', price:390, color:'linear-gradient(140deg,#C8AF0B,#BB8757)'},
+  {id:'ck-art',   tag:'Гайд', title:'Как смотреть африканское искусство', text:'Маски, скульптура, современные художники: на что обращать внимание.', price:390, color:'linear-gradient(140deg,#131211,#A58D8D)'}
+];
+
+/* ================= КОРЗИНА (общая для всех страниц сайта) ================= */
+const CART_KEY = 'ar_cart';
+const Cart = {
+  get(){ try{ return JSON.parse(localStorage.getItem(CART_KEY)) || []; }catch(e){ return []; } },
+  set(items){ try{ localStorage.setItem(CART_KEY, JSON.stringify(items)); }catch(e){} renderCount(true); renderCart(); },
+  add(item){ const items = Cart.get(); if(items.some(i=>i.id===item.id)) return false; items.push(item); Cart.set(items); return true; },
+  remove(id){ Cart.set(Cart.get().filter(i=>i.id!==id)); },
+  has(id){ return Cart.get().some(i=>i.id===id); },
+  total(){ return Cart.get().reduce((s,i)=>s+i.price,0); }
+};
+const rub = n => n.toLocaleString('ru-RU') + ' ₽';
+
+function renderCount(bump){
+  /* счётчик в шапке общий для всего сайта: число берём так же, как на главной */
+  const n = Cart.get().reduce((s,i)=>s+(i.qty||1),0);
+  document.querySelectorAll('[data-cart-count]').forEach(el=>{
+    el.textContent = n>99 ? '99+' : n;
+    el.hidden = n===0;
+    if(bump && n>0){ el.classList.remove('is-bump'); void el.offsetWidth; el.classList.add('is-bump'); }
+  });
+  syncCardButtons();
+}
+
+/* ---------- Drawer ---------- */
+const drawer = document.querySelector('.drawer');
+function openCart(){ document.body.classList.add('cart-open','lock'); drawer.setAttribute('aria-hidden','false'); hideToast(); setTimeout(()=>drawer.querySelector('.x').focus(),50); }
+function closeCart(){ document.body.classList.remove('cart-open','lock'); drawer.setAttribute('aria-hidden','true'); }
+document.addEventListener('click', e=>{
+  if(e.target.closest('[data-cart-open]')) openCart();
+  if(e.target.closest('[data-cart-close]')) closeCart();
+});
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeCart(); });
+
+function renderCart(){
+  const body = document.getElementById('cartBody'), foot = document.getElementById('cartFoot');
+  const items = Cart.get();
+  if(!items.length){
+    body.innerHTML = '<div class="c-empty">Корзина пока пуста.<br><br><a href="#builder" class="gbtn gbtn--accent" data-cart-close>Собрать гайд</a></div>';
+    foot.innerHTML = ''; return;
+  }
+  body.innerHTML = items.map(i=>`
+    <div class="c-item">
+      <div class="c-item__dot"></div>
+      <div class="c-item__info"><b>${i.title}</b>${i.sub?`<small>${i.sub}</small><br>`:''}<button class="c-item__rm" type="button" data-rm="${i.id}">Удалить</button></div>
+      <div class="c-item__price">${rub(i.price)}</div>
+    </div>`).join('');
+  foot.innerHTML = `
+    <div class="c-total"><span>Итого</span><span>${rub(Cart.total())}</span></div>
+    <form class="form" id="orderForm" novalidate>
+      <input type="text" name="name" placeholder="Имя" autocomplete="given-name" required>
+      <input type="email" name="email" placeholder="Email — пришлём файлы сюда" autocomplete="email" required>
+      <label class="consent"><input type="checkbox" name="agree" required> Согласна(ен) на обработку персональных данных</label>
+      <button class="gbtn gbtn--accent" type="submit">Оформить заказ</button>
+      <div class="form__hint">Без регистрации и паролей</div>
+    </form>`;
+  body.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>Cart.remove(b.dataset.rm));
+  document.getElementById('orderForm').onsubmit = submitOrder;
+}
+
+function submitOrder(e){
+  e.preventDefault();
+  const f = e.target, email = f.email.value.trim(), name = f.name.value.trim();
+  if(!name){ f.name.focus(); return; }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ f.email.focus(); f.email.style.borderColor='#C80B83'; return; }
+  if(!f.agree.checked){ f.agree.focus(); return; }
+  // Здесь будет отправка заказа (оплата / форма Tilda / Telegram-бот)
+  const order = {name, email, items:Cart.get(), total:Cart.total(), date:new Date().toISOString()};
+  console.log('Заказ:', order);
+  Cart.set([]);
+  document.getElementById('cartFoot').innerHTML = '';
+  document.getElementById('cartBody').innerHTML = `<div class="done"><h3>Спасибо, ${name}!</h3><p>Заказ принят. Файлы придут на ${email}.</p><br><button class="gbtn" type="button" data-cart-close>Вернуться к гайдам</button></div>`;
+}
+
+/* ---------- Toast ---------- */
+let toastT;
+function showToast(t){ document.getElementById('toastText').textContent=t; const el=document.getElementById('toast'); el.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(hideToast,3500); }
+function hideToast(){ document.getElementById('toast').classList.remove('show'); }
+
+/* ================= КОНСТРУКТОР ================= */
+const cWrap = document.getElementById('countries'), mWrap = document.getElementById('modules');
+cWrap.innerHTML = COUNTRIES.map(c=>`<span class="chip"><input type="radio" name="country" id="c-${c.id}" value="${c.id}"><label for="c-${c.id}">${c.name}</label></span>`).join('');
+mWrap.innerHTML = MODULES.map(m=>`<span class="mod"><input type="checkbox" name="mod" id="m-${m.id}" value="${m.id}"><label for="m-${m.id}"><span class="box"></span><span><b>${m.name}</b><small>${m.hint}</small></span><span class="price">${rub(m.price)}</span></label></span>`).join('');
+
+function readBuilder(){
+  const cId = (document.querySelector('input[name=country]:checked')||{}).value;
+  const country = COUNTRIES.find(c=>c.id===cId);
+  const mods = MODULES.filter(m=>document.getElementById('m-'+m.id).checked);
+  const full = mods.reduce((s,m)=>s+m.price,0);
+  const price = mods.length===MODULES.length ? BUNDLE_PRICE : full;
+  return {country, mods, price, full};
+}
+function renderSummary(){
+  const {country, mods, price, full} = readBuilder();
+  document.getElementById('sumCountry').textContent = country ? country.name : 'Выберите страну';
+  document.getElementById('sumList').innerHTML = mods.length
+    ? mods.map(m=>`<li><span>${m.name}</span><span>${rub(m.price)}</span></li>`).join('')
+    : '<li class="empty">Отметьте хотя бы одну тему</li>';
+  document.getElementById('sumTotal').textContent = rub(price);
+  const note = document.getElementById('sumNote');
+  if(mods.length===MODULES.length) note.textContent = `Полный гайд: экономия ${rub(full-price)}`;
+  else if(mods.length) note.textContent = `Выберите все три темы — будет ${rub(BUNDLE_PRICE)}`;
+  else note.textContent = '';
+  const btn = document.getElementById('addGuide');
+  btn.disabled = !(country && mods.length);
+  const id = country && mods.length ? guideId(country, mods) : null;
+  btn.textContent = id && Cart.has(id) ? 'Уже в корзине — открыть' : 'Добавить в корзину';
+}
+const guideId = (c,mods)=>'guide-'+c.id+'-'+mods.map(m=>m.id).join('-');
+document.getElementById('builderForm').addEventListener('change', renderSummary);
+document.getElementById('addGuide').addEventListener('click', ()=>{
+  const {country, mods, price} = readBuilder();
+  const id = guideId(country, mods);
+  if(Cart.has(id)){ openCart(); return; }
+  Cart.add({id, title:'Гайд: '+country.name, sub:mods.map(m=>m.name).join(' · '), price});
+  showToast('Гайд добавлен в корзину');
+  renderSummary();
+});
+
+/* ================= ГОТОВЫЕ ЧЕК-ЛИСТЫ ================= */
+document.getElementById('cards').innerHTML = READY.map(r=>`
+  <article class="gcard reveal">
+    <figure class="gph" style="background:${r.color}"><figcaption>Иллюстрация: ${r.title.toLowerCase()}</figcaption></figure>
+    <div class="gcard__body">
+      <span class="gcard__tag">${r.tag}</span>
+      <h3>${r.title}</h3>
+      <p>${r.text}</p>
+      <div class="gcard__foot"><strong>${rub(r.price)}</strong><button class="gbtn gbtn--accent" type="button" data-add="${r.id}">В корзину</button></div>
+    </div>
+  </article>`).join('');
+document.getElementById('cards').addEventListener('click', e=>{
+  const b = e.target.closest('[data-add]'); if(!b) return;
+  const r = READY.find(x=>x.id===b.dataset.add);
+  if(Cart.has(r.id)){ openCart(); return; }
+  Cart.add({id:r.id, title:r.title, sub:r.tag, price:r.price});
+  showToast('«'+r.title+'» в корзине');
+});
+function syncCardButtons(){
+  document.querySelectorAll('[data-add]').forEach(b=>{
+    const inCart = Cart.has(b.dataset.add);
+    b.textContent = inCart ? 'В корзине ✓' : 'В корзину';
+    b.classList.toggle('added', inCart);
+  });
+}
+
+/* ================= СТАРТ ================= */
+window.addEventListener('storage', e=>{ if(e.key===CART_KEY){ renderCount(true); renderCart(); renderSummary(); } });
+renderCount(false); renderCart(); renderSummary();
+/* иконка корзины в шапке на этой странице открывает корзину сразу */
+document.addEventListener('click', e=>{ const a=e.target.closest('[data-cart-link]'); if(a){ e.preventDefault(); openCart(); } });
+
+/* ссылки с главной: #cart — открыть корзину, #guide-<страна> — выбрать страну в конструкторе */
+function route(){
+  const h = location.hash;
+  if(h==='#cart'){ openCart(); return; }
+  if(h.indexOf('#guide-')===0){
+    const r = document.getElementById('c-'+h.slice(7));
+    if(r){ r.checked = true; renderSummary(); document.getElementById('builder').scrollIntoView({behavior:'smooth'}); }
+  }
+}
+window.addEventListener('hashchange', route);
+route();
+
+}
+  </script>
+  <script src="js/main.js"></script>
+</body>
+</html>

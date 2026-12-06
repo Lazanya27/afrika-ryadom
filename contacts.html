@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Контакты — Африка рядом</title>
+  <meta name="description" content="Как связаться с проектом «Африка рядом».">
+  <meta property="og:title" content="Контакты — Африка рядом">
+  <meta property="og:description" content="Как связаться с проектом «Африка рядом».">
+  <meta property="og:image" content="https://lazanya27.github.io/afrika-ryadom/img/hero_og.jpg">
+  <meta property="og:url" content="https://lazanya27.github.io/afrika-ryadom/contacts.html">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23FF1F8F%22/%3E%3Ctext x=%2232%22 y=%2246%22 text-anchor=%22middle%22 font-family=%22Arial,Helvetica,sans-serif%22 font-size=%2242%22 font-weight=%22700%22 fill=%22%23FFF8E7%22%3E%D0%90%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Unbounded:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+  <!-- ===== ХЕДЕР (общий для всех страниц) ===== -->
+  <header class="bar">
+    <div class="bar__in">
+      <a class="logo" href="index.html">Африка <span>рядом</span></a>
+
+      <nav class="nav" id="nav" aria-label="Разделы сайта">
+        <a href="guides.html">Путешествия</a>
+        <a href="masks.html">Искусство</a>
+        <div class="nav__drop">
+          <button class="nav__drop-btn" type="button" aria-expanded="false">Магазин ▾</button>
+          <div class="nav__drop-list">
+            <a href="guides.html#ready">Чек-листы</a>
+            <a href="shop.html">Арт-объекты</a>
+          </div>
+        </div>
+        <a href="about.html">О проекте</a>
+        <a href="contacts.html" aria-current="page">Контакты</a>
+      </nav>
+
+
+
+      <button class="burger" type="button" aria-expanded="false" aria-controls="nav"><i aria-hidden="true"></i>Меню</button>
+
+      <!-- Корзина: всегда в правом верхнем углу -->
+      <a href="guides.html#cart" class="cart" aria-label="Корзина: товаров нет" data-cart-link>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20.5" r="1.4" fill="currentColor"/><circle cx="17" cy="20.5" r="1.4" fill="currentColor"/></svg>
+        <span class="cart__count" data-cart-count hidden>0</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="stub">
+      <div class="wide reveal">
+        <p class="lbl">Контакты</p>
+        <h1>Напишите нам</h1>
+        <p class="sub">Вопросы о гайдах, сотрудничество с галереями и музеями, идеи для статей — пишите, ответим.</p>
+        <ul class="stub__contacts">
+          <li><span>Telegram</span><a href="https://t.me/">@afrika_ryadom</a></li>
+          <li><span>Почта</span><a href="mailto:hello@example.com">hello@example.com</a></li>
+        </ul>
+        <div class="stub__links">
+          <a class="btn btn--gold" href="guides.html">Гайды и чек-листы</a>
+          <a class="btn btn--line" href="index.html">На главную</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== ПОДВАЛ (общий для всех страниц) ===== -->
+  <footer class="footer">
+    <div class="footer__in">
+      <div class="footer__brand">
+        <a class="logo" href="index.html">Африка <span>рядом</span></a>
+        <p class="footer__claim">Проект о знакомстве с другими культурами через искусство и путешествия</p>
+      </div>
+      <nav class="footer__nav" aria-label="Меню в подвале">
+        <a href="guides.html">Путешествия</a>
+        <a href="masks.html">Искусство</a>
+        <a href="guides.html#ready">Чек-листы</a>
+        <a href="shop.html">Арт-объекты</a>
+        <a href="about.html">О проекте</a>
+        <a href="contacts.html">Контакты</a>
+      </nav>
+      <div class="footer__contacts">
+        <a href="https://t.me/">Telegram</a>
+        <a href="mailto:hello@example.com">hello@example.com</a>
+      </div>
+    </div>
+    <p class="footer__copy">Автор — Анна Блинова · Декабрь 2026</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
