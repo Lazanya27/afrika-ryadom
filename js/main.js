@@ -118,6 +118,103 @@ window.ArCart = (function () {
   });
 })();
 
+/* Рассылка в подвале: конверт открывается, письмо подпрыгивает, после подписки улетает */
+(function () {
+  var box = document.getElementById('news');
+  var form = document.getElementById('newsForm');
+  if (!box || !form) return;
+  var input = document.getElementById('newsEmail');
+  var msg = document.getElementById('newsMsg');
+  var done = document.getElementById('newsDone');
+  var doneText = document.getElementById('newsDoneText');
+  var KEY = 'ar_news';
+  var NAMES = { travel: 'путешествия', art: 'искусство', exhibitions: 'выставки' };
+  var valid = function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()); };
+  var hint = 'Конверт уже ждёт — осталось вписать адрес.';
+
+  function topics() {
+    return [].slice.call(form.querySelectorAll('input[name=topic]:checked')).map(function (c) { return NAMES[c.value]; });
+  }
+  function bump() { box.classList.remove('is-bump'); void box.offsetWidth; box.classList.add('is-bump'); }
+  function showDone(list, email) {
+    form.hidden = true; done.hidden = false;
+    doneText.textContent = 'Будем писать ' + (list && list.length ? 'про ' + list.join(', ') : 'обо всём понемногу') +
+      (email ? ' на ' + email : '') + '. Первое письмо прилетит, как только выйдет новый гайд.';
+  }
+
+  input.addEventListener('focus', function () { box.classList.add('is-open'); });
+  input.addEventListener('blur', function () { if (!input.value) box.classList.remove('is-open'); });
+  input.addEventListener('input', function () {
+    box.classList.add('is-open');
+    msg.classList.toggle('is-ok', valid(input.value));
+    msg.textContent = !input.value ? hint : valid(input.value) ? 'Адрес подходит — можно отправлять!' : 'Пишем адрес…';
+  });
+  form.addEventListener('change', function (e) {
+    if (e.target.name !== 'topic') return;
+    bump();
+    var t = topics();
+    msg.classList.remove('is-ok');
+    msg.textContent = t.length ? 'В письме будет: ' + t.join(', ') + '.' : 'Ничего не выбрано — пришлём обо всём понемногу.';
+  });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!valid(input.value)) {
+      box.classList.remove('is-error'); void box.offsetWidth; box.classList.add('is-error');
+      msg.classList.remove('is-ok'); msg.textContent = 'Кажется, в адресе опечатка — проверьте, пожалуйста.';
+      input.focus(); return;
+    }
+    var email = input.value.trim(), t = topics();
+    box.classList.remove('is-open', 'is-error'); box.classList.add('is-sent');
+    try { localStorage.setItem(KEY, JSON.stringify({ email: email, topics: t })); } catch (err) {}
+    setTimeout(function () { showDone(t, email); }, 700);
+    /* Чтобы письма реально приходили, подключите сервис рассылок (например, Formspree или Unisender) — здесь отправьте email и темы */
+  });
+  document.getElementById('newsAgain').addEventListener('click', function () {
+    try { localStorage.removeItem(KEY); } catch (err) {}
+    box.classList.remove('is-sent'); done.hidden = true; form.hidden = false;
+    form.reset(); msg.classList.remove('is-ok'); msg.textContent = 'Впишите адрес друга — пришлём и ему.'; input.focus();
+  });
+
+  /* если уже подписались на другой странице — сразу показываем «спасибо» */
+  try {
+    var saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (saved && saved.email) { box.classList.add('is-sent'); showDone(saved.topics, saved.email); }
+  } catch (err) {}
+})();
+
+/* Поделиться страницей: Telegram, ВКонтакте, Pinterest, копирование ссылки.
+   Берём адрес сайта из og:url, чтобы делились настоящей ссылкой на GitHub Pages */
+(function () {
+  var row = document.querySelector('[data-share]');
+  if (!row) return;
+  var meta = function (sel) { var m = document.querySelector(sel); return m ? m.getAttribute('content') : ''; };
+  var url = meta('meta[property="og:url"]') || location.href;
+  var title = meta('meta[property="og:title"]') || document.title;
+  var img = meta('meta[property="og:image"]');
+  var e = encodeURIComponent;
+  var links = {
+    tg: 'https://t.me/share/url?url=' + e(url) + '&text=' + e(title),
+    vk: 'https://vk.com/share.php?url=' + e(url) + '&title=' + e(title) + (img ? '&image=' + e(img) : ''),
+    pin: 'https://pinterest.com/pin/create/button/?url=' + e(url) + '&description=' + e(title) + (img ? '&media=' + e(img) : '')
+  };
+  row.querySelectorAll('a[data-net]').forEach(function (a) { a.href = links[a.dataset.net]; });
+
+  var msg = document.querySelector('[data-share-msg]');
+  var btn = row.querySelector('[data-net="copy"]');
+  function say(t) { msg.textContent = t; clearTimeout(say.t); say.t = setTimeout(function () { msg.textContent = ''; }, 3000); }
+  btn.addEventListener('click', function () {
+    function fallback() {
+      var f = document.createElement('textarea'); f.value = url; f.setAttribute('readonly', '');
+      f.style.position = 'fixed'; f.style.opacity = '0'; document.body.appendChild(f); f.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (err) {}
+      f.remove(); say(ok ? 'Ссылка скопирована' : 'Скопируйте ссылку: ' + url);
+    }
+    try {
+      navigator.clipboard.writeText(url).then(function () { say('Ссылка скопирована'); }, fallback);
+    } catch (err) { fallback(); }
+  });
+})();
+
 /* Появление блоков при прокрутке */
 (function () {
   var items = document.querySelectorAll('.reveal');
