@@ -41,6 +41,13 @@
   .map-back[hidden] { display: none; }
   .map-themes__lbl { flex-basis: 100%; margin-bottom: 2px; font: 600 13px/1.3 var(--font-head); color: var(--ochre); }
 
+  .hero__cta { margin-top: clamp(24px, 3vw, 36px); }
+  .hero__cta .btn { min-height: 56px; padding: 0 30px; font-size: 17px; }
+  .hero__cta .btn i { font-style: normal; transition: transform .25s; }
+  .hero__cta .btn:hover i { transform: translateY(3px); }
+  @media (max-width: 480px) { .hero__cta .btn { width: 100%; } }
+  #start { scroll-margin-top: 70px; }
+
   /* Главная: картинки в карточках «С чего начнём знакомство?» (стили только этой страницы) */
   .card__pic { position: relative; width: 100%; aspect-ratio: 4 / 3.4; }
   .card__pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: transform .35s ease; }
@@ -110,15 +117,7 @@
         <p class="hero__lead2">Мы исследуем другие культуры через непосредственное общение и&nbsp;аналоговые впечатления, которые делают мир шире, а&nbsp;жизнь&nbsp;— полнее.</p>
         <p class="hero__key">Об&nbsp;Африке&nbsp;— без клише и&nbsp;стереотипов</p>
 
-        <form class="subscribe" id="subscribe" action="#" method="post" novalidate>
-          <label class="subscribe__label" for="sub-email">Подпишись на&nbsp;обновления, чтобы стать на&nbsp;шаг ближе</label>
-          <div class="subscribe__row">
-            <input id="sub-email" name="email" type="email" placeholder="ваша@почта.ru" required autocomplete="email">
-            <button type="submit" class="btn btn--accent">Подписаться</button>
-          </div>
-          <p class="subscribe__ok" aria-live="polite"></p>
-          <p class="subscribe__legal">Нажимая «Подписаться», вы соглашаетесь с&nbsp;<a href="privacy.html">политикой конфиденциальности</a> и&nbsp;даёте <a href="consent.html">согласие на&nbsp;рассылку</a>.</p>
-        </form>
+        <div class="hero__cta"><a class="btn btn--accent" href="#start">С&nbsp;чего начать знакомство <i aria-hidden="true">↓</i></a></div>
       </div>
 
       <!-- Африка из картинок -->
@@ -168,8 +167,8 @@
     <section class="map-sec" id="map">
       <div class="wide">
         <p class="lbl">Карта</p>
-        <h2 class="reveal map-ask">Всё ещё не&nbsp;можете определиться?</h2>
-        <p class="sub reveal">Отметьте, что вам интересно, — страны подсветятся цветом темы. Можно выбрать несколько тем сразу. Нажмите на страну, чтобы узнать, что в ней есть.</p>
+        <h2 class="reveal map-ask">Всё ещё не&nbsp;можешь определиться?</h2>
+        <p class="sub reveal">Отметь, что тебе интересно, — страны подсветятся цветом темы. Можно выбрать несколько тем сразу. Нажми на страну, чтобы узнать, что в ней есть.</p>
 
         <div class="map-filters reveal" role="group" aria-label="Темы путешествия">
           <div class="map-chips" id="mapChips"></div>
@@ -187,7 +186,7 @@
           </div>
 
           <div class="map-card reveal" id="mapCard" aria-live="polite">
-            <p class="map-card__name" id="mapName">Выберите одну или несколько тем</p>
+            <p class="map-card__name" id="mapName">Выбери одну или несколько тем</p>
             <p class="map-card__text" id="mapText"></p>
             <a class="btn btn--gold" id="mapLink" href="shop.html#builder" hidden>Собрать свой гайд</a>
             <div class="map-legend" id="mapLegend"></div>
@@ -217,24 +216,24 @@
 
       <div class="news__text">
         <p class="news__kicker">Рассылка</p>
-        <h2 class="news__title" id="newsTitle">Африка рядом&nbsp;— в&nbsp;вашем почтовом ящике</h2>
+        <h2 class="news__title" id="newsTitle">Африка рядом&nbsp;— в&nbsp;твоём почтовом ящике</h2>
         <p class="news__lead">Раз в&nbsp;месяц — новые гайды, истории масок и&nbsp;выставки, на&nbsp;которые стоит сходить. Без спама: только то, что хочется прочитать за&nbsp;чашкой чая.</p>
       </div>
 
       <form class="news__form" id="newsForm" novalidate>
         <fieldset class="news__topics">
-          <legend>О чём вам писать?</legend>
+          <legend>О чём тебе писать?</legend>
           <label><input type="checkbox" name="topic" value="travel" checked><span>Путешествия</span></label>
           <label><input type="checkbox" name="topic" value="art" checked><span>Искусство</span></label>
           <label><input type="checkbox" name="topic" value="exhibitions"><span>Выставки</span></label>
         </fieldset>
         <div class="news__row">
           <label class="sr" for="newsEmail">Электронная почта</label>
-          <input id="newsEmail" name="email" type="email" placeholder="ваша@почта.ru" autocomplete="email" required>
+          <input id="newsEmail" name="email" type="email" placeholder="твоя@почта.ru" autocomplete="email" required>
           <button type="submit">Подписаться</button>
         </div>
         <p class="news__msg" id="newsMsg" aria-live="polite">Конверт уже ждёт — осталось вписать адрес.</p>
-        <p class="news__legal">Нажимая «Подписаться», вы соглашаетесь с&nbsp;<a href="privacy.html">политикой конфиденциальности</a> и&nbsp;даёте <a href="consent.html">согласие на&nbsp;получение рассылки</a>.</p>
+        <p class="news__legal">Нажимая «Подписаться», ты соглашаешься с&nbsp;<a href="privacy.html">политикой конфиденциальности</a> и&nbsp;даёшь <a href="consent.html">согласие на&nbsp;получение рассылки</a>.</p>
       </form>
 
       <div class="news__done" id="newsDone" hidden>
@@ -294,9 +293,9 @@
   <script src="https://cdn.jsdelivr.net/npm/d3-array@3"></script>
   <script src="https://cdn.jsdelivr.net/npm/d3-geo@3"></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
-  <script src="js/main.js?v=202612082300"></script>
+  <script src="js/main.js?v=202612081900"></script>
   <script src="js/collage.js?v=202612082300"></script>
   <script src="js/cursor.js?v=202612082300"></script>
-  <script src="js/map.js?v=202612081845"></script>
+  <script src="js/map.js?v=202612081900"></script>
 </body>
 </html>

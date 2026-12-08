@@ -180,7 +180,7 @@ window.ArCart = (function () {
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim())) {
-      ok.textContent = 'Проверьте адрес почты';
+      ok.textContent = 'Проверь адрес почты';
       input.focus();
       return;
     }
@@ -231,7 +231,7 @@ window.ArCart = (function () {
     e.preventDefault();
     if (!valid(input.value)) {
       box.classList.remove('is-error'); void box.offsetWidth; box.classList.add('is-error');
-      msg.classList.remove('is-ok'); msg.textContent = 'Кажется, в адресе опечатка — проверьте, пожалуйста.';
+      msg.classList.remove('is-ok'); msg.textContent = 'Кажется, в адресе опечатка — проверь, пожалуйста.';
       input.focus(); return;
     }
     var email = input.value.trim(), t = topics();
@@ -243,7 +243,7 @@ window.ArCart = (function () {
   document.getElementById('newsAgain').addEventListener('click', function () {
     try { localStorage.removeItem(KEY); } catch (err) {}
     box.classList.remove('is-sent'); done.hidden = true; form.hidden = false;
-    form.reset(); msg.classList.remove('is-ok'); msg.textContent = 'Впишите адрес друга — пришлём и ему.'; input.focus();
+    form.reset(); msg.classList.remove('is-ok'); msg.textContent = 'Впиши адрес друга — пришлём и ему.'; input.focus();
   });
 
   /* если уже подписались на другой странице — сразу показываем «спасибо» */
@@ -278,7 +278,7 @@ window.ArCart = (function () {
       var f = document.createElement('textarea'); f.value = url; f.setAttribute('readonly', '');
       f.style.position = 'fixed'; f.style.opacity = '0'; document.body.appendChild(f); f.select();
       var ok = false; try { ok = document.execCommand('copy'); } catch (err) {}
-      f.remove(); say(ok ? 'Ссылка скопирована' : 'Скопируйте ссылку: ' + url);
+      f.remove(); say(ok ? 'Ссылка скопирована' : 'Скопируй ссылку: ' + url);
     }
     try {
       navigator.clipboard.writeText(url).then(function () { say('Ссылка скопирована'); }, fallback);
