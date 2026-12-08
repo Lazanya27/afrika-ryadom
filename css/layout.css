@@ -4,6 +4,19 @@
    Меняете меню или подвал — меняйте здесь, и это применится везде.
    ========================================================== */
 
+/* ---------- Шрифты проекта (файлы в папке fonts/) ----------
+   InGlobal — заголовки и логотип, AA Stetica — подзаголовки, кнопки и основной текст. */
+@font-face { font-family: "Inglobal"; src: url("../fonts/inglobal-regular.woff") format("woff"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Inglobal"; src: url("../fonts/inglobal-bold.woff") format("woff"); font-weight: 600 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Inglobal"; src: url("../fonts/inglobal-italic.woff") format("woff"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Inglobal"; src: url("../fonts/inglobal-bolditalic.woff") format("woff"); font-weight: 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "AA Stetica"; src: url("../fonts/stetica-light.woff") format("woff"); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: "AA Stetica"; src: url("../fonts/stetica-regular.woff") format("woff"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "AA Stetica"; src: url("../fonts/stetica-medium.woff") format("woff"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "AA Stetica"; src: url("../fonts/stetica-bold.woff") format("woff"); font-weight: 600 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "AA Stetica"; src: url("../fonts/stetica-black.woff") format("woff"); font-weight: 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "AA Stetica"; src: url("../fonts/stetica-italic.woff") format("woff"); font-weight: 400; font-style: italic; font-display: swap; }
+
 :root {
   --bg:        #FFF8E7;  /* Cosmic Latte */
   --text:      #2A221D;
@@ -16,8 +29,9 @@
   --hero-gold: #C5AF0A;
   --land:      #EADCC2;  /* страны на карте */
 
-  --font-head: "AA Stetica", "Unbounded", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --font-text: "Inglobal", "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-display: "Inglobal", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; /* заголовки, логотип */
+  --font-head: "AA Stetica", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;  /* подзаголовки, кнопки */
+  --font-text: "AA Stetica", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;  /* основной текст */
 
   --gutter: clamp(16px, 5vw, 64px);
   --gap: clamp(64px, 10vw, 120px);
@@ -49,7 +63,7 @@
   font: 600 13px/1.2 var(--font-head);
 }
 .logo {
-  font: 800 15px/1 var(--font-head);
+  font: 700 15px/1 var(--font-display);
   text-transform: uppercase; letter-spacing: .04em;
   text-decoration: none; color: var(--black); white-space: nowrap;
   margin-right: auto;
