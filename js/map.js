@@ -13,6 +13,7 @@
 
   /* Темы путешествия: цвет и страны, где это есть (коды ISO). Добавлять страны — сюда */
   var THEMES = [
+    { id: 'direct',   name: 'Прямой рейс из России',  c: '#2EC4B6', ids: ['818','504','834','231','788','690'] },
     { id: 'safari',   name: 'Сафари',                 c: '#FFC81F', ids: ['834','404','710','072','516','894','716','800','646','454'] },
     { id: 'beach',    name: 'Пляжи и океан',          c: '#3FC1C9', ids: ['834','404','508','450','818','788','504','686'] },
     { id: 'desert',   name: 'Пустыня',                c: '#E8A86B', ids: ['504','818','516','788','012','478'] },
@@ -52,6 +53,17 @@
     '504': { text: 'Медины, ремёсла и современные галереи: собери гайд под свою поездку.', link: 'shop.html#guide-ma', cta: 'Собрать гайд по Марокко' },
     '818': { text: 'Не только пирамиды: музеи Каира, маршруты и местная кухня.', link: 'shop.html#guide-eg', cta: 'Собрать гайд по Египту' }
   };
+
+  /* Прямые рейсы из России: откуда летят и кто летает. Данные Минтранса и перевозчиков на декабрь 2026 — проверяй перед поездкой */
+  var FLIGHTS = {
+    '818': 'Москва, Санкт-Петербург, Екатеринбург, Казань, Уфа, Пермь, Калининград, Минеральные Воды, Краснодар и другие города — в Хургаду и Шарм-эль-Шейх',
+    '504': 'Москва (Домодедово) и Санкт-Петербург — Касабланка, Royal Air Maroc',
+    '834': 'Москва (Внуково) — Занзибар и Дар-эс-Салам, Air Tanzania, 3 раза в неделю',
+    '231': 'Москва (Домодедово) — Аддис-Абеба, Ethiopian Airlines, 6 раз в неделю',
+    '788': 'Москва — рейсы тунисских авиакомпаний, расписание зависит от сезона',
+    '690': 'Москва — Маэ, «Аэрофлот»'
+  };
+  var FLIGHTS_UPD = 'декабрь 2026';
 
   var SOON = {
     text: 'Материалы об этой стране готовятся. Подпишись, чтобы узнать первыми.',
@@ -123,6 +135,15 @@
       var i = document.createElement('i'); s.appendChild(i); s.appendChild(document.createTextNode(t.name)); box.appendChild(s);
     });
     box.hidden = !th.length;
+    var fl = document.getElementById('mapFlight');
+    if (!fl) { fl = document.createElement('p'); fl.id = 'mapFlight'; fl.className = 'map-flight'; nameEl.parentNode.insertBefore(fl, textEl); }
+    fl.textContent = '';
+    var b1 = document.createElement('b');
+    b1.textContent = FLIGHTS[id] ? '✈ Прямые рейсы из России' : '✈ Прямых рейсов из России нет';
+    fl.appendChild(b1);
+    fl.appendChild(document.createTextNode(FLIGHTS[id] ? FLIGHTS[id] + ' · данные на ' + FLIGHTS_UPD : 'Только с пересадкой, например через Стамбул, Дубай или Аддис-Абебу'));
+    fl.classList.toggle('is-direct', !!FLIGHTS[id]);
+    fl.hidden = false;
     var back = document.getElementById('mapBack');
     if (!back) {
       back = document.createElement('button'); back.type = 'button'; back.id = 'mapBack'; back.className = 'map-back';
@@ -153,6 +174,7 @@
     textEl.textContent = ''; /* в карточке только заголовок; текст появляется у выбранной страны */
     linkEl.hidden = true; /* кнопка появляется только у выбранной страны */
     var tb = document.getElementById('mapThemes'); if (tb) tb.hidden = true;
+    var fb = document.getElementById('mapFlight'); if (fb) fb.hidden = true;
     renderList();
     var sel = THEMES.filter(function (t) { return selected.indexOf(t.id) > -1; });
     legend.innerHTML = '';
@@ -249,7 +271,7 @@
 
   function tipText(id, name) {
     var hit = THEMES.filter(function (t) { return selected.indexOf(t.id) > -1 && t.ids.indexOf(id) > -1; });
-    return hit.length ? name + ' — ' + hit.map(function (t) { return t.name.toLowerCase(); }).join(', ') : name;
+    return hit.length ? name + ' — ' + hit.map(function (t) { return t.name.charAt(0).toLowerCase() + t.name.slice(1); }).join(', ') : name;
   }
   function showTip(name, e) {
     var r = wrap.getBoundingClientRect();
