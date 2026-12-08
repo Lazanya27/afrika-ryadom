@@ -28,6 +28,7 @@
   function themesOf(id) { return THEMES.filter(function (t) { return t.ids.indexOf(id) > -1; }); }
 
   var linkEl = document.getElementById('mapLink');
+  var DEF = { name: nameEl.textContent, text: textEl.textContent, cta: linkEl.textContent, link: linkEl.getAttribute('href') };
 
   /* Страны Африки: код ISO → название по-русски */
   var RU = {
@@ -74,9 +75,21 @@
     chips.querySelectorAll('.map-chip').forEach(function (b) { b.setAttribute('aria-pressed', selected.indexOf(b.dataset.theme) > -1 ? 'true' : 'false'); });
     resetBtn.disabled = !selected.length;
     var n = window.__mapApply ? window.__mapApply() : null;
-    if (!selected.length) countEl.textContent = 'Выберите одну или несколько тем';
-    else if (n === null) countEl.textContent = 'Выбрано тем: ' + selected.length;
-    else countEl.textContent = n ? 'Подходит ' + n + ' ' + word(n) : 'Таких стран пока нет';
+    /* число стран считаем и без загруженной карты: страна подходит, если есть хотя бы в одной выбранной теме */
+    if (n === null) {
+      var seen = {};
+      THEMES.forEach(function (t) { if (selected.indexOf(t.id) > -1) t.ids.forEach(function (id) { seen[id] = 1; }); });
+      n = Object.keys(seen).length;
+    }
+    countEl.textContent = selected.length ? 'Выбрано тем: ' + selected.length : 'Выберите одну или несколько тем';
+    /* заголовок карточки справа: «Вам подходят N стран» вместо «54 страны» */
+    if (window.__mapDeselect) window.__mapDeselect();
+    nameEl.textContent = !selected.length ? DEF.name
+      : n ? 'Вам ' + (n % 10 === 1 && n % 100 !== 11 ? 'подходит ' : 'подходят ') + n + ' ' + word(n)
+      : 'Таких стран пока нет';
+    textEl.textContent = selected.length && n ? 'Нажмите на подсвеченную страну, чтобы узнать, что в ней есть.' : DEF.text;
+    linkEl.textContent = DEF.cta; linkEl.setAttribute('href', DEF.link);
+    var tb = document.getElementById('mapThemes'); if (tb) tb.hidden = true;
     var sel = THEMES.filter(function (t) { return selected.indexOf(t.id) > -1; });
     legend.innerHTML = '';
     var items = sel.length
@@ -165,6 +178,7 @@
       box.hidden = !th.length;
     }
 
+    window.__mapDeselect = function () { if (active) { active.classList.remove('is-active'); active = null; } };
     window.__mapApply = function () {
       var sel = THEMES.filter(function (t) { return selected.indexOf(t.id) > -1; });
       svg.parentNode.classList.toggle('is-filtering', sel.length > 0);
