@@ -71,6 +71,69 @@
     chips.appendChild(b);
   });
   function word(n) { var a = n % 10, b = n % 100; return a === 1 && b !== 11 ? 'страна' : a >= 2 && a <= 4 && (b < 12 || b > 14) ? 'страны' : 'стран'; }
+  /* Список подходящих стран под заголовком «Вам подходят N стран» */
+  function matchedIds() {
+    var seen = {};
+    THEMES.forEach(function (t) { if (selected.indexOf(t.id) > -1) t.ids.forEach(function (id) { seen[id] = 1; }); });
+    return Object.keys(seen);
+  }
+  function listBox() {
+    var box = document.getElementById('mapList');
+    if (!box) { box = document.createElement('ul'); box.id = 'mapList'; box.className = 'map-list'; nameEl.parentNode.insertBefore(box, nameEl.nextSibling); }
+    return box;
+  }
+  function renderList() {
+    var box = listBox(); box.innerHTML = '';
+    var back = document.getElementById('mapBack'); if (back) back.hidden = true;
+    if (!selected.length) { box.hidden = true; return; }
+    var ids = matchedIds().filter(function (id) { return RU[id]; })
+      .sort(function (a, b) { return RU[a].localeCompare(RU[b], 'ru'); });
+    ids.forEach(function (id) {
+      var hit = THEMES.filter(function (t) { return selected.indexOf(t.id) > -1 && t.ids.indexOf(id) > -1; });
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button'; b.dataset.id = id;
+      b.style.setProperty('--c', hit.length > 1 ? MULTI : hit[0].c);
+      b.innerHTML = '<i aria-hidden="true"></i>'; b.appendChild(document.createTextNode(RU[id]));
+      li.appendChild(b); box.appendChild(li);
+    });
+    box.hidden = !ids.length;
+  }
+  /* клик по стране в списке — показываем страну, темы не сбрасываем */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('#mapList button'); if (!b) return;
+    showCountry(b.dataset.id, RU[b.dataset.id], true);
+  });
+  /* Карточка страны: название, чем известна (темы), описание и кнопка */
+  function showCountry(id, name, fromList) {
+    if (!fromList && selected.length) { selected = []; applyFilter(); } /* клик по карте сбрасывает фильтры */
+    if (window.__mapMark) window.__mapMark(id);
+    var info = INFO[id] || SOON;
+    var th = themesOf(id);
+    nameEl.textContent = name;
+    listBox().hidden = true;
+    textEl.textContent = info.text;
+    linkEl.hidden = false;
+    linkEl.textContent = info.cta;
+    linkEl.setAttribute('href', info.link);
+    var box = document.getElementById('mapThemes');
+    if (!box) { box = document.createElement('div'); box.id = 'mapThemes'; box.className = 'map-themes'; nameEl.parentNode.insertBefore(box, textEl); }
+    box.innerHTML = th.length ? '<b class="map-themes__lbl">Чем известна:</b>' : '';
+    th.forEach(function (t) {
+      var s = document.createElement('span'); s.style.setProperty('--c', t.c);
+      var i = document.createElement('i'); s.appendChild(i); s.appendChild(document.createTextNode(t.name)); box.appendChild(s);
+    });
+    box.hidden = !th.length;
+    var back = document.getElementById('mapBack');
+    if (!back) {
+      back = document.createElement('button'); back.type = 'button'; back.id = 'mapBack'; back.className = 'map-back';
+      back.addEventListener('click', function () { applyFilter(); });
+      nameEl.parentNode.insertBefore(back, nameEl);
+    }
+    var n = matchedIds().length;
+    back.textContent = '← Ко всем ' + n + ' ' + (n % 10 === 1 && n % 100 !== 11 ? 'стране' : 'странам');
+    back.hidden = !(fromList && selected.length);
+  }
+
   function applyFilter() {
     chips.querySelectorAll('.map-chip').forEach(function (b) { b.setAttribute('aria-pressed', selected.indexOf(b.dataset.theme) > -1 ? 'true' : 'false'); });
     resetBtn.disabled = !selected.length;
@@ -81,15 +144,16 @@
       THEMES.forEach(function (t) { if (selected.indexOf(t.id) > -1) t.ids.forEach(function (id) { seen[id] = 1; }); });
       n = Object.keys(seen).length;
     }
-    countEl.textContent = selected.length ? 'Выбрано тем: ' + selected.length : 'Выберите одну или несколько тем';
+    countEl.textContent = selected.length ? 'Выбрано тем: ' + selected.length : '';
     /* заголовок карточки справа: «Вам подходят N стран» вместо «54 страны» */
     if (window.__mapDeselect) window.__mapDeselect();
     nameEl.textContent = !selected.length ? DEF.name
-      : n ? 'Вам ' + (n % 10 === 1 && n % 100 !== 11 ? 'подходит ' : 'подходят ') + n + ' ' + word(n)
+      : n ? 'Вам ' + (n % 10 === 1 && n % 100 !== 11 ? 'подходит ' : 'подходят ') + n + '\u00a0' + word(n)
       : 'Таких стран пока нет';
-    textEl.textContent = selected.length && n ? 'Нажмите на подсвеченную страну, чтобы узнать, что в ней есть.' : DEF.text;
-    linkEl.textContent = DEF.cta; linkEl.setAttribute('href', DEF.link);
+    textEl.textContent = ''; /* в карточке только заголовок; текст появляется у выбранной страны */
+    linkEl.hidden = true; /* кнопка появляется только у выбранной страны */
     var tb = document.getElementById('mapThemes'); if (tb) tb.hidden = true;
+    renderList();
     var sel = THEMES.filter(function (t) { return selected.indexOf(t.id) > -1; });
     legend.innerHTML = '';
     var items = sel.length
@@ -158,25 +222,13 @@
     });
     status.hidden = true;
 
-    function select(el, id, name) {
+    function select(el, id, name) { showCountry(id, name, false); }
+    /* подсветить выбранную страну на карте */
+    window.__mapMark = function (id) {
       if (active) active.classList.remove('is-active');
-      active = el;
-      el.classList.add('is-active');
-      var info = INFO[id] || SOON;
-      var th = themesOf(id);
-      nameEl.textContent = name;
-      textEl.textContent = info.text;
-      linkEl.textContent = info.cta;
-      linkEl.setAttribute('href', info.link);
-      var box = document.getElementById('mapThemes');
-      if (!box) { box = document.createElement('div'); box.id = 'mapThemes'; box.className = 'map-themes'; textEl.parentNode.insertBefore(box, textEl.nextSibling); }
-      box.innerHTML = '';
-      th.forEach(function (t) {
-        var s = document.createElement('span'); s.style.setProperty('--c', t.c);
-        var i = document.createElement('i'); s.appendChild(i); s.appendChild(document.createTextNode(t.name)); box.appendChild(s);
-      });
-      box.hidden = !th.length;
-    }
+      active = null;
+      els.forEach(function (el) { if (el._id === id) { active = el; el.classList.add('is-active'); } });
+    };
 
     window.__mapDeselect = function () { if (active) { active.classList.remove('is-active'); active = null; } };
     window.__mapApply = function () {
