@@ -14,8 +14,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Unbounded:wght@400;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/layout.css?v=202612082100">
-  <link rel="stylesheet" href="css/style.css?v=202612082100">
+  <link rel="stylesheet" href="css/layout.css?v=202612082300">
+  <link rel="stylesheet" href="css/style.css?v=202612082300">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -26,21 +26,22 @@
       <a class="logo" href="index.html"><img class="logo__img" src="img/logo.webp" alt="" width="50" height="32"><b class="logo__text">Африка <span>рядом</span></b></a>
 
       <nav class="nav" id="nav" aria-label="Разделы сайта">
-        <a href="guides.html">Путешествия</a>
+        <a href="index.html#map">Путешествия</a>
         <div class="nav__drop" data-section="art">
-          <button class="nav__drop-btn" type="button" aria-expanded="false">Искусство ▾</button>
+          <a class="nav__drop-link" href="art.html">Искусство и культура</a><button class="nav__drop-btn" type="button" aria-expanded="false" aria-label="Открыть разделы «Искусства и культуры»">▾</button>
           <div class="nav__drop-list">
-            <a href="art.html#traditional">Традиционное</a>
-            <a href="art.html#modern">Современное</a>
+            <a href="art.html#traditional">Традиции</a>
+            <a href="art.html#modern">Современность</a>
             <a href="art.html#gallery">Виртуальная галерея</a>
           </div>
         </div>
         <div class="nav__drop" data-section="shop">
-          <button class="nav__drop-btn" type="button" aria-expanded="false">Магазин ▾</button>
+          <a class="nav__drop-link" href="shop.html">Магазин</a><button class="nav__drop-btn" type="button" aria-expanded="false" aria-label="Открыть разделы магазина">▾</button>
           <div class="nav__drop-list">
-            <a href="guides.html#ready">Чек-листы</a>
-            <a href="guides.html#builder">Гайды</a>
-            <a href="shop.html">Арт-объекты и книги</a>
+            <a href="shop.html#builder">Гайды</a>
+            <a href="shop.html#ready">Чек-листы</a>
+            <a href="shop.html#art">Арт-объекты</a>
+            <a href="shop.html#books">Книги</a>
           </div>
         </div>
         <a href="about.html" aria-current="page">О проекте</a>
@@ -52,7 +53,7 @@
       <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Меню"><i aria-hidden="true"></i><span class="burger__txt">Меню</span></button>
 
       <!-- Корзина: всегда в правом верхнем углу -->
-      <a href="guides.html#cart" class="cart" aria-label="Корзина: товаров нет" data-cart-link>
+      <a href="shop.html#cart" class="cart" aria-label="Корзина: товаров нет" data-cart-link>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20.5" r="1.4" fill="currentColor"/><circle cx="17" cy="20.5" r="1.4" fill="currentColor"/></svg>
         <span class="cart__count" data-cart-count hidden>0</span>
       </a>
@@ -63,10 +64,15 @@
     <section class="stub">
       <div class="wide reveal">
         <p class="lbl">О проекте</p>
-        <h1>Почему даже образованные люди в России так мало знают об Африке?</h1>
-        <p class="sub">«Африка рядом» начался с этого вопроса. Автор проекта — востоковед-африканист по образованию. Всё началось с интереса к африканским маскам и с африканских кураторов, которые рассказывают истории своих стран без колониальной оптики. Подробный рассказ о проекте скоро будет здесь.</p>
+        <h1>Почему мы так мало знаем об&nbsp;Африке?</h1>
+        <div class="about__text">
+          <p>Привет! Меня зовут Аня Блинова, по&nbsp;базовому образованию я&nbsp;востоковед-африканист.</p>
+          <p>В&nbsp;какой-то момент я&nbsp;заметила странную вещь. В&nbsp;первой части своей профессии я&nbsp;действительно разбираюсь: я&nbsp;востоковед и&nbsp;знаю об&nbsp;этом много. А&nbsp;если взять вторую часть, африканистику, мои знания сильно ограничены. И&nbsp;мне стало интересно: почему так?</p>
+          <p>Почему мы почти не&nbsp;изучаем этот континент и&nbsp;знаем о&nbsp;нём лишь в&nbsp;общих чертах? Египетские древности&nbsp;— и&nbsp;«не&nbsp;ходите, дети, в&nbsp;Африку гулять». Откуда в&nbsp;нас столько стереотипов? Почему мы так редко бываем на&nbsp;этом континенте?</p>
+          <p class="about__accent">Чтобы разобраться в&nbsp;этом и&nbsp;найти ответы, я&nbsp;создала «Африку рядом».</p>
+        </div>
         <div class="stub__links">
-          <a class="btn btn--gold" href="guides.html">Гайды и чек-листы</a>
+          <a class="btn btn--gold" href="shop.html">В магазин</a>
           <a class="btn btn--line" href="index.html">На главную</a>
         </div>
       </div>
@@ -125,11 +131,11 @@
         <p class="footer__claim">Проект о знакомстве с другими культурами через искусство и путешествия</p>
       </div>
       <nav class="footer__nav" aria-label="Меню в подвале">
-        <a href="guides.html">Путешествия</a>
-        <a href="masks.html">Искусство</a>
-        <a href="guides.html#ready">Чек-листы</a>
-        <a href="guides.html#builder">Гайды</a>
-        <a href="shop.html">Арт-объекты и книги</a>
+        <a href="index.html#map">Путешествия</a>
+        <a href="art.html">Искусство и культура</a>
+        <a href="shop.html#ready">Чек-листы</a>
+        <a href="shop.html#builder">Гайды</a>
+        <a href="shop.html#art">Арт-объекты и книги</a>
         <a href="about.html">О проекте</a>
         <a href="contacts.html">Контакты</a>
       </nav>
@@ -165,6 +171,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=202612082100"></script>
+  <script src="js/main.js?v=202612082300"></script>
 </body>
 </html>

@@ -14,8 +14,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Unbounded:wght@400;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/layout.css?v=202612082100">
-  <link rel="stylesheet" href="css/style.css?v=202612082100">
+  <link rel="stylesheet" href="css/layout.css?v=202612082300">
+  <link rel="stylesheet" href="css/style.css?v=202612082300">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -26,21 +26,22 @@
       <a class="logo" href="index.html"><img class="logo__img" src="img/logo.webp" alt="" width="50" height="32"><b class="logo__text">Африка <span>рядом</span></b></a>
 
       <nav class="nav" id="nav" aria-label="Разделы сайта">
-        <a href="guides.html">Путешествия</a>
+        <a href="index.html#map">Путешествия</a>
         <div class="nav__drop" data-section="art">
-          <button class="nav__drop-btn" type="button" aria-expanded="false">Искусство ▾</button>
+          <a class="nav__drop-link" href="art.html">Искусство и культура</a><button class="nav__drop-btn" type="button" aria-expanded="false" aria-label="Открыть разделы «Искусства и культуры»">▾</button>
           <div class="nav__drop-list">
-            <a href="art.html#traditional">Традиционное</a>
-            <a href="art.html#modern">Современное</a>
+            <a href="art.html#traditional">Традиции</a>
+            <a href="art.html#modern">Современность</a>
             <a href="art.html#gallery">Виртуальная галерея</a>
           </div>
         </div>
         <div class="nav__drop" data-section="shop">
-          <button class="nav__drop-btn" type="button" aria-expanded="false">Магазин ▾</button>
+          <a class="nav__drop-link" href="shop.html">Магазин</a><button class="nav__drop-btn" type="button" aria-expanded="false" aria-label="Открыть разделы магазина">▾</button>
           <div class="nav__drop-list">
-            <a href="guides.html#ready">Чек-листы</a>
-            <a href="guides.html#builder">Гайды</a>
-            <a href="shop.html">Арт-объекты и книги</a>
+            <a href="shop.html#builder">Гайды</a>
+            <a href="shop.html#ready">Чек-листы</a>
+            <a href="shop.html#art">Арт-объекты</a>
+            <a href="shop.html#books">Книги</a>
           </div>
         </div>
         <a href="about.html">О проекте</a>
@@ -52,7 +53,7 @@
       <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Меню"><i aria-hidden="true"></i><span class="burger__txt">Меню</span></button>
 
       <!-- Корзина: всегда в правом верхнем углу -->
-      <a href="guides.html#cart" class="cart" aria-label="Корзина: товаров нет" data-cart-link>
+      <a href="shop.html#cart" class="cart" aria-label="Корзина: товаров нет" data-cart-link>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20.5" r="1.4" fill="currentColor"/><circle cx="17" cy="20.5" r="1.4" fill="currentColor"/></svg>
         <span class="cart__count" data-cart-count hidden>0</span>
       </a>
@@ -155,7 +156,7 @@
           <div class="map-card reveal" id="mapCard" aria-live="polite">
             <p class="map-card__name" id="mapName">54 страны</p>
             <p class="map-card__text" id="mapText">Гайды уже есть по Танзании с Занзибаром, Марокко и Египту. Остальные страны добавим следом — подпишитесь, чтобы узнать первыми.</p>
-            <a class="btn btn--gold" id="mapLink" href="guides.html#builder">Собрать свой гайд</a>
+            <a class="btn btn--gold" id="mapLink" href="shop.html#builder">Собрать свой гайд</a>
             <div class="map-legend" id="mapLegend"></div>
           </div>
         </div>
@@ -216,11 +217,11 @@
         <p class="footer__claim">Проект о знакомстве с другими культурами через искусство и путешествия</p>
       </div>
       <nav class="footer__nav" aria-label="Меню в подвале">
-        <a href="guides.html">Путешествия</a>
-        <a href="masks.html">Искусство</a>
-        <a href="guides.html#ready">Чек-листы</a>
-        <a href="guides.html#builder">Гайды</a>
-        <a href="shop.html">Арт-объекты и книги</a>
+        <a href="index.html#map">Путешествия</a>
+        <a href="art.html">Искусство и культура</a>
+        <a href="shop.html#ready">Чек-листы</a>
+        <a href="shop.html#builder">Гайды</a>
+        <a href="shop.html#art">Арт-объекты и книги</a>
         <a href="about.html">О проекте</a>
         <a href="contacts.html">Контакты</a>
       </nav>
@@ -260,9 +261,9 @@
   <script src="https://cdn.jsdelivr.net/npm/d3-array@3"></script>
   <script src="https://cdn.jsdelivr.net/npm/d3-geo@3"></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
-  <script src="js/main.js?v=202612082100"></script>
-  <script src="js/collage.js?v=202612082100"></script>
-  <script src="js/cursor.js?v=202612082100"></script>
-  <script src="js/map.js?v=202612082100"></script>
+  <script src="js/main.js?v=202612082300"></script>
+  <script src="js/collage.js?v=202612082300"></script>
+  <script src="js/cursor.js?v=202612082300"></script>
+  <script src="js/map.js?v=202612082300"></script>
 </body>
 </html>

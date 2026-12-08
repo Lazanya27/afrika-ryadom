@@ -14,8 +14,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Unbounded:wght@400;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/layout.css?v=202612082100">
-  <link rel="stylesheet" href="css/style.css?v=202612082100">
+  <link rel="stylesheet" href="css/layout.css?v=202612082300">
+  <link rel="stylesheet" href="css/style.css?v=202612082300">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -26,21 +26,22 @@
       <a class="logo" href="index.html"><img class="logo__img" src="img/logo.webp" alt="" width="50" height="32"><b class="logo__text">Африка <span>рядом</span></b></a>
 
       <nav class="nav" id="nav" aria-label="Разделы сайта">
-        <a href="guides.html">Путешествия</a>
+        <a href="index.html#map">Путешествия</a>
         <div class="nav__drop" data-section="art">
-          <button class="nav__drop-btn" type="button" aria-expanded="false">Искусство ▾</button>
+          <a class="nav__drop-link" href="art.html">Искусство и культура</a><button class="nav__drop-btn" type="button" aria-expanded="false" aria-label="Открыть разделы «Искусства и культуры»">▾</button>
           <div class="nav__drop-list">
-            <a href="art.html#traditional">Традиционное</a>
-            <a href="art.html#modern">Современное</a>
+            <a href="art.html#traditional">Традиции</a>
+            <a href="art.html#modern">Современность</a>
             <a href="art.html#gallery">Виртуальная галерея</a>
           </div>
         </div>
         <div class="nav__drop" data-section="shop">
-          <button class="nav__drop-btn" type="button" aria-expanded="false">Магазин ▾</button>
+          <a class="nav__drop-link" href="shop.html">Магазин</a><button class="nav__drop-btn" type="button" aria-expanded="false" aria-label="Открыть разделы магазина">▾</button>
           <div class="nav__drop-list">
-            <a href="guides.html#ready">Чек-листы</a>
-            <a href="guides.html#builder">Гайды</a>
-            <a href="shop.html">Арт-объекты и книги</a>
+            <a href="shop.html#builder">Гайды</a>
+            <a href="shop.html#ready">Чек-листы</a>
+            <a href="shop.html#art">Арт-объекты</a>
+            <a href="shop.html#books">Книги</a>
           </div>
         </div>
         <a href="about.html">О проекте</a>
@@ -52,7 +53,7 @@
       <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Меню"><i aria-hidden="true"></i><span class="burger__txt">Меню</span></button>
 
       <!-- Корзина: всегда в правом верхнем углу -->
-      <a href="guides.html#cart" class="cart" aria-label="Корзина: товаров нет" data-cart-link>
+      <a href="shop.html#cart" class="cart" aria-label="Корзина: товаров нет" data-cart-link>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20.5" r="1.4" fill="currentColor"/><circle cx="17" cy="20.5" r="1.4" fill="currentColor"/></svg>
         <span class="cart__count" data-cart-count hidden>0</span>
       </a>
@@ -64,14 +65,23 @@
       <div class="wide reveal">
         <p class="lbl">Контакты</p>
         <h1>Напишите нам</h1>
-        <p class="sub">Вопросы о гайдах, сотрудничество с галереями и музеями, идеи для статей — пишите, ответим.</p>
+        <p class="sub">Вопросы о гайдах, сотрудничество с галереями и музеями, идеи для статей&nbsp;— пишите, ответим.</p>
         <ul class="stub__contacts">
           <li><span>Telegram</span><a href="https://t.me/africanearby" target="_blank" rel="noopener">t.me/africanearby</a></li>
         </ul>
-        <div class="stub__links">
-          <a class="btn btn--gold" href="guides.html">Гайды и чек-листы</a>
-          <a class="btn btn--line" href="index.html">На главную</a>
-        </div>
+        <form class="fb" id="fbForm" novalidate>
+          <label class="fb__field"><span>Сообщение</span>
+            <textarea name="message" rows="5" placeholder="Вопрос, идея, предложение о сотрудничестве…" required></textarea></label>
+          <div class="fb__row">
+            <label class="fb__field"><span>Как к вам обращаться</span>
+              <input type="text" name="name" placeholder="Имя" autocomplete="given-name"></label>
+            <label class="fb__field"><span>Как с вами связаться</span>
+              <input type="text" name="contact" placeholder="Email, телефон или Telegram" autocomplete="email" required></label>
+          </div>
+          <label class="fb__consent"><input type="checkbox" name="agree" required> <span>Согласна(ен) на&nbsp;обработку персональных данных по&nbsp;<a href="privacy.html" target="_blank">политике конфиденциальности</a></span></label>
+          <button class="btn btn--accent" type="submit">Отправить</button>
+          <p class="fb__msg" id="fbMsg" aria-live="polite"></p>
+        </form>
       </div>
     </section>
   </main>
@@ -128,11 +138,11 @@
         <p class="footer__claim">Проект о знакомстве с другими культурами через искусство и путешествия</p>
       </div>
       <nav class="footer__nav" aria-label="Меню в подвале">
-        <a href="guides.html">Путешествия</a>
-        <a href="masks.html">Искусство</a>
-        <a href="guides.html#ready">Чек-листы</a>
-        <a href="guides.html#builder">Гайды</a>
-        <a href="shop.html">Арт-объекты и книги</a>
+        <a href="index.html#map">Путешествия</a>
+        <a href="art.html">Искусство и культура</a>
+        <a href="shop.html#ready">Чек-листы</a>
+        <a href="shop.html#builder">Гайды</a>
+        <a href="shop.html#art">Арт-объекты и книги</a>
         <a href="about.html">О проекте</a>
         <a href="contacts.html">Контакты</a>
       </nav>
@@ -168,6 +178,24 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=202612082100"></script>
+  <script>
+  /* Форма обратной связи. Пока без сервера: показывает подтверждение.
+     Чтобы письма приходили на почту, подключите Formspree (formspree.io): укажите action="https://formspree.io/f/ВАШ_КОД" method="post" у формы и удалите preventDefault ниже. */
+  (function(){
+    var f=document.getElementById('fbForm'), msg=document.getElementById('fbMsg');
+    f.addEventListener('submit', function(e){
+      e.preventDefault();
+      var bad=function(el,t){ el.classList.add('is-bad'); el.focus(); msg.className='fb__msg is-err'; msg.textContent=t; };
+      [].forEach.call(f.querySelectorAll('.is-bad'), function(el){ el.classList.remove('is-bad'); });
+      if(f.message.value.trim().length<3) return bad(f.message,'Напишите, пожалуйста, сообщение.');
+      if(f.contact.value.trim().length<4) return bad(f.contact,'Оставьте email, телефон или Telegram — иначе мы не сможем ответить.');
+      if(!f.agree.checked){ f.agree.focus(); msg.className='fb__msg is-err'; msg.textContent='Нужно согласие на обработку данных.'; return; }
+      msg.className='fb__msg is-ok';
+      msg.textContent='Спасибо'+(f.name.value.trim()? ', '+f.name.value.trim() : '')+'! Сообщение отправлено — ответим по указанному контакту.';
+      f.reset();
+    });
+  })();
+  </script>
+  <script src="js/main.js?v=202612082300"></script>
 </body>
 </html>

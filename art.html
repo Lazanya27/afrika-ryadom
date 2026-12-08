@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Искусство — Африка рядом</title>
+  <title>Искусство и культура — Африка рядом</title>
   <meta name="description" content="Традиционное и современное искусство Африки и виртуальная галерея: маски, скульптура, художники и выставки.">
-  <meta property="og:title" content="Искусство — Африка рядом">
+  <meta property="og:title" content="Искусство и культура — Африка рядом">
   <meta property="og:description" content="Традиционное и современное искусство Африки и виртуальная галерея: маски, скульптура, художники и выставки.">
   <meta property="og:image" content="https://lazanya27.github.io/afrika-ryadom/img/hero_og.jpg">
   <meta property="og:url" content="https://lazanya27.github.io/afrika-ryadom/art.html">
@@ -14,8 +14,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Unbounded:wght@400;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/layout.css?v=202612082100">
-  <link rel="stylesheet" href="css/style.css?v=202612082100">
+  <link rel="stylesheet" href="css/layout.css?v=202612082300">
+  <link rel="stylesheet" href="css/style.css?v=202612082300">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -26,21 +26,22 @@
       <a class="logo" href="index.html"><img class="logo__img" src="img/logo.webp" alt="" width="50" height="32"><b class="logo__text">Африка <span>рядом</span></b></a>
 
       <nav class="nav" id="nav" aria-label="Разделы сайта">
-        <a href="guides.html">Путешествия</a>
+        <a href="index.html#map">Путешествия</a>
         <div class="nav__drop is-current" data-section="art">
-          <button class="nav__drop-btn" type="button" aria-expanded="false">Искусство ▾</button>
+          <a class="nav__drop-link" href="art.html">Искусство и культура</a><button class="nav__drop-btn" type="button" aria-expanded="false" aria-label="Открыть разделы «Искусства и культуры»">▾</button>
           <div class="nav__drop-list">
-            <a href="art.html#traditional">Традиционное</a>
-            <a href="art.html#modern">Современное</a>
+            <a href="art.html#traditional">Традиции</a>
+            <a href="art.html#modern">Современность</a>
             <a href="art.html#gallery">Виртуальная галерея</a>
           </div>
         </div>
         <div class="nav__drop" data-section="shop">
-          <button class="nav__drop-btn" type="button" aria-expanded="false">Магазин ▾</button>
+          <a class="nav__drop-link" href="shop.html">Магазин</a><button class="nav__drop-btn" type="button" aria-expanded="false" aria-label="Открыть разделы магазина">▾</button>
           <div class="nav__drop-list">
-            <a href="guides.html#ready">Чек-листы</a>
-            <a href="guides.html#builder">Гайды</a>
-            <a href="shop.html">Арт-объекты и книги</a>
+            <a href="shop.html#builder">Гайды</a>
+            <a href="shop.html#ready">Чек-листы</a>
+            <a href="shop.html#art">Арт-объекты</a>
+            <a href="shop.html#books">Книги</a>
           </div>
         </div>
         <a href="about.html">О проекте</a>
@@ -52,7 +53,7 @@
       <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Меню"><i aria-hidden="true"></i><span class="burger__txt">Меню</span></button>
 
       <!-- Корзина: всегда в правом верхнем углу -->
-      <a href="guides.html#cart" class="cart" aria-label="Корзина: товаров нет" data-cart-link>
+      <a href="shop.html#cart" class="cart" aria-label="Корзина: товаров нет" data-cart-link>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20.5" r="1.4" fill="currentColor"/><circle cx="17" cy="20.5" r="1.4" fill="currentColor"/></svg>
         <span class="cart__count" data-cart-count hidden>0</span>
       </a>
@@ -62,12 +63,12 @@
   <main>
     <section class="art-hero">
       <div class="wide reveal">
-        <p class="lbl">Искусство</p>
+        <p class="lbl">Искусство и культура</p>
         <h1>Искусство Африки&nbsp;— от&nbsp;масок до&nbsp;современных художников</h1>
         <p class="sub">Рассказываем о&nbsp;традиционном и&nbsp;современном искусстве без клише: кто, зачем и&nbsp;для кого это сделал — и&nbsp;как это смотреть.</p>
         <nav class="art-tabs" aria-label="Разделы искусства">
-          <a href="#traditional">Традиционное</a>
-          <a href="#modern">Современное</a>
+          <a href="#traditional">Традиции</a>
+          <a href="#modern">Современность</a>
           <a href="#gallery">Виртуальная галерея</a>
         </nav>
       </div>
@@ -75,7 +76,7 @@
 
     <section class="art-sec" id="traditional">
       <div class="wide">
-        <p class="lbl">Традиционное искусство</p>
+        <p class="lbl">Традиции</p>
         <h2 class="reveal">Маски, скульптура, ритуальные предметы</h2>
         <p class="sub reveal">Вещи, которые веками работали в&nbsp;обрядах, а&nbsp;потом оказались в&nbsp;музеях и&nbsp;на&nbsp;аукционах. Учимся отличать древность от&nbsp;сувенира и&nbsp;видеть в&nbsp;маске не&nbsp;экзотику, а&nbsp;смысл.</p>
         <a class="art-feature reveal" href="masks.html">
@@ -92,13 +93,44 @@
 
     <section class="art-sec art-sec--alt" id="modern">
       <div class="wide">
-        <p class="lbl">Современное искусство</p>
+        <p class="lbl">Современность</p>
         <h2 class="reveal">Художники, которые говорят своим языком</h2>
         <p class="sub reveal">Современные авторы из&nbsp;Африки и&nbsp;те, на&nbsp;кого повлияло африканское искусство, — от&nbsp;Баския до&nbsp;сенегальских художников из&nbsp;Дакара. Истории, работы и&nbsp;выставки, на&nbsp;которые стоит сходить.</p>
-        <div class="art-soon reveal">
-          <p><b>Скоро:</b> первые истории художников. Подпишитесь, чтобы не&nbsp;пропустить.</p>
-          <a class="btn btn--gold" href="#news">Подписаться на рассылку</a>
-        </div>
+        <details class="sb reveal" id="dakar">
+          <summary class="sb__head">
+            <span class="sb__tag">Раскадровка · Сенегал</span>
+            <span class="sb__title">Дакар: город, где искусство выходит на&nbsp;улицу</span>
+            <span class="sb__lead">От фестиваля 1966 года до&nbsp;биеннале и&nbsp;граффити в&nbsp;Медине — шесть кадров будущего лонгрида.</span>
+            <span class="sb__go"><span class="sb__open">Открыть раскадровку</span><span class="sb__close">Свернуть</span> <i aria-hidden="true">↓</i></span>
+          </summary>
+          <ol class="sb__frames">
+              <li class="sb__frame">
+                <div class="sb__shot"><span class="sb__num">Кадр 1</span><p><b>В&nbsp;кадре:</b> Панорама: Дакар с&nbsp;океана, полуостров Зелёного Мыса, утренний свет.</p></div>
+                <p class="sb__text">Дакар — самая западная точка материковой Африки. Город, где современное искусство живёт не&nbsp;только в&nbsp;галереях, но&nbsp;и&nbsp;на&nbsp;улицах.</p>
+              </li>
+              <li class="sb__frame">
+                <div class="sb__shot"><span class="sb__num">Кадр 2</span><p><b>В&nbsp;кадре:</b> Архивное фото 1966 года: открытие фестиваля, портрет Леопольда Седара Сенгора.</p></div>
+                <p class="sb__text">Всё началось с&nbsp;Сенгора — поэта и&nbsp;первого президента Сенегала. В&nbsp;1966 году он собрал в&nbsp;Дакаре Всемирный фестиваль негритянских искусств: Африка впервые сама рассказывала миру о&nbsp;своём искусстве.</p>
+              </li>
+              <li class="sb__frame">
+                <div class="sb__shot"><span class="sb__num">Кадр 3</span><p><b>В&nbsp;кадре:</b> Залы биеннале: посетители у&nbsp;больших инсталляций, табличка Dak’Art.</p></div>
+                <p class="sb__text">Наследник фестиваля — биеннале Dak’Art. Её задумали в&nbsp;1989 году, первая выставка изобразительного искусства прошла в&nbsp;1992-м, а&nbsp;с&nbsp;1996-го она целиком посвящена современному африканскому искусству. Раз в&nbsp;два года весь город становится выставкой.</p>
+              </li>
+              <li class="sb__frame">
+                <div class="sb__shot"><span class="sb__num">Кадр 4</span><p><b>В&nbsp;кадре:</b> Улица в&nbsp;районе Медина: стены в&nbsp;муралах, рядом рынок и&nbsp;мастерские.</p></div>
+                <p class="sb__text">Медину, один из&nbsp;старейших районов Дакара, называют музеем под открытым небом: здесь сотни муралов. Граффити в&nbsp;Дакаре с&nbsp;самого начала воспринимали не&nbsp;как вандализм, а&nbsp;как разговор с&nbsp;городом.</p>
+              </li>
+              <li class="sb__frame">
+                <div class="sb__shot"><span class="sb__num">Кадр 5</span><p><b>В&nbsp;кадре:</b> Граффитист за&nbsp;работой во&nbsp;дворе Дома культуры Дуты Сека, баллончики, зрители.</p></div>
+                <p class="sb__text">Каждый год здесь проходит Festigraff — первый международный фестиваль граффити в&nbsp;Африке. Художники со&nbsp;всего мира расписывают стены вместе с&nbsp;местными командами.</p>
+              </li>
+              <li class="sb__frame">
+                <div class="sb__shot"><span class="sb__num">Кадр 6</span><p><b>В&nbsp;кадре:</b> Крупный план: рука художника, свежая краска. Финальная плашка проекта.</p></div>
+                <p class="sb__text">Как смотреть современное искусство Дакара и&nbsp;куда идти — расскажем в&nbsp;полном лонгриде. Подпишитесь, чтобы не&nbsp;пропустить.</p>
+              </li>
+          </ol>
+          <div class="sb__cta"><a class="btn btn--gold" href="#news">Подписаться на рассылку</a></div>
+        </details>
       </div>
     </section>
 
@@ -170,11 +202,11 @@
         <p class="footer__claim">Проект о знакомстве с другими культурами через искусство и путешествия</p>
       </div>
       <nav class="footer__nav" aria-label="Меню в подвале">
-        <a href="guides.html">Путешествия</a>
-        <a href="masks.html">Искусство</a>
-        <a href="guides.html#ready">Чек-листы</a>
-        <a href="guides.html#builder">Гайды</a>
-        <a href="shop.html">Арт-объекты и книги</a>
+        <a href="index.html#map">Путешествия</a>
+        <a href="art.html">Искусство и культура</a>
+        <a href="shop.html#ready">Чек-листы</a>
+        <a href="shop.html#builder">Гайды</a>
+        <a href="shop.html#art">Арт-объекты и книги</a>
         <a href="about.html">О проекте</a>
         <a href="contacts.html">Контакты</a>
       </nav>
@@ -210,6 +242,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=202612082100"></script>
+  <script src="js/main.js?v=202612082300"></script>
 </body>
 </html>

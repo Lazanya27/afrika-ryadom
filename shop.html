@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Арт-объекты и книги — Африка рядом</title>
-  <meta name="description" content="Традиционное и современное африканское искусство и книги — у каждого предмета есть история.">
-  <meta property="og:title" content="Арт-объекты и книги — Африка рядом">
-  <meta property="og:description" content="Традиционное и современное африканское искусство и книги — у каждого предмета есть история.">
+  <title>Магазин — Африка рядом</title>
+  <meta name="description" content="Гайды и чек-листы для поездки в Африку, арт-объекты и книги — всё в одном магазине.">
+  <meta property="og:title" content="Магазин — Африка рядом">
+  <meta property="og:description" content="Гайды и чек-листы для поездки в Африку, арт-объекты и книги — всё в одном магазине.">
   <meta property="og:image" content="https://lazanya27.github.io/afrika-ryadom/img/hero_og.jpg">
   <meta property="og:url" content="https://lazanya27.github.io/afrika-ryadom/shop.html">
   <meta property="og:type" content="website">
@@ -14,8 +14,244 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Unbounded:wght@400;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/layout.css?v=202612082100">
-  <link rel="stylesheet" href="css/style.css?v=202612082100">
+  <link rel="stylesheet" href="css/layout.css?v=202612082300">
+  <link rel="stylesheet" href="css/style.css?v=202612082300">
+  <style>
+/* Страница «Гайды и чек-листы»: стили только этой страницы (общие — в css/style.css) */
+
+:root{
+  --g-latte:#FFF8E7; --g-black:#100D0B; --g-fuchsia:#FF1F8F; --g-gold:#C5AF0A;
+  --g-ochre:#BB8757; --g-taupe:#A58D8D; --g-ochre-soft:#EFE0C8;
+  --g-text:var(--font-text); --g-display:var(--font-head);
+  --g-wrap:1180px; --g-r:16px;
+}
+body.lock{overflow:hidden}
+button,input{font:inherit;color:inherit}
+.gp h1,.gp h2,.gp h3{font-family:var(--g-display);font-weight:800;line-height:1.1;letter-spacing:-.01em;color:inherit}
+.wrap{max-width:var(--g-wrap);margin:0 auto;padding:0 20px}
+.kicker{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--g-fuchsia);margin-bottom:14px}
+.gbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:999px;border:2px solid var(--g-black);background:var(--g-black);color:var(--g-latte);font-weight:700;cursor:pointer;text-decoration:none;transition:transform .2s,background .2s,border-color .2s}
+.gbtn:hover{transform:translateY(-2px)}
+.gbtn--accent{background:var(--g-fuchsia);border-color:var(--g-fuchsia);color:var(--g-black)}
+.gbtn--ghost{background:transparent;color:var(--g-black)}
+.gbtn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+:focus-visible{outline:3px solid var(--g-gold);outline-offset:3px}
+
+/* ---------- Hero ---------- */
+.ghero{padding:72px 0 56px}
+.ghero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.ghero h1{font-size:clamp(34px,6vw,72px);margin-bottom:22px}
+.ghero h1 em{font-style:normal;color:var(--g-fuchsia)}
+.ghero p{color:var(--text);font-size:19px;max-width:520px;margin-bottom:30px}
+.ghero__cta{display:flex;flex-wrap:wrap;gap:12px}
+
+.gph{position:relative;border-radius:var(--g-r);overflow:hidden;display:flex;align-items:flex-end;min-height:220px;color:var(--g-latte)}
+.gph figcaption{position:relative;z-index:1;margin:14px;padding:6px 12px;border-radius:999px;background:rgba(19,18,17,.75);font-size:13px}
+.gph--hero{min-height:420px;background:radial-gradient(circle at 70% 30%,var(--g-fuchsia) 0 18%,transparent 19%),linear-gradient(160deg,var(--g-ochre),var(--g-taupe) 55%,var(--g-black))}
+.gph--hero::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 22px,rgba(255,252,234,.06) 22px 24px)}
+
+
+
+/* ---------- Магазин: шапка страницы и фильтр разделов ---------- */
+.shero{padding:56px 0 20px}
+.shero h1{font-size:clamp(32px,5.4vw,64px);max-width:16ch;margin-bottom:16px}
+.shero p{font-size:18px;max-width:560px;color:var(--text)}
+.sfilter{position:sticky;top:var(--bar-h,68px);z-index:40;background:rgba(255,248,231,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid rgba(185,169,154,.35);margin-bottom:24px}
+.sfilter__row{display:flex;gap:8px;padding:12px 0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.sfilter__row::-webkit-scrollbar{display:none}
+.sfilter__chip{flex:none;min-height:42px;padding:0 18px;border-radius:999px;border:1.5px solid var(--pebble);background:transparent;font:600 14px/1 var(--font-head);color:var(--g-black);cursor:pointer;white-space:nowrap;transition:background .2s,border-color .2s,color .2s}
+.sfilter__chip:hover{border-color:var(--g-black)}
+.sfilter__chip[aria-pressed="true"]{background:var(--g-black);border-color:var(--g-black);color:var(--g-latte)}
+[data-sec][hidden]{display:none!important}
+[data-sec]{scroll-margin-top:calc(var(--bar-h,68px) + 76px)}
+.nw{white-space:nowrap}
+@media (max-width:600px){.shero{padding:36px 0 12px}.sfilter__row{flex-wrap:wrap;gap:6px;padding:10px 0}.sfilter__chip{padding:0 14px;min-height:40px}}
+
+/* ---------- Подарок за подписку ---------- */
+.gift{padding:8px 0 40px}
+.gift__card{position:relative;display:grid;grid-template-columns:auto minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center;background:#fff;border:2px solid var(--g-black);border-radius:var(--g-r);padding:28px 32px;box-shadow:8px 8px 0 var(--g-fuchsia)}
+.gift__badge{width:96px;height:96px;border-radius:50%;background:var(--g-fuchsia);display:grid;place-items:center;transform:rotate(-12deg)}
+/* В блоке два веса: 800 — заголовок и значок, 700 — надзаголовок, подзаголовок, кнопка; текст — обычный 400 */
+.gift__badge span{font-family:var(--g-display);font-weight:800;font-size:24px;color:var(--g-black)}
+.gift h2{font-size:clamp(24px,3vw,34px);margin-bottom:10px}
+.gift__sub{font-size:18px;line-height:1.35;font-weight:700;color:var(--g-black);margin-bottom:8px}
+.gift__lead{font-size:16px;font-weight:400;color:#4a4443}
+.gift__form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.gift__form input{min-height:50px;padding:0 18px;border:2px solid var(--g-black);border-radius:999px;background:var(--g-latte);font-size:16px;min-width:0}
+.gift__form input:focus{outline:none;border-color:var(--g-fuchsia)}
+.gift__form button{min-height:50px;padding:0 22px;border:0;border-radius:999px;background:var(--g-black);color:var(--g-latte);font-weight:700;cursor:pointer;white-space:nowrap}
+.gift__form button:hover{background:var(--g-fuchsia);color:var(--g-black)}
+/* Под формой — только тихая юридическая строка; сообщение появляется лишь после отправки */
+.gift__legal{grid-column:1/-1;font-size:12px;line-height:1.45;font-weight:400;color:#8a7d7d;margin-top:2px}
+.gift__legal a{color:inherit}
+.gift__msg{grid-column:1/-1;font-size:14px;font-weight:400}
+.gift__msg:empty{display:none}
+.gift__msg.ok{color:var(--g-black);font-weight:700}
+.gift__msg.err{color:var(--g-fuchsia);font-weight:700}
+.gift.done .gift__form input,.gift.done .gift__form button{display:none}
+@media (max-width:1024px){.gift__card{grid-template-columns:auto minmax(0,1fr)}.gift__form{grid-column:1/-1}}
+@media (max-width:600px){.gift__card{grid-template-columns:1fr;padding:24px 20px;box-shadow:6px 6px 0 var(--g-fuchsia)}.gift__badge{width:72px;height:72px}.gift__badge span{font-size:19px}.gift__form{grid-template-columns:1fr}}
+
+/* ---------- Steps ---------- */
+.section{padding:72px 0}
+.section h2{font-size:clamp(28px,4.2vw,48px);margin-bottom:16px}
+.section__lead{max-width:640px;font-size:18px;margin-bottom:40px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
+.step{background:#fff;border:1px solid rgba(19,18,17,.08);border-radius:var(--g-r);padding:28px;counter-increment:s}
+.step::before{content:counter(s);display:inline-flex;width:44px;height:44px;border-radius:50%;background:var(--g-ochre-soft);color:var(--g-black);font-family:var(--g-display);font-weight:700;align-items:center;justify-content:center;margin-bottom:18px}
+.step h3{font-size:19px;margin-bottom:8px}
+
+/* ---------- Constructor ---------- */
+.builder{background:var(--g-black);color:var(--g-latte);border-radius:28px;margin:0 12px;padding:72px 0}
+.builder .kicker{color:var(--g-gold)}
+.builder__grid{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:start}
+.q{margin-bottom:36px;border:0}
+.q legend{font-family:var(--g-display);font-size:20px;margin-bottom:16px}
+.q legend small{display:block;font-family:var(--g-text);font-size:14px;color:var(--g-taupe);font-weight:400;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip input,.mod input{position:absolute;opacity:0;pointer-events:none}
+.chip label{display:inline-flex;align-items:center;min-height:46px;padding:10px 18px;border-radius:999px;border:2px solid rgba(255,252,234,.25);cursor:pointer;transition:.2s;font-weight:500}
+.chip label:hover{border-color:var(--g-taupe)}
+.chip input:checked+label{background:var(--g-fuchsia);border-color:var(--g-fuchsia);color:var(--g-black)}
+.chip input:focus-visible+label,.mod input:focus-visible+label{outline:3px solid var(--g-gold);outline-offset:3px}
+.mods{display:grid;gap:12px}
+.mod label{display:flex;gap:16px;align-items:center;padding:18px;border-radius:var(--g-r);border:2px solid rgba(255,252,234,.18);cursor:pointer;transition:.2s}
+.mod label:hover{border-color:var(--g-taupe)}
+.mod .box{flex:0 0 26px;height:26px;border-radius:8px;border:2px solid var(--g-taupe);display:flex;align-items:center;justify-content:center;transition:.2s}
+.mod .box::after{content:"";width:12px;height:7px;border-left:3px solid var(--g-black);border-bottom:3px solid var(--g-black);transform:rotate(-45deg) translate(1px,-2px);opacity:0}
+.mod input:checked+label{border-color:var(--g-gold);background:rgba(200,175,11,.08)}
+.mod input:checked+label .box{background:var(--g-gold);border-color:var(--g-gold)}
+.mod input:checked+label .box::after{opacity:1}
+.mod b{display:block;font-size:17px}
+.mod small{color:var(--g-taupe);font-size:14px}
+.mod .price{margin-left:auto;white-space:nowrap;font-weight:700}
+
+.summary{position:sticky;top:92px;background:var(--g-latte);color:var(--g-black);border-radius:var(--g-r);padding:28px}
+.summary h3{font-size:20px;margin-bottom:6px}
+.summary__country{color:var(--g-fuchsia);font-weight:700;min-height:1.5em;margin-bottom:14px}
+.summary ul{list-style:none;border-top:1px solid rgba(19,18,17,.12);margin-bottom:16px}
+.summary li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(19,18,17,.12);font-size:15px}
+.summary li.empty{color:var(--g-taupe)}
+.summary__total{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.summary__total strong{font-family:var(--g-display);font-size:28px}
+.summary__note{font-size:13px;color:#6f6262;margin-bottom:18px;min-height:1.4em}
+.summary .gbtn{width:100%}
+
+/* ---------- Ready checklists ---------- */
+.gcards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ready-pick{border:0;margin:0 0 32px}
+.ready-pick legend{font-family:var(--g-display);font-size:20px;margin-bottom:14px}
+.chips--light .chip label{border-color:rgba(19,18,17,.25)}
+.chips--light .chip label:hover{border-color:var(--g-black)}
+.gcard__for{font-size:14px;font-weight:700;color:var(--g-fuchsia)}
+.gcard__for.none{color:var(--g-taupe);font-weight:500}
+.gcard{display:flex;flex-direction:column;background:#fff;border-radius:var(--g-r);overflow:hidden;border:1px solid rgba(19,18,17,.08);transition:transform .25s,box-shadow .25s}
+.gcard:hover{transform:translateY(-4px);box-shadow:0 16px 40px -20px rgba(19,18,17,.35)}
+.gcard .gph{min-height:170px;border-radius:0}
+.gph--photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.gcard__body{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.gcard__tag{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--g-ochre)}
+.gcard h3{font-size:18px}
+.gcard p{font-size:15px;color:#4a4443;flex:1}
+.gcard__foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px}
+.gcard__foot strong{font-size:18px}
+.gcard .gbtn{min-height:42px;padding:8px 16px;font-size:14px}
+.gbtn.added{background:var(--g-latte);color:var(--g-black);border-color:var(--g-ochre)}
+
+
+/* ---------- Чек-листы: бесплатно, окно чтения ---------- */
+.gcard__free{font-family:var(--g-display);font-size:16px;color:var(--g-black)}
+.gcard__acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.gcard__acts .gbtn{flex:1 1 100%}
+.gcard__acts .mini{flex:1 1 100%;min-height:40px;padding:6px 10px;border-radius:999px;border:2px solid rgba(19,18,17,.2);background:none;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.gcard__acts .mini:hover{border-color:var(--g-black)}
+.gcard__acts .mini:disabled{opacity:.4;cursor:not-allowed}
+.ckm{position:fixed;inset:0;z-index:110;display:grid;place-items:center;padding:16px}
+.ckm[hidden]{display:none}
+.ckm__veil{position:absolute;inset:0;background:rgba(19,18,17,.55)}
+.ckm__box{position:relative;width:min(640px,100%);max-height:calc(100dvh - 32px);display:flex;flex-direction:column;background:var(--g-latte);border-radius:var(--g-r);overflow:hidden;box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+.ckm__head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:22px 22px 14px;border-bottom:1px solid rgba(19,18,17,.1)}
+.ckm__tag{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--g-ochre)}
+.ckm__head h2{font-size:clamp(22px,3vw,28px);margin-top:6px}
+.ckm__country{color:var(--g-fuchsia);font-weight:700;margin-top:4px}
+.ckm__body{flex:1;overflow-y:auto;padding:16px 22px;-webkit-overflow-scrolling:touch}
+.ckm__intro{font-size:15px;color:#4a4443;margin-bottom:14px}
+.ckm__bar{height:8px;border-radius:99px;background:rgba(19,18,17,.08);overflow:hidden}
+.ckm__bar span{display:block;height:100%;width:0;background:var(--g-fuchsia);transition:width .3s}
+.ckm__count{font-size:13px;font-weight:700;margin:8px 0 6px}
+.ckm__list{list-style:none}
+.ckm__list label{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid rgba(19,18,17,.08);cursor:pointer;font-size:15px;line-height:1.45}
+.ckm__list input{flex:none;width:22px;height:22px;margin-top:1px;accent-color:var(--g-fuchsia)}
+.ckm__list input:checked+span{text-decoration:line-through;color:#8a7f7a}
+.ckm__foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:14px 22px 18px;border-top:1px solid rgba(19,18,17,.1);background:#fff}
+.ckm__foot .gbtn{min-height:44px;padding:8px 18px;font-size:14px}
+.ckm__msg{flex-basis:100%;font-size:13px;color:#4a4443;min-height:1.2em}
+@media (max-width:480px){.ckm{padding:0;align-items:end}.ckm__box{max-height:92dvh;border-radius:18px 18px 0 0}.ckm__foot .gbtn{flex:1 1 100%}}
+
+/* ---------- Cart drawer ---------- */
+.overlay{position:fixed;inset:0;background:rgba(19,18,17,.5);opacity:0;visibility:hidden;transition:.3s;z-index:90}
+.drawer{position:fixed;top:0;right:0;height:100%;height:100dvh;width:min(440px,100%);background:var(--g-latte);z-index:100;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.cart-open .overlay{opacity:1;visibility:visible}
+.cart-open .drawer{transform:none}
+.drawer__head{display:flex;justify-content:space-between;align-items:center;padding:20px;border-bottom:1px solid rgba(19,18,17,.1)}
+.drawer__head h2{font-size:22px}
+.x{width:44px;height:44px;border-radius:50%;border:2px solid var(--g-black);background:none;font-size:22px;cursor:pointer;line-height:1}
+.drawer__body{flex:1;overflow-y:auto;padding:20px;-webkit-overflow-scrolling:touch}
+.c-item{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid rgba(19,18,17,.1)}
+.c-item__dot{flex:0 0 40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--g-fuchsia),var(--g-ochre))}
+.c-item__thumb{flex:0 0 48px;height:64px;border-radius:8px;overflow:hidden;background:#EFE5D3}
+.c-item__thumb img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.3)}
+.c-item__info{flex:1;font-size:15px}
+.c-item__info b{display:block}
+.c-item__info small{color:#6f6262}
+.c-item__price{font-weight:700;white-space:nowrap}
+.c-item__rm{border:0;background:none;color:var(--g-fuchsia);font-size:13px;text-decoration:underline;cursor:pointer;padding:4px 0}
+.c-empty{text-align:center;padding:40px 0;color:#6f6262}
+.drawer__foot{padding:20px;border-top:1px solid rgba(19,18,17,.1);background:#fff}
+.c-total{display:flex;justify-content:space-between;font-weight:700;font-size:18px;margin-bottom:14px}
+.form{display:grid;gap:10px}
+.c-ship{margin:-4px 0 14px;padding:12px 14px;border-radius:12px;background:var(--g-ochre-soft);font-size:13px;line-height:1.45;color:#3d3533}
+.c-ship b{display:block;font-size:14px;margin-bottom:2px;color:var(--g-black)}
+.form input[type=text],.form input[type=email],.form input[type=tel]{width:100%;min-height:48px;padding:10px 16px;border-radius:12px;border:2px solid var(--g-taupe);background:var(--g-latte);font-size:16px}
+.form input:focus{border-color:var(--g-fuchsia);outline:none}
+.consent{display:flex;gap:10px;font-size:13px;align-items:flex-start;color:#4a4443}
+.consent input{flex:none;margin-top:3px;width:18px;height:18px;accent-color:var(--g-fuchsia)}
+.consent a{color:inherit}
+.form .gbtn{width:100%}
+.form__hint{font-size:12px;color:#6f6262;text-align:center}
+.done{text-align:center;padding:30px 0}
+.done h3{font-size:22px;margin-bottom:10px;color:var(--g-fuchsia)}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,calc(100% + 48px));visibility:hidden;background:var(--g-black);color:var(--g-latte);padding:14px 20px;border-radius:999px;font-size:15px;z-index:120;transition:transform .35s,visibility .35s;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px);width:max-content}
+@media (max-width:480px){.toast{width:calc(100% - 32px);border-radius:16px;justify-content:center;text-align:center}}
+.toast.show{transform:translate(-50%,0);visibility:visible}
+.toast button{background:none;border:0;color:var(--g-gold);font-weight:700;cursor:pointer;text-decoration:underline;white-space:nowrap}
+
+/* ---------- Adaptive ---------- */
+@media (max-width:1024px){
+  .gcards{grid-template-columns:repeat(2,1fr)}
+  .builder__grid{grid-template-columns:1fr}
+  .summary{position:static}
+}
+@media (max-width:820px){
+  .ghero .wrap{grid-template-columns:1fr;gap:32px}
+  .gph--hero{min-height:280px}
+  .steps{grid-template-columns:1fr}
+}
+@media (max-width:480px){
+  body{font-size:16px}
+  .ghero{padding:40px 0 32px}
+  .ghero p{color:var(--text);font-size:17px}
+  .ghero__cta .gbtn{width:100%}
+  .section{padding:52px 0}
+  .builder{margin:0 8px;padding:48px 0;border-radius:22px}
+  .builder .wrap{padding:0 16px}
+  .gcards{grid-template-columns:1fr}
+  .mod label{padding:14px;gap:12px}
+  .mod .price{font-size:14px}
+}
+
+  </style>
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -26,21 +262,22 @@
       <a class="logo" href="index.html"><img class="logo__img" src="img/logo.webp" alt="" width="50" height="32"><b class="logo__text">Африка <span>рядом</span></b></a>
 
       <nav class="nav" id="nav" aria-label="Разделы сайта">
-        <a href="guides.html">Путешествия</a>
+        <a href="index.html#map">Путешествия</a>
         <div class="nav__drop" data-section="art">
-          <button class="nav__drop-btn" type="button" aria-expanded="false">Искусство ▾</button>
+          <a class="nav__drop-link" href="art.html">Искусство и культура</a><button class="nav__drop-btn" type="button" aria-expanded="false" aria-label="Открыть разделы «Искусства и культуры»">▾</button>
           <div class="nav__drop-list">
-            <a href="art.html#traditional">Традиционное</a>
-            <a href="art.html#modern">Современное</a>
+            <a href="art.html#traditional">Традиции</a>
+            <a href="art.html#modern">Современность</a>
             <a href="art.html#gallery">Виртуальная галерея</a>
           </div>
         </div>
         <div class="nav__drop is-current" data-section="shop">
-          <button class="nav__drop-btn" type="button" aria-expanded="false">Магазин ▾</button>
+          <a class="nav__drop-link" href="shop.html">Магазин</a><button class="nav__drop-btn" type="button" aria-expanded="false" aria-label="Открыть разделы магазина">▾</button>
           <div class="nav__drop-list">
-            <a href="guides.html#ready">Чек-листы</a>
-            <a href="guides.html#builder">Гайды</a>
-            <a href="shop.html" aria-current="page">Арт-объекты и книги</a>
+            <a href="shop.html#builder">Гайды</a>
+            <a href="shop.html#ready">Чек-листы</a>
+            <a href="shop.html#art">Арт-объекты</a>
+            <a href="shop.html#books">Книги</a>
           </div>
         </div>
         <a href="about.html">О проекте</a>
@@ -52,28 +289,121 @@
       <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Меню"><i aria-hidden="true"></i><span class="burger__txt">Меню</span></button>
 
       <!-- Корзина: всегда в правом верхнем углу -->
-      <a href="guides.html#cart" class="cart" aria-label="Корзина: товаров нет" data-cart-link>
+      <a href="shop.html#cart" class="cart" aria-label="Корзина: товаров нет" data-cart-link>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20.5" r="1.4" fill="currentColor"/><circle cx="17" cy="20.5" r="1.4" fill="currentColor"/></svg>
         <span class="cart__count" data-cart-count hidden>0</span>
       </a>
     </div>
   </header>
 
-  <main>
-    <section class="shop">
-      <div class="wide">
-        <p class="lbl">Магазин</p>
-        <h1 class="shop__title reveal">Арт-объекты и&nbsp;книги</h1>
-        <p class="sub reveal">Каждый предмет&nbsp;— с&nbsp;происхождением и&nbsp;историей. </p>
+<main class="gp">
+  <!-- ===== HERO МАГАЗИНА ===== -->
+  <section class="shero">
+    <div class="wrap">
+      <span class="kicker">Магазин</span>
+      <h1>Гайды, <span class="nw">чек-листы</span>, <span class="nw">арт-объекты</span> и&nbsp;книги</h1>
+      <p>Всё для знакомства с&nbsp;Африкой в&nbsp;одном месте. Выберите, что показать, — фильтр можно поменять в&nbsp;любой момент.</p>
+    </div>
+  </section>
 
-        <div class="shop__tabs" role="tablist" aria-label="Что показать">
-          <button type="button" role="tab" class="shop__tab" aria-selected="true" data-filter="all">Все</button>
-          <button type="button" role="tab" class="shop__tab" aria-selected="false" data-filter="art">Арт-объекты</button>
-          <button type="button" role="tab" class="shop__tab" aria-selected="false" data-filter="book">Книги</button>
+  <!-- ===== ФИЛЬТР РАЗДЕЛОВ (прилипает к шапке) ===== -->
+  <div class="sfilter" id="sfilter">
+    <div class="wrap">
+      <div class="sfilter__row" role="group" aria-label="Что показать">
+        <button type="button" class="sfilter__chip" data-show="all" aria-pressed="true">Всё</button>
+        <button type="button" class="sfilter__chip" data-show="guides" aria-pressed="false">Гайды</button>
+        <button type="button" class="sfilter__chip" data-show="checklists" aria-pressed="false">Чек-листы</button>
+        <button type="button" class="sfilter__chip" data-show="art" aria-pressed="false">Арт-объекты</button>
+        <button type="button" class="sfilter__chip" data-show="books" aria-pressed="false">Книги</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== БЕСПЛАТНЫЙ ГАЙД ЗА ПОДПИСКУ ===== -->
+  <section class="gift" id="gift" data-sec="guides">
+    <div class="wrap">
+      <div class="gift__card reveal">
+        <div class="gift__badge" aria-hidden="true"><span>0 ₽</span></div>
+        <div class="gift__text">
+          <span class="kicker">Подарок за подписку</span>
+          <h2>Первый гайд&nbsp;— бесплатно</h2>
+          <p class="gift__sub">«С чего начать знакомство с Африкой: как выбрать, куда поехать»</p>
+          <p class="gift__lead">Гайд придёт на почту сразу, дальше&nbsp;— одно письмо в месяц с новыми маршрутами и историями. Без спама, отписаться можно в один клик.</p>
         </div>
+        <form class="gift__form" id="giftForm" novalidate>
+          <label class="sr" for="giftEmail">Электронная почта</label>
+          <input id="giftEmail" type="email" placeholder="ваша@почта.ru" autocomplete="email" required>
+          <button type="submit">Получить гайд</button>
+          <p class="gift__msg" id="giftMsg" aria-live="polite"></p>
+          <p class="gift__legal">Нажимая «Получить гайд», вы соглашаетесь с&nbsp;<a href="privacy.html">политикой конфиденциальности</a> и&nbsp;даёте <a href="consent.html">согласие на&nbsp;рассылку</a>.</p>
+        </form>
+      </div>
+    </div>
+  </section>
 
-        <!-- Карточки товаров. Новый предмет: скопируйте <article> и поменяйте фото, тексты, data-id, data-title, data-price -->
-        <div class="shop__grid">
+  <!-- ===== HOW IT WORKS ===== -->
+  <section class="section" style="padding-top:24px" data-sec="guides">
+    <div class="wrap">
+      <span class="kicker reveal">Как это работает</span>
+      <h2 class="reveal">Три шага без регистрации</h2>
+      <div class="steps">
+        <div class="step reveal"><h3>Выберите страну</h3><p>Танзания, Занзибар, Марокко или Египет — список будет пополняться.</p></div>
+        <div class="step reveal"><h3>Отметьте темы</h3><p>Маршруты, культурный досуг, локальная кухня — одна тема или все сразу.</p></div>
+        <div class="step reveal"><h3>Оформите заказ</h3><p>Укажите имя и email в корзине — файлы придут на почту.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONSTRUCTOR ===== -->
+  <section class="builder" id="builder" data-sec="guides">
+    <div class="wrap">
+      <span class="kicker reveal">Конструктор</span>
+      <h2 class="reveal" style="font-size:clamp(28px,4.2vw,48px);margin-bottom:36px">Собери свой гайд</h2>
+      <div class="builder__grid">
+        <form id="builderForm" class="reveal" onsubmit="return false">
+          <fieldset class="q">
+            <legend>1. Страна<small>Пока в наличии — будем добавлять новые направления</small></legend>
+            <div class="chips" id="countries"></div>
+          </fieldset>
+          <fieldset class="q">
+            <legend>2. Что войдёт в гайд<small>Можно выбрать одно или всё</small></legend>
+            <div class="mods" id="modules"></div>
+          </fieldset>
+        </form>
+
+        <aside class="summary reveal" aria-live="polite">
+          <h3>Ваш гайд</h3>
+          <div class="summary__country" id="sumCountry">Выберите страну</div>
+          <ul id="sumList"><li class="empty">Отметьте хотя бы одну тему</li></ul>
+          <div class="summary__total"><span>Итого</span><strong id="sumTotal">0 ₽</strong></div>
+          <div class="summary__note" id="sumNote"></div>
+          <button class="gbtn gbtn--accent" id="addGuide" type="button" disabled>Добавить в корзину</button>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== READY CHECKLISTS ===== -->
+  <section class="section" id="ready" data-sec="checklists">
+    <div class="wrap">
+      <span class="kicker reveal">Готовые чек-листы</span>
+      <h2 class="reveal">Взять и поехать</h2>
+      <p class="section__lead reveal">Все чек-листы бесплатные. Выберите страну — списки подстроятся под неё. Читайте прямо на&nbsp;сайте и&nbsp;отмечайте пункты или скопируйте готовый промпт для нейросети.</p>
+      <fieldset class="ready-pick reveal">
+        <legend>Для какой страны?</legend>
+        <div class="chips chips--light" id="readyCountries"></div>
+      </fieldset>
+      <div class="gcards" id="cards"></div>
+    </div>
+  </section>
+
+  <!-- ===== АРТ-ОБЪЕКТЫ ===== -->
+  <section class="section" id="art" data-sec="art">
+    <div class="wrap">
+      <span class="kicker reveal">Арт-объекты</span>
+      <h2 class="reveal">Вещи с&nbsp;историей</h2>
+      <p class="section__lead reveal">Традиционное искусство в&nbsp;единственном экземпляре. Цены указаны без доставки: после заказа менеджер свяжется с&nbsp;вами и&nbsp;согласует способ, сроки и&nbsp;стоимость.</p>
+      <div class="shop__grid">
           <article class="item" data-kind="art">
             <div class="item__ph"><img src="img/shop/figure-ancestor.webp" alt="Деревянная фигура предка с высоким гребнем-причёской" width="720" height="960" loading="lazy"></div>
             <div class="item__body">
@@ -117,7 +447,17 @@
               </div>
             </div>
           </article>
+      </div>
+    </div>
+  </section>
 
+  <!-- ===== КНИГИ ===== -->
+  <section class="section" id="books" data-sec="books">
+    <div class="wrap">
+      <span class="kicker reveal">Книги</span>
+      <h2 class="reveal">Почитать об&nbsp;Африке</h2>
+      <p class="section__lead reveal">Исследования и&nbsp;истории об&nbsp;африканском искусстве. Доставка&nbsp;— по&nbsp;договорённости с&nbsp;менеджером.</p>
+      <div class="shop__grid">
           <article class="item" data-kind="book">
             <div class="item__ph"><img src="img/shop/book-mirimanov.webp" alt="Обложка книги В. Б. Мириманова «Искусство тропической Африки»" width="720" height="960" loading="lazy"></div>
             <div class="item__body">
@@ -153,12 +493,46 @@
               </div>
             </div>
           </article>
-        </div>
-
-        <p class="shop__cart-hint">Цены указаны без доставки. После оформления заказа в&nbsp;<a href="guides.html#cart" data-cart-link>корзине</a> менеджер свяжется с&nbsp;вами и&nbsp;согласует способ, сроки и&nbsp;стоимость доставки.</p>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
+</main>
+
+
+<!-- ===== CART DRAWER ===== -->
+<div class="overlay" data-cart-close></div>
+<aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true">
+  <div class="drawer__head">
+    <h2 id="cartTitle">Корзина</h2>
+    <button class="x" type="button" data-cart-close aria-label="Закрыть">×</button>
+  </div>
+  <div class="drawer__body" id="cartBody"></div>
+  <div class="drawer__foot" id="cartFoot"></div>
+</aside>
+
+
+<!-- ===== ЧЕК-ЛИСТ: ОКНО ЧТЕНИЯ ===== -->
+<div class="ckm" id="ckm" role="dialog" aria-modal="true" aria-labelledby="ckmTitle" hidden>
+  <div class="ckm__veil" data-ck-close></div>
+  <div class="ckm__box">
+    <div class="ckm__head">
+      <div><span class="ckm__tag" id="ckmTag">Чек-лист</span><h2 id="ckmTitle">Чек-лист</h2><p class="ckm__country" id="ckmCountry"></p></div>
+      <button class="x" type="button" data-ck-close aria-label="Закрыть">×</button>
+    </div>
+    <div class="ckm__body">
+      <p class="ckm__intro" id="ckmIntro"></p>
+      <div class="ckm__bar"><span id="ckmBarFill"></span></div>
+      <p class="ckm__count" id="ckmCount"></p>
+      <ul class="ckm__list" id="ckmList"></ul>
+    </div>
+    <div class="ckm__foot">
+      <button class="gbtn gbtn--accent" type="button" id="ckmCopy">Скопировать промпт для ИИ</button>
+      <p class="ckm__msg" id="ckmMsg" aria-live="polite"></p>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"><span id="toastText"></span><button type="button" data-cart-open>В корзину</button></div>
+
 
   <!-- ===== ПОДВАЛ (общий для всех страниц) ===== -->
   <footer class="footer">
@@ -212,11 +586,11 @@
         <p class="footer__claim">Проект о знакомстве с другими культурами через искусство и путешествия</p>
       </div>
       <nav class="footer__nav" aria-label="Меню в подвале">
-        <a href="guides.html">Путешествия</a>
-        <a href="masks.html">Искусство</a>
-        <a href="guides.html#ready">Чек-листы</a>
-        <a href="guides.html#builder">Гайды</a>
-        <a href="shop.html">Арт-объекты и книги</a>
+        <a href="index.html#map">Путешествия</a>
+        <a href="art.html">Искусство и культура</a>
+        <a href="shop.html#ready">Чек-листы</a>
+        <a href="shop.html#builder">Гайды</a>
+        <a href="shop.html#art">Арт-объекты и книги</a>
         <a href="about.html">О проекте</a>
         <a href="contacts.html">Контакты</a>
       </nav>
@@ -253,17 +627,436 @@
   </footer>
 
   <script>
-  /* Переключатель «Все · Арт-объекты · Книги» */
-  (function(){
-    var tabs=[].slice.call(document.querySelectorAll('.shop__tab')), items=[].slice.call(document.querySelectorAll('.item'));
-    tabs.forEach(function(t){ t.addEventListener('click', function(){
-      tabs.forEach(function(x){ x.setAttribute('aria-selected', x===t ? 'true':'false'); });
-      var f=t.dataset.filter;
-      items.forEach(function(it){ it.hidden = !(f==='all' || it.dataset.kind===f); });
-    }); });
-  })();
+{
+
+/* ================= ДАННЫЕ (цены — заглушки, поменяйте) ================= */
+const COUNTRIES = [
+  {id:'tz-full', name:'Танзания (материковая) и Занзибар'},
+  {id:'tz-main', name:'Танзания (только материк)'},
+  {id:'tz-zanz', name:'Танзания (только Занзибар)'},
+  {id:'ma',      name:'Марокко'},
+  {id:'eg',      name:'Египет'}
+];
+const MODULES = [
+  {id:'routes',  name:'Туристические маршруты', hint:'Дни, логистика, точки на карте', price:490},
+  {id:'culture', name:'Культурный досуг: галереи и музеи', hint:'Адреса, часы, что смотреть', price:490},
+  {id:'food',    name:'Знакомство с локальной кухней', hint:'Блюда, рынки, где попробовать', price:490}
+];
+const BUNDLE_PRICE = 1190; // все три темы
+const READY = [
+  {id:'pack', tag:'Чек-лист', title:'Что взять с собой', text:'Одежда по сезону, аптечка, техника и мелочи, о которых вспоминают уже в аэропорту.', color:'linear-gradient(140deg,#BB8757,#A58D8D)'},
+  {id:'docs', tag:'Чек-лист', title:'Документы и визы', text:'Виза, страховка, прививки и что проверить перед вылетом.', color:'linear-gradient(140deg,#C80B83,#131211)'},
+  {id:'etiq', tag:'Чек-лист', title:'Этикет и уважение к культуре', text:'Как фотографировать людей, одеваться и торговаться на рынке.', color:'linear-gradient(140deg,#C8AF0B,#BB8757)'}
+];
+/* Обложки чек-листов: ключ «чек-лист|страна». Нет обложки — показывается цветная заглушка */
+const COVERS = {
+  'pack|tz-main': {src:'img/checklists/tz-main-pack.webp', alt:'Сафари-джипы на стоянке у входа в национальный парк, Танзания', cap:'Фото автора · Танзания'}
+};
+/* ================= ТЕКСТЫ ЧЕК-ЛИСТОВ (по странам) =================
+   Правила въезда проверены в декабре 2026 года (для граждан России). Курс: 1 $ ≈ 83 ₽.
+   Перед поездкой сверяйтесь с сайтом посольства — правила меняются. */
+const CK = {
+  pack: {
+    intro: 'Собирайте чемодан по списку — и отмечайте, что уже положили.',
+    common: [
+      'Загранпаспорт и его копия — фото в телефоне и бумажная в другой сумке',
+      'Банковская карта зарубежного банка или наличные доллары/евро — российские карты в этих странах не работают',
+      'Аптечка: средство от расстройства желудка, регидратация, жаропонижающее, пластыри, антисептик',
+      'Солнцезащитный крем SPF 50, очки и головной убор',
+      'Пауэрбанк и запасной кабель',
+      'Лёгкий шарф или палантин — от солнца, ветра и для посещения религиозных мест'
+    ],
+    tz: [
+      'Одежда спокойных цветов — хаки, бежевый: на сафари яркое и тёмно-синее привлекает мух цеце',
+      'Флиска или тёплая кофта: утренние выезды на сафари и предгорья Килиманджаро — прохладно',
+      'Закрытая удобная обувь и лёгкие брюки с длинными штанинами',
+      'Репеллент с DEET и консультация врача о профилактике малярии до поездки',
+      'Бинокль — на сафари пригодится больше, чем кажется',
+      'Переходник для розеток типа G (британский)',
+      'Наличные доллары новыми купюрами без надрывов — старые и мятые часто не принимают'
+    ],
+    zanz: [
+      'Купальник и пляжная одежда — только для пляжа и отеля',
+      'Одежда, закрывающая плечи и колени, для Стоун-Тауна и деревень',
+      'Коралловые тапочки: на отмелях кораллы и морские ежи',
+      'Солнцезащитный крем, безопасный для рифов',
+      'Водонепроницаемый мешок для телефона — для лодочных прогулок'
+    ],
+    zanzBase: [
+      'Репеллент с DEET',
+      'Переходник для розеток типа G (британский)'
+    ],
+    ma: [
+      'Слои одежды: днём жарко, ночью в пустыне и в горах Атласа холодно',
+      'Удобная обувь для медины — камни, ступени, много ходьбы',
+      'Одежда, закрывающая плечи и колени',
+      'Наличные дирхамы для рынков и такси — валюта закрытая, менять лучше на месте',
+      'Розетки как в России (типы C и E) — переходник не нужен'
+    ],
+    eg: [
+      'Лёгкая одежда из натуральных тканей с длинным рукавом — от солнца',
+      'Коралловые тапочки и маска для снорклинга на Красном море',
+      'Одежда, закрывающая плечи и колени, для Каира, Луксора и мечетей',
+      'Мелкие купюры для чаевых (бакшиш) — без них сложно',
+      'Розетки как в России (типы C и F) — переходник не нужен'
+    ]
+  },
+  docs: {
+    intro: 'Правила проверены в декабре 2026 года для граждан России. Перед поездкой сверьтесь с сайтом посольства — они меняются.',
+    common: [
+      'Загранпаспорт, действительный не менее 6 месяцев после выезда из страны',
+      'Медицинская страховка на всю поездку',
+      'Обратный билет и бронь жилья — могут спросить на границе',
+      'Копии документов в облаке и на бумаге'
+    ],
+    tz: [
+      'Виза Танзании: 50 $ (≈4 150 ₽), до 90 дней. Электронная — заранее на сайте иммиграционной службы Танзании, или по прилёте в аэропорту',
+      'В паспорте — минимум одна чистая страница',
+      'Обязательная местная страховка NIC при въезде через материк — 44 $ (≈3 650 ₽), действует с 1 октября 2026 года',
+      'Сертификат о прививке от жёлтой лихорадки — только если летите из страны, где она распространена, или с долгой пересадкой там'
+    ],
+    zanzBase: [
+      'Виза Танзании — та же, что для материка: 50 $ (≈4 150 ₽), электронная или по прилёте',
+      'Сертификат о прививке от жёлтой лихорадки — только при прилёте из стран, где она распространена'
+    ],
+    zanz: [
+      'Обязательная страховка Zanzibar Insurance Corporation (ZIC) — 44 $ (≈3 650 ₽), если въезжаете в страну сразу на Занзибаре',
+      'Если сначала прилетаете на материк, а потом на Занзибар — достаточно одной страховки: её тип зависит от места въезда'
+    ],
+    ma: [
+      'Виза не нужна: без визы можно находиться до 90 дней',
+      'Паспорт — действителен минимум 6 месяцев после выезда из Марокко',
+      'Миграционную карту заполняют в самолёте или на границе'
+    ],
+    eg: [
+      'Виза по прилёте — 30 $ (≈2 500 ₽), действует 30 дней; с 1 января 2027 года — 33 $ (≈2 750 ₽). Платить наличными',
+      'В аэропорту Каира вместо наклейки — электронная виза с QR-кодом: 36 $ (≈3 000 ₽) вместе с сервисным сбором',
+      'Отдых только на Южном Синае (Шарм-эль-Шейх, Дахаб) до 15 дней — бесплатный синайский штамп вместо визы. Для поездки в Каир или Луксор он не подходит',
+      'Некоторые источники пишут о повышении сбора до 40 $ — уточните перед вылетом'
+    ]
+  },
+  etiq: {
+    intro: 'Короткие правила, которые помогут уважать людей вокруг — и чувствовать себя спокойнее.',
+    common: [
+      'Спрашивайте разрешения, прежде чем фотографировать людей, — и не настаивайте, если отказали',
+      'Давайте и берите вещи и деньги правой рукой',
+      'Одевайтесь скромнее вне пляжа и отеля: плечи и колени закрыты',
+      'Торгуйтесь на рынках спокойно и с улыбкой — это часть общения, а не спор'
+    ],
+    tz: [
+      'Начинайте разговор с приветствия: «Джамбо» или «Хабари» — сразу к делу здесь не принято',
+      'Масаи часто просят плату за фото — договоритесь заранее',
+      'Чаевые гидам и водителям на сафари — обычная практика, уточните сумму у организатора',
+      'Не торопите людей: «поле-поле» — «потихоньку» — здесь образ жизни'
+    ],
+    zanz: [
+      'Большинство жителей — мусульмане: в Стоун-Тауне закрывайте плечи и колени',
+      'Купальник — только на пляже и в отеле',
+      'В Рамадан не ешьте и не пейте на улице днём',
+      'Алкоголь — в отелях и ресторанах для туристов, не на улице'
+    ],
+    ma: [
+      'В большинство мечетей немусульманам входить нельзя — исключение мечеть Хасана II в Касабланке',
+      'Если угощают мятным чаем — не отказывайтесь сразу, это знак гостеприимства',
+      'За фото с уличными артистами и заклинателями змей попросят деньги — решите заранее, нужно ли вам это',
+      'В пятницу днём и в Рамадан многое закрыто — планируйте покупки заранее'
+    ],
+    eg: [
+      'Бакшиш — мелкие чаевые за любую помощь — здесь норма',
+      'Не фотографируйте военных, полицию, мосты и правительственные здания',
+      'В Каире и Луксоре одевайтесь скромнее, чем на курорте',
+      'В Рамадан не ешьте и не пейте на улице днём'
+    ]
+  }
+};
+/* для каких стран какие части списков брать */
+const CK_PARTS = { 'tz-full':['tz','zanz'], 'tz-main':['tz'], 'tz-zanz':['zanzBase','zanz'], 'ma':['ma'], 'eg':['eg'] };
+function ckItems(type, cid){
+  const src = CK[type], seen = new Set(), out = [];
+  [...src.common, ...CK_PARTS[cid].flatMap(p=>src[p]||[])].forEach(t=>{ if(!seen.has(t)){ seen.add(t); out.push(t); } });
+  return out;
+}
+
+
+/* ================= КОРЗИНА (общая для всех страниц сайта) ================= */
+const CART_KEY = 'ar_cart';
+const Cart = {
+  get(){ try{ return JSON.parse(localStorage.getItem(CART_KEY)) || []; }catch(e){ return []; } },
+  set(items){ try{ localStorage.setItem(CART_KEY, JSON.stringify(items)); }catch(e){} renderCount(true); renderCart(); },
+  add(item){ const items = Cart.get(); if(items.some(i=>i.id===item.id)) return false; items.push(item); Cart.set(items); return true; },
+  remove(id){ Cart.set(Cart.get().filter(i=>i.id!==id && i.id!=='desc-'+id)); }, /* вместе с маской убираем и её описание */
+  has(id){ return Cart.get().some(i=>i.id===id); },
+  total(){ return Cart.get().reduce((s,i)=>s+i.price,0); }
+};
+const rub = n => n.toLocaleString('ru-RU') + ' ₽';
+
+function renderCount(bump){
+  /* счётчик в шапке общий для всего сайта: число берём так же, как на главной */
+  const n = Cart.get().reduce((s,i)=>s+(i.qty||1),0);
+  document.querySelectorAll('[data-cart-count]').forEach(el=>{
+    el.textContent = n>99 ? '99+' : n;
+    el.hidden = n===0;
+    if(bump && n>0){ el.classList.remove('is-bump'); void el.offsetWidth; el.classList.add('is-bump'); }
+  });
+  syncCardButtons();
+}
+
+/* ---------- Drawer ---------- */
+const drawer = document.querySelector('.drawer');
+function openCart(){ renderCart(); renderCount(false); document.body.classList.add('cart-open','lock'); drawer.setAttribute('aria-hidden','false'); hideToast(); setTimeout(()=>drawer.querySelector('.x').focus(),50); }
+function closeCart(){ document.body.classList.remove('cart-open','lock'); drawer.setAttribute('aria-hidden','true'); }
+document.addEventListener('click', e=>{
+  if(e.target.closest('[data-cart-open]')) openCart();
+  if(e.target.closest('[data-cart-close]')) closeCart();
+});
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeCart(); });
+
+function renderCart(){
+  const body = document.getElementById('cartBody'), foot = document.getElementById('cartFoot');
+  const items = Cart.get();
+  if(!items.length){
+    body.innerHTML = '<div class="c-empty">Корзина пока пуста.<br><br><a href="#builder" class="gbtn gbtn--accent" data-cart-close>Собрать гайд</a></div>';
+    foot.innerHTML = ''; return;
+  }
+  body.innerHTML = items.map(i=>`
+    <div class="c-item">
+      ${i.img ? `<div class="c-item__thumb"><img src="${i.img}" alt="" loading="lazy"></div>` : `<div class="c-item__dot"></div>`}
+      <div class="c-item__info"><b>${i.title}</b>${i.sub?`<small>${i.sub}</small><br>`:''}<button class="c-item__rm" type="button" data-rm="${i.id}">Удалить</button></div>
+      <div class="c-item__price">${rub(i.price)}</div>
+    </div>`).join('');
+  /* Есть ли в корзине вещи, которые нужно доставить (арт-объекты, книги) */
+  const phys = items.some(i=>i.type==='art' || i.type==='book');
+  const digital = items.some(i=>!(i.type==='art' || i.type==='book'));
+  foot.innerHTML = `
+    <div class="c-total"><span>${phys ? 'Итого без доставки' : 'Итого'}</span><span>${rub(Cart.total())}</span></div>
+    ${phys ? `<div class="c-ship"><b>Доставка — по договорённости</b>После оформления менеджер свяжется с вами в течение рабочего дня, чтобы согласовать способ, сроки и стоимость доставки. Оплата — после согласования.</div>` : ''}
+    <form class="form" id="orderForm" novalidate>
+      <input type="text" name="name" placeholder="Имя" autocomplete="given-name" required>
+      <input type="email" name="email" placeholder="${digital ? 'Email — пришлём файлы сюда' : 'Email'}" autocomplete="email" required>
+      ${phys ? `<input type="tel" name="phone" placeholder="Телефон или Telegram" autocomplete="tel" required>` : ''}
+      <label class="consent"><input type="checkbox" name="agree" required> <span>Согласна(ен) на обработку персональных данных по <a href="privacy.html" target="_blank">политике конфиденциальности</a></span></label>
+      <label class="consent"><input type="checkbox" name="news"> <span>Хочу получать рассылку о&nbsp;новых гайдах и&nbsp;материалах (<a href="consent.html" target="_blank">согласие на&nbsp;рассылку</a>)</span></label>
+      <button class="gbtn gbtn--accent" type="submit">Оформить заказ</button>
+      <div class="form__hint">Без регистрации и паролей</div>
+    </form>`;
+  body.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>Cart.remove(b.dataset.rm));
+  document.getElementById('orderForm').onsubmit = submitOrder;
+}
+
+function submitOrder(e){
+  e.preventDefault();
+  const f = e.target, email = f.email.value.trim(), name = f.name.value.trim();
+  if(!name){ f.name.focus(); return; }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ f.email.focus(); f.email.style.borderColor='#C80B83'; return; }
+  if(f.phone && f.phone.value.trim().length<5){ f.phone.focus(); f.phone.style.borderColor='#C80B83'; return; }
+  if(!f.agree.checked){ f.agree.focus(); return; }
+  // Здесь будет отправка заказа (оплата / форма Tilda / Telegram-бот)
+  const items = Cart.get(), phys = items.some(i=>i.type==='art' || i.type==='book'), digital = items.some(i=>!(i.type==='art' || i.type==='book'));
+  const order = {name, email, phone: f.phone ? f.phone.value.trim() : '', delivery: phys ? 'по согласованию с менеджером' : 'не нужна', newsletter:f.news.checked, items, total:Cart.total(), date:new Date().toISOString()};
+  console.log('Заказ:', order);
+  Cart.set([]);
+  document.getElementById('cartFoot').innerHTML = '';
+  const msg = (digital ? `Файлы придут на ${email}.` : '') + (phys ? ` Менеджер свяжется с вами в течение рабочего дня, чтобы согласовать доставку.` : '');
+  document.getElementById('cartBody').innerHTML = `<div class="done"><h3>Спасибо, ${name}!</h3><p>Заказ принят. ${msg}</p><br><button class="gbtn" type="button" data-cart-close>Продолжить</button></div>`;
+}
+
+/* ---------- Toast ---------- */
+let toastT;
+function showToast(t,cart){ document.querySelector('#toast [data-cart-open]').hidden=!cart; document.getElementById('toastText').textContent=t; const el=document.getElementById('toast'); el.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(hideToast,3500); }
+function hideToast(){ document.getElementById('toast').classList.remove('show'); }
+
+/* ================= КОНСТРУКТОР ================= */
+const cWrap = document.getElementById('countries'), mWrap = document.getElementById('modules');
+cWrap.innerHTML = COUNTRIES.map(c=>`<span class="chip"><input type="radio" name="country" id="c-${c.id}" value="${c.id}"><label for="c-${c.id}">${c.name}</label></span>`).join('');
+mWrap.innerHTML = MODULES.map(m=>`<span class="mod"><input type="checkbox" name="mod" id="m-${m.id}" value="${m.id}"><label for="m-${m.id}"><span class="box"></span><span><b>${m.name}</b><small>${m.hint}</small></span><span class="price">${rub(m.price)}</span></label></span>`).join('');
+
+function readBuilder(){
+  const cId = (document.querySelector('input[name=country]:checked')||{}).value;
+  const country = COUNTRIES.find(c=>c.id===cId);
+  const mods = MODULES.filter(m=>document.getElementById('m-'+m.id).checked);
+  const full = mods.reduce((s,m)=>s+m.price,0);
+  const price = mods.length===MODULES.length ? BUNDLE_PRICE : full;
+  return {country, mods, price, full};
+}
+function renderSummary(){
+  const {country, mods, price, full} = readBuilder();
+  document.getElementById('sumCountry').textContent = country ? country.name : 'Выберите страну';
+  document.getElementById('sumList').innerHTML = mods.length
+    ? mods.map(m=>`<li><span>${m.name}</span><span>${rub(m.price)}</span></li>`).join('')
+    : '<li class="empty">Отметьте хотя бы одну тему</li>';
+  document.getElementById('sumTotal').textContent = rub(price);
+  const note = document.getElementById('sumNote');
+  if(mods.length===MODULES.length) note.textContent = `Полный гайд: экономия ${rub(full-price)}`;
+  else if(mods.length) note.textContent = `Выберите все три темы — будет ${rub(BUNDLE_PRICE)}`;
+  else note.textContent = '';
+  const btn = document.getElementById('addGuide');
+  btn.disabled = !(country && mods.length);
+  const id = country && mods.length ? guideId(country, mods) : null;
+  btn.textContent = id && Cart.has(id) ? 'Уже в корзине — открыть' : 'Добавить в корзину';
+}
+const guideId = (c,mods)=>'guide-'+c.id+'-'+mods.map(m=>m.id).join('-');
+document.getElementById('builderForm').addEventListener('change', renderSummary);
+document.getElementById('addGuide').addEventListener('click', ()=>{
+  const {country, mods, price} = readBuilder();
+  const id = guideId(country, mods);
+  if(Cart.has(id)){ openCart(); return; }
+  Cart.add({id, title:'Гайд: '+country.name, sub:mods.map(m=>m.name).join(' · '), price});
+  showToast('Гайд добавлен в корзину',true);
+  renderSummary();
+});
+
+/* ================= ГОТОВЫЕ ЧЕК-ЛИСТЫ (под выбранную страну) ================= */
+let readyCountry = null;
+const rcWrap = document.getElementById('readyCountries');
+rcWrap.innerHTML = COUNTRIES.map(c=>`<span class="chip"><input type="radio" name="rcountry" id="rc-${c.id}" value="${c.id}"><label for="rc-${c.id}">${c.name}</label></span>`).join('');
+function renderCards(){
+  const c = COUNTRIES.find(x=>x.id===readyCountry);
+  document.getElementById('cards').innerHTML = READY.map(r=>`
+  <article class="gcard reveal is-visible in">
+    ${(()=>{ const cov = c && COVERS[r.id+'|'+c.id];
+      return cov
+        ? `<figure class="gph gph--photo" style="background:${r.color}"><img src="${cov.src}" alt="${cov.alt}" loading="lazy" width="800" height="500"><figcaption>${cov.cap}</figcaption></figure>`
+        : `<figure class="gph" style="background:${r.color}"><figcaption>Иллюстрация: ${r.title.toLowerCase()}</figcaption></figure>`; })()}
+    <div class="gcard__body">
+      <span class="gcard__tag">${r.tag}</span>
+      <h3>${r.title}</h3>
+      <span class="gcard__for${c?'':' none'}">${c ? c.name : 'Сначала выберите страну'}</span>
+      <p>${r.text}</p>
+      <div class="gcard__foot"><strong class="gcard__free">Бесплатно</strong></div>
+      <div class="gcard__acts">${c
+        ? `<button class="gbtn gbtn--accent" type="button" data-read="${r.id}">Читать</button>
+           <button class="mini" type="button" data-copy="${r.id}">Скопировать промпт для ИИ</button>`
+        : `<button class="gbtn gbtn--accent" type="button" disabled>Выберите страну</button>`}</div>
+    </div>
+  </article>`).join('');
+}
+function setReadyCountry(id){
+  readyCountry = id;
+  const r = document.getElementById('rc-'+id); if(r) r.checked = true;
+  renderCards();
+}
+rcWrap.addEventListener('change', e=>{
+  setReadyCountry(e.target.value);
+  /* та же страна сразу выбирается и в конструкторе */
+  const b = document.getElementById('c-'+e.target.value);
+  if(b && !document.querySelector('input[name=country]:checked')){ b.checked = true; renderSummary(); }
+});
+document.getElementById('builderForm').addEventListener('change', e=>{
+  if(e.target.name==='country' && !readyCountry) setReadyCountry(e.target.value);
+});
+/* ---------- чтение, скачивание, промпт ---------- */
+const ckKey = (t,cid)=>'ar_ck_'+t+'_'+cid;
+function ckDone(t,cid){ try{ return JSON.parse(localStorage.getItem(ckKey(t,cid))||'[]'); }catch(e){ return []; } }
+function ckText(t,cid){
+  const r=READY.find(x=>x.id===t), c=COUNTRIES.find(x=>x.id===cid), done=ckDone(t,cid);
+  return `${r.title} — ${c.name}\nЧек-лист проекта «Африка рядом»\n\n${CK[t].intro}\n\n`+
+    ckItems(t,cid).map((x,i)=>`${done.includes(i)?'[x]':'[ ]'} ${x}`).join('\n')+
+    `\n\nЕщё больше — на сайте: https://lazanya27.github.io/afrika-ryadom/shop.html`;
+}
+function ckPrompt(t,cid){
+  const r=READY.find(x=>x.id===t), c=COUNTRIES.find(x=>x.id===cid);
+  return `Ты — опытный тревел-эксперт по направлению «${c.name}» и бережный гид по местной культуре.\n`+
+    `Я готовлюсь к поездке и хочу проработать тему «${r.title}».\n\n`+
+    `Вот мой базовый чек-лист от проекта «Африка рядом»:\n`+ckItems(t,cid).map(x=>`- ${x}`).join('\n')+
+    `\n\nЧто нужно сделать:\n`+
+    `1. Задай мне 5 коротких уточняющих вопросов: даты и сезон, длительность, с кем я еду, бюджет, стиль поездки.\n`+
+    `2. После моих ответов дополни и перестрой чек-лист под меня: что убрать, что добавить, на что обратить внимание.\n`+
+    `3. Отметь пункты, которые зависят от правил въезда, и напомни проверить их на официальном сайте посольства — правила меняются.\n`+
+    `Пиши по-русски, коротко и списком.`;
+}
+function ckSave(name, text){
+  try{
+    const blob=new Blob([text],{type:'text/plain;charset=utf-8'}), a=document.createElement('a');
+    a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),2000); return true;
+  }catch(e){ return false; }
+}
+const fname=(t,cid,ai)=>`africa-ryadom-${t}-${cid}${ai?'-prompt':''}.txt`;
+function ckMsg(t){ const m=document.getElementById('ckmMsg'); if(m) m.textContent=t; }
+let ckOpen=null;
+function renderCk(){
+  const {t,cid}=ckOpen, items=ckItems(t,cid), done=ckDone(t,cid);
+  document.getElementById('ckmList').innerHTML=items.map((x,i)=>`<li><label><input type="checkbox" data-i="${i}"${done.includes(i)?' checked':''}><span>${x}</span></label></li>`).join('');
+  const n=done.filter(i=>i<items.length).length;
+  document.getElementById('ckmCount').textContent=`Отмечено ${n} из ${items.length}`;
+  document.getElementById('ckmBarFill').style.width=(n/items.length*100)+'%';
+}
+function openCk(t){ hideToast();
+  const r=READY.find(x=>x.id===t), c=COUNTRIES.find(x=>x.id===readyCountry); if(!c) return;
+  ckOpen={t,cid:c.id};
+  document.getElementById('ckmTag').textContent=r.tag;
+  document.getElementById('ckmTitle').textContent=r.title;
+  document.getElementById('ckmCountry').textContent=c.name;
+  document.getElementById('ckmIntro').textContent=CK[t].intro;
+  ckMsg(''); renderCk();
+  const m=document.getElementById('ckm'); m.hidden=false; document.body.classList.add('lock');
+  setTimeout(()=>m.querySelector('.x').focus(),30);
+}
+function closeCk(){ document.getElementById('ckm').hidden=true; document.body.classList.remove('lock'); }
+document.getElementById('ckm').addEventListener('click', e=>{ if(e.target.closest('[data-ck-close]')) closeCk(); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !document.getElementById('ckm').hidden) closeCk(); });
+document.getElementById('ckmList').addEventListener('change', e=>{
+  const i=+e.target.dataset.i, {t,cid}=ckOpen; let d=ckDone(t,cid);
+  d = e.target.checked ? [...new Set([...d,i])] : d.filter(x=>x!==i);
+  try{ localStorage.setItem(ckKey(t,cid), JSON.stringify(d)); }catch(err){}
+  renderCk();
+});
+/* Копирование промпта: сначала современный способ, если браузер не дал — запасной */
+function copyText(text, ok, fail){
+  const old=()=>{ try{ const ta=document.createElement('textarea'); ta.value=text; ta.setAttribute('readonly',''); ta.style.cssText='position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0,text.length); const r=document.execCommand('copy'); ta.remove(); r?ok():fail(); }catch(e){ fail(); } };
+  try{ navigator.clipboard.writeText(text).then(ok,old); }catch(e){ old(); }
+}
+document.getElementById('ckmCopy').addEventListener('click', ()=>{
+  const {t,cid}=ckOpen;
+  copyText(ckPrompt(t,cid), ()=>ckMsg('Промпт скопирован — вставьте его в ChatGPT, Claude, GigaChat или «Алису».'), ()=>ckMsg('Скопировать не вышло — попробуйте ещё раз.'));
+});
+document.getElementById('cards').addEventListener('click', e=>{
+  const b=e.target.closest('[data-read],[data-copy]'); if(!b) return;
+  const c=COUNTRIES.find(x=>x.id===readyCountry); if(!c) return;
+  if(b.dataset.read) openCk(b.dataset.read);
+  else copyText(ckPrompt(b.dataset.copy,c.id), ()=>showToast('Промпт скопирован — вставьте его в чат с нейросетью'), ()=>showToast('Скопировать не вышло — откройте «Читать» и попробуйте там'));
+});
+function syncCardButtons(){}
+renderCards();
+
+/* ================= ПОДАРОК ЗА ПОДПИСКУ ================= */
+(function(){
+  const form=document.getElementById('giftForm'), input=document.getElementById('giftEmail'), msg=document.getElementById('giftMsg'), box=document.getElementById('gift');
+  const show=email=>{ box.classList.add('done'); msg.className='gift__msg ok'; msg.textContent='Готово! Гайд «С чего начать знакомство с Африкой» уже летит на '+email+'.'; };
+  try{ const s=JSON.parse(localStorage.getItem('ar_news')||'null'); if(s&&s.email) show(s.email); }catch(e){}
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    const v=input.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){ msg.className='gift__msg err'; msg.textContent='Кажется, в адресе опечатка — проверьте, пожалуйста.'; input.focus(); return; }
+    try{ localStorage.setItem('ar_news', JSON.stringify({email:v, topics:['путешествия']})); }catch(e){}
+    show(v);
+    /* Чтобы гайд реально приходил, подключите сервис рассылок и отправьте адрес здесь */
+  });
+})();
+
+
+/* ================= СТАРТ ================= */
+window.addEventListener('storage', e=>{ if(e.key===CART_KEY){ renderCount(true); renderCart(); renderSummary(); } });
+renderCount(false); renderCart(); renderSummary();
+/* иконка корзины в шапке на этой странице открывает корзину сразу */
+document.addEventListener('click', e=>{ const a=e.target.closest('[data-cart-link]'); if(a){ e.preventDefault(); openCart(); } });
+
+/* ссылки с главной: #cart — открыть корзину, #guide-<страна> — выбрать страну в конструкторе */
+function route(){
+  const h = location.hash;
+  if(h==='#cart'){ openCart(); return; }
+  if(h.indexOf('#guide-')===0){
+    const r = document.getElementById('c-'+h.slice(7));
+    if(r){ r.checked = true; renderSummary(); setReadyCountry(h.slice(7)); document.getElementById('builder').scrollIntoView({behavior:'smooth'}); }
+  }
+}
+window.addEventListener('hashchange', route);
+route();
+
+}
   </script>
-  <script src="js/main.js?v=202612082100"></script>
+  <script src="js/main.js?v=202612082300"></script>
   <script>
   /* Галочка «Культурологическое описание» (+199 ₽): добавляется в корзину вместе с маской */
   document.querySelectorAll('[data-desc-for]').forEach(function(cb){
@@ -273,6 +1066,32 @@
       setTimeout(function(){ ArCart.add({ id: 'desc-' + cb.dataset.descFor, title: cb.dataset.descTitle, price: 199, type: 'service', img: btn.dataset.img }); }, 0); /* после самой маски */
     });
   });
+  
+  /* Фильтр разделов магазина: можно включить несколько; «Всё» — показать всё.
+     Ссылка с якорем (#builder, #ready, #art, #books) всегда показывает свой раздел. */
+  (function(){
+    var chips=[].slice.call(document.querySelectorAll('.sfilter__chip')), secs=[].slice.call(document.querySelectorAll('[data-sec]'));
+    var ANCH={builder:'guides',gift:'guides',ready:'checklists',art:'art',books:'books'};
+    var on=[];
+    function apply(){
+      chips.forEach(function(c){ var k=c.dataset.show; c.setAttribute('aria-pressed', (k==='all' ? !on.length : on.indexOf(k)>-1) ? 'true':'false'); });
+      secs.forEach(function(s){ s.hidden = on.length>0 && on.indexOf(s.dataset.sec)<0; });
+    }
+    chips.forEach(function(c){ c.addEventListener('click', function(){
+      var k=c.dataset.show;
+      if(k==='all') on=[]; else { var i=on.indexOf(k); if(i>-1) on.splice(i,1); else on.push(k); }
+      apply();
+      var f=document.getElementById('sfilter'), top=f.getBoundingClientRect().top+window.scrollY-(parseInt(getComputedStyle(f).top)||68);
+      if(window.scrollY>top) window.scrollTo({top:top, behavior:'smooth'});
+    }); });
+    function fromHash(){
+      var id=location.hash.slice(1), k=ANCH[id]; if(!k) return;
+      if(on.length && on.indexOf(k)<0){ on.push(k); apply(); }
+      var el=document.getElementById(id); if(el) setTimeout(function(){ el.scrollIntoView({behavior:'smooth'}); },30);
+    }
+    window.addEventListener('hashchange', fromHash);
+    apply(); fromHash();
+  })();
   </script>
 </body>
 </html>

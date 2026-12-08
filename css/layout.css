@@ -71,7 +71,10 @@
 .nav__drop-btn:hover, .nav__drop-btn:focus-visible { color: var(--black); border-color: var(--accent); outline: none; }
 
 .nav a[aria-current] { color: var(--black); border-color: var(--accent); }
-.nav__drop.is-current > .nav__drop-btn { color: var(--black); border-color: var(--accent); }
+/* Пункт с выпадающим списком: слово — ссылка на страницу (открывается сверху), стрелка — открыть список */
+.nav__drop { display: flex; align-items: center; gap: 2px; }
+.nav__drop-btn { padding-left: 4px; padding-right: 4px; font-size: 11px; }
+.nav__drop.is-current > .nav__drop-link { color: var(--black); border-color: var(--accent); }
 .nav__drop { position: relative; }
 .nav__drop-list {
   position: absolute; top: calc(100% + 6px); left: -16px; min-width: 190px;
@@ -305,7 +308,10 @@ body.cart-open .to-top { display: none; }
   }
   .nav-shade.is-on { opacity: 1; visibility: visible; }
   body.nav-open .bar { background: var(--bg); }
-  .nav > a, .nav__drop-btn { font-size: 15px; padding: 14px 0; border-bottom: 1px solid rgba(185, 169, 154, .4); text-align: left; width: 100%; }
+  .nav > a, .nav .nav__drop-link { font-size: 15px; padding: 14px 0; border-bottom: 1px solid rgba(185, 169, 154, .4); text-align: left; width: 100%; }
+  .nav__drop { flex-wrap: wrap; gap: 0; }
+  .nav__drop-btn { display: none; }
+  .nav__drop-list { width: 100%; }
   .nav > a:last-child { border-bottom: 0; }
   .nav__drop-list { position: static; display: block; border: 0; box-shadow: none; padding: 0 0 6px 16px; background: none; min-width: 0; }
   .nav__drop-list a { padding: 10px 0; font-size: 14px; }

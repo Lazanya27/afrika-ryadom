@@ -215,12 +215,56 @@ h2 { font-size: clamp(30px, 3.6vw, 52px); line-height: 1.06; }
 .stub { min-height: 62vh; display: flex; align-items: center; }
 .stub h1 { font-size: clamp(30px, 4.6vw, 60px); line-height: 1.08; max-width: 18ch; }
 .stub .sub { font-size: clamp(17px, 1.2vw + 10px, 20px); }
+.about__text { max-width: 62ch; margin-top: 24px; display: grid; gap: 16px; font-size: clamp(17px, 1vw + 12px, 19px); line-height: 1.6; color: var(--text); }
+.about__accent { font: 600 clamp(18px, 1vw + 13px, 22px)/1.4 var(--font-head); color: var(--black); padding-left: 16px; border-left: 3px solid var(--accent); }
 .stub__links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 .stub__contacts { list-style: none; margin-top: 28px; display: grid; gap: 14px; }
 .stub__contacts li { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline; }
 .stub__contacts span { font: 600 13px/1.3 var(--font-head); color: var(--taupe); min-width: 90px; }
 .stub__contacts a { font: 700 clamp(18px, 2vw, 24px)/1.3 var(--font-head); color: var(--black); text-decoration: none; border-bottom: 2px solid var(--accent); overflow-wrap: anywhere; }
+.fb { margin-top: 36px; max-width: 640px; display: grid; gap: 16px; }
+.fb__row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.fb__field { display: grid; gap: 6px; }
+.fb__field span { font: 600 13px/1.3 var(--font-head); color: var(--taupe); }
+.fb textarea, .fb input[type=text] { width: 100%; min-height: 52px; padding: 14px 18px; border: 1.5px solid var(--pebble); border-radius: 14px; background: #fff; font: 400 16px/1.5 var(--font-text); color: var(--black); transition: border-color .2s, box-shadow .2s; }
+.fb textarea { resize: vertical; min-height: 140px; }
+.fb textarea:hover, .fb input[type=text]:hover { border-color: var(--taupe); }
+.fb textarea:focus, .fb input[type=text]:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(255, 31, 143, .18); }
+.fb .is-bad { border-color: var(--accent); }
+.fb__consent { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.45; color: #6f6262; }
+.fb__consent input { flex: none; width: 18px; height: 18px; margin-top: 1px; accent-color: var(--accent); }
+.fb__consent a { color: inherit; }
+.fb .btn { justify-self: start; min-width: 200px; }
+.fb__msg { min-height: 1.4em; font-size: 15px; }
+.fb__msg.is-ok { color: var(--black); font-weight: 700; }
+.fb__msg.is-err { color: var(--accent); font-weight: 600; }
+@media (max-width: 600px) { .fb__row { grid-template-columns: 1fr; } .fb .btn { justify-self: stretch; } }
 .btn--line { background: transparent; color: var(--black); box-shadow: inset 0 0 0 2px var(--black); }
+
+/* ---------- Карточка-раскадровка «Дакар» (раздел «Современность») ---------- */
+.sb { margin-top: clamp(28px, 4vw, 44px); background: var(--black); color: #F4F1EA; border-radius: 18px; overflow: hidden; scroll-margin-top: 80px; }
+.sb__head { display: grid; gap: 12px; padding: clamp(24px, 4vw, 44px); cursor: pointer; list-style: none; }
+.sb__head::-webkit-details-marker { display: none; }
+.sb__head:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.sb__tag { font: 700 12px/1 var(--font-head); letter-spacing: .12em; text-transform: uppercase; color: var(--ochre); }
+.sb__title { font: 800 clamp(24px, 3.2vw, 42px)/1.08 var(--font-head); text-transform: uppercase; color: #F4F1EA; max-width: 22ch; }
+.sb__lead { color: #E6E0D6; max-width: 52ch; }
+.sb__go { display: inline-flex; align-items: center; gap: 10px; margin-top: 6px; font: 800 18px/1.2 var(--font-head); color: var(--accent); }
+.sb__go i { font-style: normal; transition: transform .25s; }
+.sb[open] .sb__go i { transform: rotate(180deg); }
+.sb__close, .sb[open] .sb__open { display: none; }
+.sb[open] .sb__close { display: inline; }
+.sb__frames { list-style: none; margin: 0; padding: 0 clamp(24px, 4vw, 44px) clamp(8px, 2vw, 16px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; counter-reset: none; }
+.sb__frame { display: grid; gap: 12px; align-content: start; }
+.sb__shot { position: relative; aspect-ratio: 16 / 10; border-radius: 12px; padding: 40px 16px 16px; display: flex; align-items: flex-end; background: linear-gradient(150deg, #3a2c24, #6b4a37 55%, #905D5D); border: 1px dashed rgba(244, 241, 234, .3); }
+.sb__frame:nth-child(3n+2) .sb__shot { background: linear-gradient(150deg, #2a2320, #8a6a3a 60%, #E2B977); }
+.sb__frame:nth-child(3n) .sb__shot { background: linear-gradient(150deg, #241d26, #6a2a4f 60%, #FF1F8F); }
+.sb__shot p { font-size: 13px; line-height: 1.4; color: rgba(244, 241, 234, .92); }
+.sb__num { position: absolute; top: 12px; left: 12px; padding: 4px 10px; border-radius: 99px; background: rgba(16, 13, 11, .7); font: 700 12px/1.2 var(--font-head); color: var(--gold); }
+.sb__text { font-size: 15px; line-height: 1.55; color: #E6E0D6; }
+.sb__cta { padding: 16px clamp(24px, 4vw, 44px) clamp(24px, 4vw, 40px); }
+@media (max-width: 900px) { .sb__frames { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .sb__frames { grid-template-columns: minmax(0, 1fr); } .sb__go { font-size: 16px; } }
 
 /* ---------- Появление при прокрутке ---------- */
 .js .reveal { opacity: 0; transform: translateY(16px); transition: opacity .4s ease-out, transform .4s ease-out; }
