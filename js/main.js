@@ -1,26 +1,97 @@
 /* Африка рядом — общий скрипт для всех страниц */
 
-/* Мобильное меню */
+/* Мобильное меню: закрывается крестиком в бургере, кнопкой «Свернуть меню»,
+   тапом по затемнённой странице, по Esc и после выбора пункта */
 (function () {
   var burger = document.querySelector('.burger');
   var nav = document.getElementById('nav');
   if (!burger || !nav) return;
+  var shade = document.createElement('div');
+  shade.className = 'nav-shade';
+  document.body.appendChild(shade);
+  var close = document.createElement('button');
+  close.type = 'button';
+  close.className = 'nav__close';
+  close.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Свернуть меню';
+  nav.appendChild(close);
   function set(open) {
     nav.classList.toggle('is-open', open);
+    shade.classList.toggle('is-on', open);
+    document.body.classList.toggle('nav-open', open);
     burger.setAttribute('aria-expanded', open ? 'true' : 'false');
   }
   burger.addEventListener('click', function () { set(burger.getAttribute('aria-expanded') !== 'true'); });
+  close.addEventListener('click', function () { set(false); burger.focus(); });
+  shade.addEventListener('click', function () { set(false); });
   nav.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+  window.addEventListener('resize', function () { if (window.innerWidth >= 1024) set(false); });
 })();
 
-/* Выпадающий «Магазин» по нажатию (для тач-экранов) */
-document.querySelectorAll('.nav__drop-btn').forEach(function (btn) {
+/* Кнопка «Наверх» — только на длинных страницах */
+(function () {
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'to-top';
+  btn.setAttribute('aria-label', 'Наверх');
+  btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  document.body.appendChild(btn);
+  var ticking = false;
+  function check() {
+    ticking = false;
+    var h = window.innerHeight;
+    var long = document.documentElement.scrollHeight > h * 2.5;
+    btn.classList.toggle('is-on', long && window.scrollY > h * 1.2);
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(check); } }, { passive: true });
+  window.addEventListener('resize', check);
   btn.addEventListener('click', function () {
-    var open = btn.parentElement.classList.toggle('is-open');
-    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
   });
-});
+  check();
+})();
+
+/* Выпадающие списки «Искусство» и «Магазин».
+   Компьютер: открываются при наведении и сразу закрываются, когда мышь ушла.
+   Телефон/планшет и клавиатура: открываются по нажатию; открыт всегда только один,
+   закрываются по клику вне меню, по Esc и после выбора пункта. */
+(function () {
+  var drops = Array.prototype.slice.call(document.querySelectorAll('.nav__drop'));
+  if (!drops.length) return;
+  function close(except) {
+    drops.forEach(function (d) {
+      if (d === except) return;
+      d.classList.remove('is-open');
+      var b = d.querySelector('.nav__drop-btn');
+      if (b) b.setAttribute('aria-expanded', 'false');
+    });
+  }
+  drops.forEach(function (d) {
+    var btn = d.querySelector('.nav__drop-btn');
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = !d.classList.contains('is-open');
+      close(d);
+      d.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (window.matchMedia('(hover: hover)').matches) btn.blur();
+    });
+    /* мышь ушла с пункта — список, открытый кликом, тоже закрываем */
+    d.addEventListener('mouseleave', function (e) {
+      if (e.pointerType === 'touch') return;
+      if (window.matchMedia('(hover: hover) and (min-width: 1024px)').matches) close();
+    });
+    /* навели на другой пункт — закрываем открытый кликом соседний */
+    d.addEventListener('mouseenter', function () {
+      if (window.matchMedia('(hover: hover) and (min-width: 1024px)').matches) close(d);
+    });
+    d.addEventListener('click', function (e) { if (e.target.closest('a')) { close(); if (document.activeElement) document.activeElement.blur(); } });
+  });
+  document.addEventListener('click', function (e) { if (!e.target.closest('.nav__drop')) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  window.addEventListener('pageshow', function () { close(); });
+})();
 
 /* ===== Корзина =====
    Товары хранятся в браузере посетителя (localStorage, ключ ar_cart), поэтому корзина
@@ -49,11 +120,11 @@ window.ArCart = (function () {
   function add(item) {
     var list = items(), found = null;
     list.forEach(function (it) { if (it.id === item.id) found = it; });
-    /* чек-лист — цифровой товар, второй раз его не добавляем; предмет искусства можно несколько */
-    if (found) { if (item.type !== 'checklist') found.qty = (found.qty || 1) + 1; }
-    else list.push({ id: item.id, title: item.title, price: +item.price || 0, type: item.type || 'art', qty: 1 });
+    /* чек-листы и арт-объекты (каждый в единственном экземпляре) второй раз не добавляем */
+    if (found) { if (item.type === 'multi') found.qty = (found.qty || 1) + 1; }
+    else list.push({ id: item.id, title: item.title, price: +item.price || 0, type: item.type || 'art', img: item.img || '', qty: 1 });
     save(list);
-    return !!found && item.type === 'checklist' ? 'already' : 'added';
+    return found && item.type !== 'multi' ? 'already' : 'added';
   }
   function remove(id) { save(items().filter(function (it) { return it.id !== id; })); }
   function clear() { save([]); }
@@ -81,7 +152,7 @@ window.ArCart = (function () {
     var btn = e.target.closest('[data-add-to-cart]');
     if (!btn) return;
     e.preventDefault();
-    var res = add({ id: btn.dataset.id, title: btn.dataset.title, price: btn.dataset.price, type: btn.dataset.type });
+    var res = add({ id: btn.dataset.id, title: btn.dataset.title, price: btn.dataset.price, type: btn.dataset.type, img: btn.dataset.img }); /* img — превью в корзине */
     var text = btn.dataset.label || btn.textContent;
     btn.dataset.label = text;
     btn.textContent = res === 'already' ? 'Уже в корзине' : 'Добавлено ✓';

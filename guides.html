@@ -11,8 +11,11 @@
   <meta property="og:url" content="https://lazanya27.github.io/afrika-ryadom/guides.html">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23FF1F8F%22/%3E%3Ctext x=%2232%22 y=%2246%22 text-anchor=%22middle%22 font-family=%22Arial,Helvetica,sans-serif%22 font-size=%2242%22 font-weight=%22700%22 fill=%22%23FFF8E7%22%3E%D0%90%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="css/layout.css?v=202612081430">
-  <link rel="stylesheet" href="css/style.css?v=202612081430">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Unbounded:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/layout.css?v=202612082100">
+  <link rel="stylesheet" href="css/style.css?v=202612082100">
   <style>
 /* Страница «Гайды и чек-листы»: стили только этой страницы (общие — в css/style.css) */
 
@@ -24,8 +27,7 @@
 }
 body.lock{overflow:hidden}
 button,input{font:inherit;color:inherit}
-.gp h1,.gp h2,.gp h3{font-family:var(--g-display);font-weight:700;line-height:1.1;letter-spacing:-.01em;color:inherit}
-.gp h1,.gp h2{font-family:var(--font-display);text-transform:uppercase;letter-spacing:0}
+.gp h1,.gp h2,.gp h3{font-family:var(--g-display);font-weight:800;line-height:1.1;letter-spacing:-.01em;color:inherit}
 .wrap{max-width:var(--g-wrap);margin:0 auto;padding:0 20px}
 .kicker{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--g-fuchsia);margin-bottom:14px}
 .gbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:999px;border:2px solid var(--g-black);background:var(--g-black);color:var(--g-latte);font-weight:700;cursor:pointer;text-decoration:none;transition:transform .2s,background .2s,border-color .2s}
@@ -53,16 +55,21 @@ button,input{font:inherit;color:inherit}
 .gift{padding:8px 0 40px}
 .gift__card{position:relative;display:grid;grid-template-columns:auto minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center;background:#fff;border:2px solid var(--g-black);border-radius:var(--g-r);padding:28px 32px;box-shadow:8px 8px 0 var(--g-fuchsia)}
 .gift__badge{width:96px;height:96px;border-radius:50%;background:var(--g-fuchsia);display:grid;place-items:center;transform:rotate(-12deg)}
+/* В блоке два веса: 800 — заголовок и значок, 700 — надзаголовок, подзаголовок, кнопка; текст — обычный 400 */
 .gift__badge span{font-family:var(--g-display);font-weight:800;font-size:24px;color:var(--g-black)}
 .gift h2{font-size:clamp(24px,3vw,34px);margin-bottom:10px}
-.gift__text p{font-size:16px;color:#4a4443}
+.gift__sub{font-size:18px;line-height:1.35;font-weight:700;color:var(--g-black);margin-bottom:8px}
+.gift__lead{font-size:16px;font-weight:400;color:#4a4443}
 .gift__form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
 .gift__form input{min-height:50px;padding:0 18px;border:2px solid var(--g-black);border-radius:999px;background:var(--g-latte);font-size:16px;min-width:0}
 .gift__form input:focus{outline:none;border-color:var(--g-fuchsia)}
 .gift__form button{min-height:50px;padding:0 22px;border:0;border-radius:999px;background:var(--g-black);color:var(--g-latte);font-weight:700;cursor:pointer;white-space:nowrap}
 .gift__form button:hover{background:var(--g-fuchsia);color:var(--g-black)}
-.gift__legal{grid-column:1/-1;font-size:12px;color:#6f6262}
-.gift__legal .gift__msg{grid-column:1/-1;font-size:13px;color:#6f6262;min-height:1.4em}
+/* Под формой — только тихая юридическая строка; сообщение появляется лишь после отправки */
+.gift__legal{grid-column:1/-1;font-size:12px;line-height:1.45;font-weight:400;color:#8a7d7d;margin-top:2px}
+.gift__legal a{color:inherit}
+.gift__msg{grid-column:1/-1;font-size:14px;font-weight:400}
+.gift__msg:empty{display:none}
 .gift__msg.ok{color:var(--g-black);font-weight:700}
 .gift__msg.err{color:var(--g-fuchsia);font-weight:700}
 .gift.done .gift__form input,.gift.done .gift__form button{display:none}
@@ -125,6 +132,7 @@ button,input{font:inherit;color:inherit}
 .gcard{display:flex;flex-direction:column;background:#fff;border-radius:var(--g-r);overflow:hidden;border:1px solid rgba(19,18,17,.08);transition:transform .25s,box-shadow .25s}
 .gcard:hover{transform:translateY(-4px);box-shadow:0 16px 40px -20px rgba(19,18,17,.35)}
 .gcard .gph{min-height:170px;border-radius:0}
+.gph--photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
 .gcard__body{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
 .gcard__tag{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--g-ochre)}
 .gcard h3{font-size:18px}
@@ -139,7 +147,7 @@ button,input{font:inherit;color:inherit}
 .gcard__free{font-family:var(--g-display);font-size:16px;color:var(--g-black)}
 .gcard__acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .gcard__acts .gbtn{flex:1 1 100%}
-.gcard__acts .mini{flex:1 1 0;min-height:40px;padding:6px 10px;border-radius:999px;border:2px solid rgba(19,18,17,.2);background:none;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.gcard__acts .mini{flex:1 1 100%;min-height:40px;padding:6px 10px;border-radius:999px;border:2px solid rgba(19,18,17,.2);background:none;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
 .gcard__acts .mini:hover{border-color:var(--g-black)}
 .gcard__acts .mini:disabled{opacity:.4;cursor:not-allowed}
 .ckm{position:fixed;inset:0;z-index:110;display:grid;place-items:center;padding:16px}
@@ -161,9 +169,8 @@ button,input{font:inherit;color:inherit}
 .ckm__list input:checked+span{text-decoration:line-through;color:#8a7f7a}
 .ckm__foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:14px 22px 18px;border-top:1px solid rgba(19,18,17,.1);background:#fff}
 .ckm__foot .gbtn{min-height:44px;padding:8px 18px;font-size:14px}
-.ckm__copy{background:none;border:0;border-bottom:2px solid var(--g-fuchsia);padding:4px 0;font-weight:700;font-size:14px;cursor:pointer;margin-left:6px}
 .ckm__msg{flex-basis:100%;font-size:13px;color:#4a4443;min-height:1.2em}
-@media (max-width:480px){.ckm{padding:0;align-items:end}.ckm__box{max-height:92dvh;border-radius:18px 18px 0 0}.ckm__foot .gbtn{flex:1 1 auto}}
+@media (max-width:480px){.ckm{padding:0;align-items:end}.ckm__box{max-height:92dvh;border-radius:18px 18px 0 0}.ckm__foot .gbtn{flex:1 1 100%}}
 
 /* ---------- Cart drawer ---------- */
 .overlay{position:fixed;inset:0;background:rgba(19,18,17,.5);opacity:0;visibility:hidden;transition:.3s;z-index:90}
@@ -176,6 +183,8 @@ button,input{font:inherit;color:inherit}
 .drawer__body{flex:1;overflow-y:auto;padding:20px;-webkit-overflow-scrolling:touch}
 .c-item{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid rgba(19,18,17,.1)}
 .c-item__dot{flex:0 0 40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--g-fuchsia),var(--g-ochre))}
+.c-item__thumb{flex:0 0 48px;height:64px;border-radius:8px;overflow:hidden;background:#EFE5D3}
+.c-item__thumb img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.3)}
 .c-item__info{flex:1;font-size:15px}
 .c-item__info b{display:block}
 .c-item__info small{color:#6f6262}
@@ -185,16 +194,20 @@ button,input{font:inherit;color:inherit}
 .drawer__foot{padding:20px;border-top:1px solid rgba(19,18,17,.1);background:#fff}
 .c-total{display:flex;justify-content:space-between;font-weight:700;font-size:18px;margin-bottom:14px}
 .form{display:grid;gap:10px}
-.form input[type=text],.form input[type=email]{width:100%;min-height:48px;padding:10px 16px;border-radius:12px;border:2px solid var(--g-taupe);background:var(--g-latte);font-size:16px}
+.c-ship{margin:-4px 0 14px;padding:12px 14px;border-radius:12px;background:var(--g-ochre-soft);font-size:13px;line-height:1.45;color:#3d3533}
+.c-ship b{display:block;font-size:14px;margin-bottom:2px;color:var(--g-black)}
+.form input[type=text],.form input[type=email],.form input[type=tel]{width:100%;min-height:48px;padding:10px 16px;border-radius:12px;border:2px solid var(--g-taupe);background:var(--g-latte);font-size:16px}
 .form input:focus{border-color:var(--g-fuchsia);outline:none}
 .consent{display:flex;gap:10px;font-size:13px;align-items:flex-start;color:#4a4443}
-.consent input{margin-top:3px;width:18px;height:18px;accent-color:var(--g-fuchsia)}
+.consent input{flex:none;margin-top:3px;width:18px;height:18px;accent-color:var(--g-fuchsia)}
+.consent a{color:inherit}
 .form .gbtn{width:100%}
 .form__hint{font-size:12px;color:#6f6262;text-align:center}
 .done{text-align:center;padding:30px 0}
 .done h3{font-size:22px;margin-bottom:10px;color:var(--g-fuchsia)}
 
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,calc(100% + 48px));visibility:hidden;background:var(--g-black);color:var(--g-latte);padding:14px 20px;border-radius:999px;font-size:15px;z-index:120;transition:transform .35s,visibility .35s;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,calc(100% + 48px));visibility:hidden;background:var(--g-black);color:var(--g-latte);padding:14px 20px;border-radius:999px;font-size:15px;z-index:120;transition:transform .35s,visibility .35s;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px);width:max-content}
+@media (max-width:480px){.toast{width:calc(100% - 32px);border-radius:16px;justify-content:center;text-align:center}}
 .toast.show{transform:translate(-50%,0);visibility:visible}
 .toast button{background:none;border:0;color:var(--g-gold);font-weight:700;cursor:pointer;text-decoration:underline;white-space:nowrap}
 
@@ -247,7 +260,7 @@ button,input{font:inherit;color:inherit}
           <div class="nav__drop-list">
             <a href="guides.html#ready">Чек-листы</a>
             <a href="guides.html#builder">Гайды</a>
-            <a href="shop.html">Арт-объекты</a>
+            <a href="shop.html">Арт-объекты и книги</a>
           </div>
         </div>
         <a href="about.html">О проекте</a>
@@ -292,14 +305,15 @@ button,input{font:inherit;color:inherit}
         <div class="gift__badge" aria-hidden="true"><span>0 ₽</span></div>
         <div class="gift__text">
           <span class="kicker">Подарок за подписку</span>
-          <h2>Первый гайд — бесплатно</h2>
-          <p>«С чего начать знакомство с Африкой: как выбрать, куда поехать». Подпишитесь на рассылку — гайд придёт на почту сразу, а дальше раз в месяц новые маршруты и истории.</p>
+          <h2>Первый гайд&nbsp;— бесплатно</h2>
+          <p class="gift__sub">«С чего начать знакомство с Африкой: как выбрать, куда поехать»</p>
+          <p class="gift__lead">Гайд придёт на почту сразу, дальше&nbsp;— одно письмо в месяц с новыми маршрутами и историями. Без спама, отписаться можно в один клик.</p>
         </div>
         <form class="gift__form" id="giftForm" novalidate>
           <label class="sr" for="giftEmail">Электронная почта</label>
           <input id="giftEmail" type="email" placeholder="ваша@почта.ru" autocomplete="email" required>
           <button type="submit">Получить гайд</button>
-          <p class="gift__msg" id="giftMsg" aria-live="polite">Без спама — отписаться можно в один клик.</p>
+          <p class="gift__msg" id="giftMsg" aria-live="polite"></p>
           <p class="gift__legal">Нажимая «Получить гайд», вы соглашаетесь с&nbsp;<a href="privacy.html">политикой конфиденциальности</a> и&nbsp;даёте <a href="consent.html">согласие на&nbsp;рассылку</a>.</p>
         </form>
       </div>
@@ -353,7 +367,7 @@ button,input{font:inherit;color:inherit}
     <div class="wrap">
       <span class="kicker reveal">Готовые чек-листы</span>
       <h2 class="reveal">Взять и поехать</h2>
-      <p class="section__lead reveal">Все чек-листы бесплатные. Выберите страну — списки подстроятся под неё. Читайте прямо на сайте и отмечайте пункты, скачивайте себе или забирайте готовым промптом для нейросети.</p>
+      <p class="section__lead reveal">Все чек-листы бесплатные. Выберите страну — списки подстроятся под неё. Читайте прямо на&nbsp;сайте и&nbsp;отмечайте пункты или скопируйте готовый промпт для нейросети.</p>
       <fieldset class="ready-pick reveal">
         <legend>Для какой страны?</legend>
         <div class="chips chips--light" id="readyCountries"></div>
@@ -391,9 +405,7 @@ button,input{font:inherit;color:inherit}
       <ul class="ckm__list" id="ckmList"></ul>
     </div>
     <div class="ckm__foot">
-      <button class="gbtn" type="button" id="ckmTxt">Скачать</button>
-      <button class="gbtn gbtn--accent" type="button" id="ckmAi">Промпт для ИИ</button>
-      <button class="ckm__copy" type="button" id="ckmCopy">Скопировать промпт</button>
+      <button class="gbtn gbtn--accent" type="button" id="ckmCopy">Скопировать промпт для ИИ</button>
       <p class="ckm__msg" id="ckmMsg" aria-live="polite"></p>
     </div>
   </div>
@@ -457,7 +469,7 @@ button,input{font:inherit;color:inherit}
         <a href="masks.html">Искусство</a>
         <a href="guides.html#ready">Чек-листы</a>
         <a href="guides.html#builder">Гайды</a>
-        <a href="shop.html">Арт-объекты</a>
+        <a href="shop.html">Арт-объекты и книги</a>
         <a href="about.html">О проекте</a>
         <a href="contacts.html">Контакты</a>
       </nav>
@@ -515,6 +527,10 @@ const READY = [
   {id:'docs', tag:'Чек-лист', title:'Документы и визы', text:'Виза, страховка, прививки и что проверить перед вылетом.', color:'linear-gradient(140deg,#C80B83,#131211)'},
   {id:'etiq', tag:'Чек-лист', title:'Этикет и уважение к культуре', text:'Как фотографировать людей, одеваться и торговаться на рынке.', color:'linear-gradient(140deg,#C8AF0B,#BB8757)'}
 ];
+/* Обложки чек-листов: ключ «чек-лист|страна». Нет обложки — показывается цветная заглушка */
+const COVERS = {
+  'pack|tz-main': {src:'img/checklists/tz-main-pack.webp', alt:'Сафари-джипы на стоянке у входа в национальный парк, Танзания', cap:'Фото автора · Танзания'}
+};
 /* ================= ТЕКСТЫ ЧЕК-ЛИСТОВ (по странам) =================
    Правила въезда проверены в декабре 2026 года (для граждан России). Курс: 1 $ ≈ 83 ₽.
    Перед поездкой сверяйтесь с сайтом посольства — правила меняются. */
@@ -647,7 +663,7 @@ const Cart = {
   get(){ try{ return JSON.parse(localStorage.getItem(CART_KEY)) || []; }catch(e){ return []; } },
   set(items){ try{ localStorage.setItem(CART_KEY, JSON.stringify(items)); }catch(e){} renderCount(true); renderCart(); },
   add(item){ const items = Cart.get(); if(items.some(i=>i.id===item.id)) return false; items.push(item); Cart.set(items); return true; },
-  remove(id){ Cart.set(Cart.get().filter(i=>i.id!==id)); },
+  remove(id){ Cart.set(Cart.get().filter(i=>i.id!==id && i.id!=='desc-'+id)); }, /* вместе с маской убираем и её описание */
   has(id){ return Cart.get().some(i=>i.id===id); },
   total(){ return Cart.get().reduce((s,i)=>s+i.price,0); }
 };
@@ -683,16 +699,22 @@ function renderCart(){
   }
   body.innerHTML = items.map(i=>`
     <div class="c-item">
-      <div class="c-item__dot"></div>
+      ${i.img ? `<div class="c-item__thumb"><img src="${i.img}" alt="" loading="lazy"></div>` : `<div class="c-item__dot"></div>`}
       <div class="c-item__info"><b>${i.title}</b>${i.sub?`<small>${i.sub}</small><br>`:''}<button class="c-item__rm" type="button" data-rm="${i.id}">Удалить</button></div>
       <div class="c-item__price">${rub(i.price)}</div>
     </div>`).join('');
+  /* Есть ли в корзине вещи, которые нужно доставить (арт-объекты, книги) */
+  const phys = items.some(i=>i.type==='art' || i.type==='book');
+  const digital = items.some(i=>!(i.type==='art' || i.type==='book'));
   foot.innerHTML = `
-    <div class="c-total"><span>Итого</span><span>${rub(Cart.total())}</span></div>
+    <div class="c-total"><span>${phys ? 'Итого без доставки' : 'Итого'}</span><span>${rub(Cart.total())}</span></div>
+    ${phys ? `<div class="c-ship"><b>Доставка — по договорённости</b>После оформления менеджер свяжется с вами в течение рабочего дня, чтобы согласовать способ, сроки и стоимость доставки. Оплата — после согласования.</div>` : ''}
     <form class="form" id="orderForm" novalidate>
       <input type="text" name="name" placeholder="Имя" autocomplete="given-name" required>
-      <input type="email" name="email" placeholder="Email — пришлём файлы сюда" autocomplete="email" required>
+      <input type="email" name="email" placeholder="${digital ? 'Email — пришлём файлы сюда' : 'Email'}" autocomplete="email" required>
+      ${phys ? `<input type="tel" name="phone" placeholder="Телефон или Telegram" autocomplete="tel" required>` : ''}
       <label class="consent"><input type="checkbox" name="agree" required> <span>Согласна(ен) на обработку персональных данных по <a href="privacy.html" target="_blank">политике конфиденциальности</a></span></label>
+      <label class="consent"><input type="checkbox" name="news"> <span>Хочу получать рассылку о&nbsp;новых гайдах и&nbsp;материалах (<a href="consent.html" target="_blank">согласие на&nbsp;рассылку</a>)</span></label>
       <button class="gbtn gbtn--accent" type="submit">Оформить заказ</button>
       <div class="form__hint">Без регистрации и паролей</div>
     </form>`;
@@ -705,13 +727,16 @@ function submitOrder(e){
   const f = e.target, email = f.email.value.trim(), name = f.name.value.trim();
   if(!name){ f.name.focus(); return; }
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ f.email.focus(); f.email.style.borderColor='#C80B83'; return; }
+  if(f.phone && f.phone.value.trim().length<5){ f.phone.focus(); f.phone.style.borderColor='#C80B83'; return; }
   if(!f.agree.checked){ f.agree.focus(); return; }
   // Здесь будет отправка заказа (оплата / форма Tilda / Telegram-бот)
-  const order = {name, email, items:Cart.get(), total:Cart.total(), date:new Date().toISOString()};
+  const items = Cart.get(), phys = items.some(i=>i.type==='art' || i.type==='book'), digital = items.some(i=>!(i.type==='art' || i.type==='book'));
+  const order = {name, email, phone: f.phone ? f.phone.value.trim() : '', delivery: phys ? 'по согласованию с менеджером' : 'не нужна', newsletter:f.news.checked, items, total:Cart.total(), date:new Date().toISOString()};
   console.log('Заказ:', order);
   Cart.set([]);
   document.getElementById('cartFoot').innerHTML = '';
-  document.getElementById('cartBody').innerHTML = `<div class="done"><h3>Спасибо, ${name}!</h3><p>Заказ принят. Файлы придут на ${email}.</p><br><button class="gbtn" type="button" data-cart-close>Вернуться к гайдам</button></div>`;
+  const msg = (digital ? `Файлы придут на ${email}.` : '') + (phys ? ` Менеджер свяжется с вами в течение рабочего дня, чтобы согласовать доставку.` : '');
+  document.getElementById('cartBody').innerHTML = `<div class="done"><h3>Спасибо, ${name}!</h3><p>Заказ принят. ${msg}</p><br><button class="gbtn" type="button" data-cart-close>Продолжить</button></div>`;
 }
 
 /* ---------- Toast ---------- */
@@ -767,7 +792,10 @@ function renderCards(){
   const c = COUNTRIES.find(x=>x.id===readyCountry);
   document.getElementById('cards').innerHTML = READY.map(r=>`
   <article class="gcard reveal is-visible in">
-    <figure class="gph" style="background:${r.color}"><figcaption>Иллюстрация: ${r.title.toLowerCase()}</figcaption></figure>
+    ${(()=>{ const cov = c && COVERS[r.id+'|'+c.id];
+      return cov
+        ? `<figure class="gph gph--photo" style="background:${r.color}"><img src="${cov.src}" alt="${cov.alt}" loading="lazy" width="800" height="500"><figcaption>${cov.cap}</figcaption></figure>`
+        : `<figure class="gph" style="background:${r.color}"><figcaption>Иллюстрация: ${r.title.toLowerCase()}</figcaption></figure>`; })()}
     <div class="gcard__body">
       <span class="gcard__tag">${r.tag}</span>
       <h3>${r.title}</h3>
@@ -776,8 +804,7 @@ function renderCards(){
       <div class="gcard__foot"><strong class="gcard__free">Бесплатно</strong></div>
       <div class="gcard__acts">${c
         ? `<button class="gbtn gbtn--accent" type="button" data-read="${r.id}">Читать</button>
-           <button class="mini" type="button" data-txt="${r.id}">Скачать</button>
-           <button class="mini" type="button" data-ai="${r.id}">Промпт для ИИ</button>`
+           <button class="mini" type="button" data-copy="${r.id}">Скопировать промпт для ИИ</button>`
         : `<button class="gbtn gbtn--accent" type="button" disabled>Выберите страну</button>`}</div>
     </div>
   </article>`).join('');
@@ -833,7 +860,7 @@ function renderCk(){
   document.getElementById('ckmCount').textContent=`Отмечено ${n} из ${items.length}`;
   document.getElementById('ckmBarFill').style.width=(n/items.length*100)+'%';
 }
-function openCk(t){
+function openCk(t){ hideToast();
   const r=READY.find(x=>x.id===t), c=COUNTRIES.find(x=>x.id===readyCountry); if(!c) return;
   ckOpen={t,cid:c.id};
   document.getElementById('ckmTag').textContent=r.tag;
@@ -853,20 +880,21 @@ document.getElementById('ckmList').addEventListener('change', e=>{
   try{ localStorage.setItem(ckKey(t,cid), JSON.stringify(d)); }catch(err){}
   renderCk();
 });
-document.getElementById('ckmTxt').addEventListener('click', ()=>{ const {t,cid}=ckOpen; ckMsg(ckSave(fname(t,cid),ckText(t,cid))?'Файл скачан — отмеченные пункты в нём помечены [x].':'Не получилось скачать — попробуйте скопировать промпт.'); });
-document.getElementById('ckmAi').addEventListener('click', ()=>{ const {t,cid}=ckOpen; ckMsg(ckSave(fname(t,cid,1),ckPrompt(t,cid))?'Промпт скачан: вставьте текст из файла в ChatGPT, Claude, GigaChat или «Алису».':'Не получилось скачать — нажмите «Скопировать промпт».'); });
+/* Копирование промпта: сначала современный способ, если браузер не дал — запасной */
+function copyText(text, ok, fail){
+  const old=()=>{ try{ const ta=document.createElement('textarea'); ta.value=text; ta.setAttribute('readonly',''); ta.style.cssText='position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0,text.length); const r=document.execCommand('copy'); ta.remove(); r?ok():fail(); }catch(e){ fail(); } };
+  try{ navigator.clipboard.writeText(text).then(ok,old); }catch(e){ old(); }
+}
 document.getElementById('ckmCopy').addEventListener('click', ()=>{
-  const {t,cid}=ckOpen, text=ckPrompt(t,cid);
-  const ok=()=>ckMsg('Промпт скопирован — вставьте его в чат с нейросетью.');
-  const fail=()=>ckMsg('Скопировать не вышло — скачайте промпт файлом.');
-  try{ navigator.clipboard.writeText(text).then(ok,fail); }catch(e){ fail(); }
+  const {t,cid}=ckOpen;
+  copyText(ckPrompt(t,cid), ()=>ckMsg('Промпт скопирован — вставьте его в ChatGPT, Claude, GigaChat или «Алису».'), ()=>ckMsg('Скопировать не вышло — попробуйте ещё раз.'));
 });
 document.getElementById('cards').addEventListener('click', e=>{
-  const b=e.target.closest('[data-read],[data-txt],[data-ai]'); if(!b) return;
+  const b=e.target.closest('[data-read],[data-copy]'); if(!b) return;
   const c=COUNTRIES.find(x=>x.id===readyCountry); if(!c) return;
   if(b.dataset.read) openCk(b.dataset.read);
-  else if(b.dataset.txt){ ckSave(fname(b.dataset.txt,c.id),ckText(b.dataset.txt,c.id)); showToast('Чек-лист скачан'); }
-  else if(b.dataset.ai){ ckSave(fname(b.dataset.ai,c.id,1),ckPrompt(b.dataset.ai,c.id)); showToast('Промпт для ИИ скачан'); }
+  else copyText(ckPrompt(b.dataset.copy,c.id), ()=>showToast('Промпт скопирован — вставьте его в чат с нейросетью'), ()=>showToast('Скопировать не вышло — откройте «Читать» и попробуйте там'));
 });
 function syncCardButtons(){}
 renderCards();
@@ -907,6 +935,6 @@ route();
 
 }
   </script>
-  <script src="js/main.js?v=202612081430"></script>
+  <script src="js/main.js?v=202612082100"></script>
 </body>
 </html>

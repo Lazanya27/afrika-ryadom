@@ -3,16 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Арт-объекты — Африка рядом</title>
-  <meta name="description" content="Традиционное и современное африканское искусство для интерьера. Раздел скоро откроется.">
-  <meta property="og:title" content="Арт-объекты — Африка рядом">
-  <meta property="og:description" content="Традиционное и современное африканское искусство для интерьера. Раздел скоро откроется.">
+  <title>Арт-объекты и книги — Африка рядом</title>
+  <meta name="description" content="Традиционное и современное африканское искусство и книги — у каждого предмета есть история.">
+  <meta property="og:title" content="Арт-объекты и книги — Африка рядом">
+  <meta property="og:description" content="Традиционное и современное африканское искусство и книги — у каждого предмета есть история.">
   <meta property="og:image" content="https://lazanya27.github.io/afrika-ryadom/img/hero_og.jpg">
   <meta property="og:url" content="https://lazanya27.github.io/afrika-ryadom/shop.html">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23FF1F8F%22/%3E%3Ctext x=%2232%22 y=%2246%22 text-anchor=%22middle%22 font-family=%22Arial,Helvetica,sans-serif%22 font-size=%2242%22 font-weight=%22700%22 fill=%22%23FFF8E7%22%3E%D0%90%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="css/layout.css?v=202612081430">
-  <link rel="stylesheet" href="css/style.css?v=202612081430">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Unbounded:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/layout.css?v=202612082100">
+  <link rel="stylesheet" href="css/style.css?v=202612082100">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -37,7 +40,7 @@
           <div class="nav__drop-list">
             <a href="guides.html#ready">Чек-листы</a>
             <a href="guides.html#builder">Гайды</a>
-            <a href="shop.html" aria-current="page">Арт-объекты</a>
+            <a href="shop.html" aria-current="page">Арт-объекты и книги</a>
           </div>
         </div>
         <a href="about.html">О проекте</a>
@@ -57,15 +60,102 @@
   </header>
 
   <main>
-    <section class="stub">
-      <div class="wide reveal">
+    <section class="shop">
+      <div class="wide">
         <p class="lbl">Магазин</p>
-        <h1>Арт-объекты скоро появятся</h1>
-        <p class="sub">Готовим подборку традиционного и современного искусства для интерьера. Пока можно собрать гайд по стране или взять готовый чек-лист.</p>
-        <div class="stub__links">
-          <a class="btn btn--gold" href="guides.html">Гайды и чек-листы</a>
-          <a class="btn btn--line" href="index.html">На главную</a>
+        <h1 class="shop__title reveal">Арт-объекты и&nbsp;книги</h1>
+        <p class="sub reveal">Каждый предмет&nbsp;— с&nbsp;происхождением и&nbsp;историей. </p>
+
+        <div class="shop__tabs" role="tablist" aria-label="Что показать">
+          <button type="button" role="tab" class="shop__tab" aria-selected="true" data-filter="all">Все</button>
+          <button type="button" role="tab" class="shop__tab" aria-selected="false" data-filter="art">Арт-объекты</button>
+          <button type="button" role="tab" class="shop__tab" aria-selected="false" data-filter="book">Книги</button>
         </div>
+
+        <!-- Карточки товаров. Новый предмет: скопируйте <article> и поменяйте фото, тексты, data-id, data-title, data-price -->
+        <div class="shop__grid">
+          <article class="item" data-kind="art">
+            <div class="item__ph"><img src="img/shop/figure-ancestor.webp" alt="Деревянная фигура предка с высоким гребнем-причёской" width="720" height="960" loading="lazy"></div>
+            <div class="item__body">
+              <p class="item__tag">Традиционное</p>
+              <h2 class="item__name">Фигура предка</h2>
+              <p class="item__origin">Центральная Африка</p>
+              <p class="item__unique">Единственный экземпляр</p>
+              <p class="item__price">45&nbsp;000&nbsp;₽</p>
+              <div class="item__acts">
+                <button type="button" class="btn btn--accent" data-add-to-cart data-id="art-figure-ancestor" data-img="img/shop/figure-ancestor.webp" data-title="Фигура предка" data-price="45000" data-type="art">В корзину</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="item" data-kind="art">
+            <div class="item__ph"><img src="img/shop/mask-fang-ngil.webp" alt="Вытянутая белая маска с чёрными линиями бровей и носа" width="720" height="960" loading="lazy"></div>
+            <div class="item__body">
+              <p class="item__tag">Традиционное</p>
+              <h2 class="item__name">Маска нгиль</h2>
+              <p class="item__origin">Фанг · Габон</p>
+              <p class="item__unique">Единственный экземпляр</p>
+              <p class="item__price">39&nbsp;000&nbsp;₽</p>
+              <div class="item__acts">
+                <label class="item__extra"><input type="checkbox" data-desc-for="art-mask-fang-ngil" data-desc-title="Культурологическое описание: Маска нгиль, Фанг"><span>Добавить культурологическое описание <b>+199&nbsp;₽</b></span></label>
+                <button type="button" class="btn btn--accent" data-add-to-cart data-id="art-mask-fang-ngil" data-img="img/shop/mask-fang-ngil.webp" data-title="Маска нгиль, Фанг" data-price="39000" data-type="art">В корзину</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="item" data-kind="art">
+            <div class="item__ph"><img src="img/shop/mask-punu-okuyi.webp" alt="Белолицая маска с тёмной причёской из двух гребней и ромбом на лбу" width="720" height="960" loading="lazy"></div>
+            <div class="item__body">
+              <p class="item__tag">Традиционное</p>
+              <h2 class="item__name">Маска окуйи</h2>
+              <p class="item__origin">Пуну · Габон</p>
+              <p class="item__unique">Единственный экземпляр</p>
+              <p class="item__price">32&nbsp;000&nbsp;₽</p>
+              <div class="item__acts">
+                <label class="item__extra"><input type="checkbox" data-desc-for="art-mask-punu-okuyi" data-desc-title="Культурологическое описание: Маска окуйи, Пуну"><span>Добавить культурологическое описание <b>+199&nbsp;₽</b></span></label>
+                <button type="button" class="btn btn--accent" data-add-to-cart data-id="art-mask-punu-okuyi" data-img="img/shop/mask-punu-okuyi.webp" data-title="Маска окуйи, Пуну" data-price="32000" data-type="art">В корзину</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="item" data-kind="book">
+            <div class="item__ph"><img src="img/shop/book-mirimanov.webp" alt="Обложка книги В. Б. Мириманова «Искусство тропической Африки»" width="720" height="960" loading="lazy"></div>
+            <div class="item__body">
+              <p class="item__tag">Книга</p>
+              <h2 class="item__name">Искусство тропической Африки</h2>
+              <p class="item__origin">В.&nbsp;Б.&nbsp;Мириманов · «Искусство», 1986</p>
+              <p class="item__unique">Букинистика, один экземпляр</p>
+              <p class="item__price">2&nbsp;500&nbsp;₽</p>
+              <div class="item__acts">
+                <button type="button" class="btn btn--accent" data-add-to-cart data-id="book-mirimanov" data-img="img/shop/book-mirimanov.webp" data-title="Мириманов. Искусство тропической Африки" data-price="2500" data-type="book">В корзину</button>
+                <details class="item__about">
+                  <summary>О книге</summary>
+                  <p>Классический советский альбом-исследование: типология, систематика и эволюция традиционного искусства Африки южнее Сахары. Много иллюстраций масок и скульптуры, резюме на английском и французском.</p>
+                </details>
+              </div>
+            </div>
+          </article>
+
+          <article class="item" data-kind="book">
+            <div class="item__ph"><img src="img/shop/book-matisse.webp" alt="Обложка книги Джеффа Кёлера «Матисс в Марокко»" width="720" height="960" loading="lazy"></div>
+            <div class="item__body">
+              <p class="item__tag">Книга</p>
+              <h2 class="item__name">Матисс в&nbsp;Марокко. Путь света и&nbsp;цвета</h2>
+              <p class="item__origin">Джефф Кёлер · «КоЛибри», 2026</p>
+              <p class="item__unique">Новая</p>
+              <p class="item__price">1&nbsp;200&nbsp;₽</p>
+              <div class="item__acts">
+                <button type="button" class="btn btn--accent" data-add-to-cart data-id="book-matisse-morocco" data-img="img/shop/book-matisse.webp" data-title="Кёлер. Матисс в Марокко" data-price="1200" data-type="book">В корзину</button>
+                <details class="item__about">
+                  <summary>О книге</summary>
+                  <p>История двух зим 1912–1913 годов, которые Анри Матисс провёл в&nbsp;Танжере. Как свет и&nbsp;цвет Марокко изменили его живопись&nbsp;— и&nbsp;что из&nbsp;этого увидит путешественник сегодня.</p>
+                </details>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="shop__cart-hint">Цены указаны без доставки. После оформления заказа в&nbsp;<a href="guides.html#cart" data-cart-link>корзине</a> менеджер свяжется с&nbsp;вами и&nbsp;согласует способ, сроки и&nbsp;стоимость доставки.</p>
       </div>
     </section>
   </main>
@@ -126,7 +216,7 @@
         <a href="masks.html">Искусство</a>
         <a href="guides.html#ready">Чек-листы</a>
         <a href="guides.html#builder">Гайды</a>
-        <a href="shop.html">Арт-объекты</a>
+        <a href="shop.html">Арт-объекты и книги</a>
         <a href="about.html">О проекте</a>
         <a href="contacts.html">Контакты</a>
       </nav>
@@ -162,6 +252,27 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=202612081430"></script>
+  <script>
+  /* Переключатель «Все · Арт-объекты · Книги» */
+  (function(){
+    var tabs=[].slice.call(document.querySelectorAll('.shop__tab')), items=[].slice.call(document.querySelectorAll('.item'));
+    tabs.forEach(function(t){ t.addEventListener('click', function(){
+      tabs.forEach(function(x){ x.setAttribute('aria-selected', x===t ? 'true':'false'); });
+      var f=t.dataset.filter;
+      items.forEach(function(it){ it.hidden = !(f==='all' || it.dataset.kind===f); });
+    }); });
+  })();
+  </script>
+  <script src="js/main.js?v=202612082100"></script>
+  <script>
+  /* Галочка «Культурологическое описание» (+199 ₽): добавляется в корзину вместе с маской */
+  document.querySelectorAll('[data-desc-for]').forEach(function(cb){
+    var btn = cb.closest('.item__acts').querySelector('[data-add-to-cart]');
+    btn.addEventListener('click', function(){
+      if (!cb.checked || !window.ArCart) return;
+      setTimeout(function(){ ArCart.add({ id: 'desc-' + cb.dataset.descFor, title: cb.dataset.descTitle, price: 199, type: 'service', img: btn.dataset.img }); }, 0); /* после самой маски */
+    });
+  });
+  </script>
 </body>
 </html>

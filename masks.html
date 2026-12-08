@@ -11,7 +11,10 @@
   <meta property="og:url" content="https://lazanya27.github.io/afrika-ryadom/masks.html">
   <meta property="og:type" content="article">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23FF1F8F%22/%3E%3Ctext x=%2232%22 y=%2246%22 text-anchor=%22middle%22 font-family=%22Arial,Helvetica,sans-serif%22 font-size=%2242%22 font-weight=%22700%22 fill=%22%23FFF8E7%22%3E%D0%90%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="css/layout.css?v=202612081430">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Unbounded:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/layout.css?v=202612082100">
   <style>
     html { scroll-behavior: smooth; scroll-padding-top: 80px; }
     body { margin: 0; background: #FFF8E7; overflow-x: clip; }
@@ -22,8 +25,8 @@
 #afr-lr{--bg:#FFF8E7;            
     --text:#2A221D;          
     --accent:#FF1F8F;        
-    --font-display:"Inglobal",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--font-head:"AA Stetica",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;  
-    --font-text:"AA Stetica",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;     
+    --font-head:"AA Stetica","Unbounded",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;  
+    --font-text:"Inglobal","Manrope",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;     
     --size:clamp(17px,1.15vw + 12px,20px);  
     --col:640px;             
     --gap:clamp(72px,12vw,140px);           
@@ -163,7 +166,7 @@
 #afr-lr img{max-width:100%;display:block}
 #afr-lr a{color:inherit}
 #afr-lr .bar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:var(--space-16);padding:var(--space-12) max(var(--gutter),calc((100% - var(--col-hero)) / 2));background:var(--bar-bg);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-family:var(--font-head);font-size:var(--size-xs);letter-spacing:.08em;text-transform:uppercase}
-#afr-lr .bar .logo{display:inline-flex;align-items:center;gap:var(--space-10);font-family:var(--font-display);font-weight:700;text-decoration:none;color:var(--black);white-space:nowrap}
+#afr-lr .bar .logo{display:inline-flex;align-items:center;gap:var(--space-10);font-weight:800;text-decoration:none;color:var(--black);white-space:nowrap}
 #afr-lr .logo b{font-weight:inherit}
 #afr-lr .bar .logo-mark{height:30px;width:auto;flex:none;display:block}
 #afr-lr .bar .logo span{color:var(--accent)}
@@ -212,7 +215,7 @@
 #afr-lr .hero .hook-go:hover svg{animation-duration:.7s}
 #afr-lr .hero .hook-go:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
 @keyframes nudgeDown{0%,100%{transform:translateY(-3px)}50%{transform:translateY(7px)}}
-#afr-lr .hero h1{font-family:var(--font-display);font-weight:700;text-transform:uppercase;font-size:var(--size-hero-title);line-height:1.04;letter-spacing:-.01em}
+#afr-lr .hero h1{font-family:var(--font-head);font-weight:800;text-transform:uppercase;font-size:var(--size-hero-title);line-height:1.04;letter-spacing:-.01em}
 #afr-lr .hero h1 .ln{display:contents}
 #afr-lr .hero h1 .w{display:block;white-space:nowrap}
 #afr-lr .hero h1 .gold{color:var(--hgold)}
@@ -290,7 +293,7 @@
 #afr-lr .cube .kicker{color:var(--taupe)}
 #afr-lr .cube-grid{display:grid;grid-template-columns:1fr;gap:var(--space-40)}
 #afr-lr .talk{margin:0}
-#afr-lr .talk-title{font:700 var(--size-talk-title)/1.12 var(--font-display);text-transform:uppercase;letter-spacing:-.01em;color:var(--bg);margin-bottom:var(--space-fluid-6);overflow-wrap:break-word}
+#afr-lr .talk-title{font:800 var(--size-talk-title)/1.12 var(--font-head);text-transform:uppercase;letter-spacing:-.01em;color:var(--bg);margin-bottom:var(--space-fluid-6);overflow-wrap:break-word}
 #afr-lr .talk-title span{display:block;color:var(--accent)}
 #afr-lr .talk-stage{position:relative;aspect-ratio:820/720;container-type:inline-size;max-width:var(--col-talk);margin:0 auto}
 #afr-lr .talk .px{position:absolute;inset:0;width:100%;height:100%;transition:opacity .7s ease;image-rendering:pixelated;image-rendering:crisp-edges}
@@ -408,7 +411,7 @@
 #afr-lr .ask-in{display:grid;gap:var(--space-fluid-8)}
 #afr-lr .ask-q{display:flex;align-items:stretch;gap:var(--space-fluid-5);min-width:0}
 #afr-lr .ask-in>*{min-width:0}
-#afr-lr .ask-q h2{font:700 clamp(22px,6.4vw,34px)/1.18 var(--font-display);text-transform:uppercase;letter-spacing:-.02em;color:var(--bg);min-width:0;flex:1;text-align:center;text-wrap:balance}
+#afr-lr .ask-q h2{font:800 clamp(22px,6.4vw,34px)/1.18 var(--font-head);letter-spacing:-.02em;color:var(--bg);min-width:0;flex:1;text-align:center;text-wrap:balance}
 #afr-lr .ask .talk{width:100%;max-width:640px;margin:0 auto}
 #afr-lr .ask .talk-title{text-align:center;color:var(--accent)}
 #afr-lr .ask .talk{max-width:1000px}
@@ -429,7 +432,7 @@
 #afr-lr .mask-box:hover .px,#afr-lr .mask-box.on .px{opacity:0}
 #afr-lr .mask-box:hover .real,#afr-lr .mask-box.on .real{opacity:1}
 #afr-lr .tw,#afr-lr .tw:hover{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='20' fill='%23FF1F8F' fill-opacity='.85' stroke='%23FFF8E7' stroke-width='3'/%3E%3C/svg%3E") 24 24, pointer}
-#afr-lr .next-h{font:700 clamp(28px,4vw,52px)/1.05 var(--font-display);letter-spacing:-.02em;color:var(--accent);text-transform:uppercase;margin:var(--space-8) 0 var(--space-24)}
+#afr-lr .next-h{font:800 clamp(28px,4vw,52px)/1.05 var(--font-head);letter-spacing:-.02em;color:var(--accent);text-transform:uppercase;margin:var(--space-8) 0 var(--space-24)}
 #afr-lr .next .lead{margin-bottom:var(--space-28)}
 #afr-lr .pick{font:600 var(--size-xs)/1.4 var(--font-head);letter-spacing:.14em;text-transform:uppercase;color:var(--taupe);margin-bottom:var(--space-14)}
 #afr-lr .cta-list{display:grid;gap:var(--space-14)}
@@ -449,7 +452,7 @@
 @media (min-width:860px){#afr-lr .cta-list{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 #afr-lr footer{background:var(--black);color:var(--pebble);padding:var(--space-56) var(--gutter);font-size:var(--size-sm)}
 #afr-lr footer .wide{display:grid;gap:var(--space-20)}
-#afr-lr footer .logo{display:flex;align-items:center;gap:var(--space-14);font-family:var(--font-display);font-weight:700;font-size:var(--size-logo);color:var(--bg)}
+#afr-lr footer .logo{display:flex;align-items:center;gap:var(--space-14);font-family:var(--font-head);font-weight:800;font-size:var(--size-logo);color:var(--bg)}
 #afr-lr footer .logo-mark{height:52px;width:auto;flex:none;display:block}
 #afr-lr footer .logo span{color:var(--accent)}
 #afr-lr .foot-right{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-24)}
@@ -494,7 +497,7 @@
           <div class="nav__drop-list">
             <a href="guides.html#ready">Чек-листы</a>
             <a href="guides.html#builder">Гайды</a>
-            <a href="shop.html">Арт-объекты</a>
+            <a href="shop.html">Арт-объекты и книги</a>
           </div>
         </div>
         <a href="about.html">О проекте</a>
@@ -997,7 +1000,7 @@
         <a href="masks.html">Искусство</a>
         <a href="guides.html#ready">Чек-листы</a>
         <a href="guides.html#builder">Гайды</a>
-        <a href="shop.html">Арт-объекты</a>
+        <a href="shop.html">Арт-объекты и книги</a>
         <a href="about.html">О проекте</a>
         <a href="contacts.html">Контакты</a>
       </nav>
@@ -1033,6 +1036,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=202612081430"></script>
+  <script src="js/main.js?v=202612082100"></script>
 </body>
 </html>
