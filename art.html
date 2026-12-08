@@ -29,6 +29,30 @@
   .ev__meta { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 6px; font-size: 15px; }
   .ev__more { display: inline-block; margin-top: 16px; font: 700 16px/1.2 var(--font-head); color: var(--black); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
   .ev__more:hover { color: var(--accent); }
+  /* Фильтр выставок: город и месяц */
+  .evf { margin-top: clamp(20px, 2.5vw, 32px); display: grid; gap: 10px; }
+  .evf__row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+  .evf__lbl { min-width: 56px; font: 700 12px/1 var(--font-head); letter-spacing: .1em; text-transform: uppercase; color: var(--taupe); }
+  .evf__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .evf__chips button { min-height: 40px; padding: 0 16px; border-radius: 99px; border: 1.5px solid var(--pebble); background: transparent; color: var(--black); font: 600 14px/1 var(--font-head); cursor: pointer; transition: background .2s, border-color .2s, color .2s; }
+  .evf__chips button:hover { border-color: var(--black); }
+  .evf__chips button[aria-pressed="true"] { background: var(--black); border-color: var(--black); color: var(--bg); }
+  .ev[hidden] { display: none; }
+  .ev__empty { margin-top: 24px; padding: 18px 20px; border-radius: 14px; border: 1.5px dashed var(--pebble); font-size: 15px; }
+  .ev__empty a { color: var(--black); }
+  .ev__empty[hidden] { display: none; }
+  /* Кнопка «Напомнить в календаре» */
+  .ev__actions { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
+  .ev__actions .ev__more { margin-top: 0; }
+  .ev__cal { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 18px; border-radius: 99px; border: 2px solid var(--black); background: var(--black); color: var(--bg); font: 700 15px/1.2 var(--font-head); cursor: pointer; transition: background .2s, border-color .2s; }
+  .ev__cal:hover, .ev__cal[aria-expanded="true"] { background: var(--accent); border-color: var(--accent); color: var(--black); }
+  .ev__cal svg { width: 18px; height: 18px; flex: none; }
+  .ev__calbox { margin-top: 12px; padding: 14px 16px; border-radius: 14px; background: #fff; border: 1px solid rgba(19, 18, 17, .1); max-width: 460px; }
+  .ev__calbox[hidden] { display: none; }
+  .ev__calnote { font-size: 14px; color: var(--taupe); margin-bottom: 10px; }
+  .ev__calopts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ev__calopts a { display: inline-flex; align-items: center; min-height: 42px; padding: 8px 16px; border-radius: 99px; border: 1.5px solid var(--black); color: var(--black); font: 600 14px/1.2 var(--font-head); text-decoration: none; }
+  .ev__calopts a:hover { border-color: var(--accent); color: var(--accent); }
   .ev__note { margin-top: 18px; font-size: 15px; color: var(--taupe); }
   .ev__note a { color: var(--black); }
   @media (max-width: 600px) { .ev { grid-template-columns: minmax(0, 1fr); } .ev__date { justify-self: start; } }
@@ -175,7 +199,12 @@
         <p class="lbl">Куда сходить</p>
         <h2 class="reveal">Африка рядом&nbsp;— в&nbsp;Москве и&nbsp;Петербурге</h2>
         <p class="sub reveal">Выставки, музейные залы и&nbsp;события, где можно увидеть африканское искусство вживую, а&nbsp;не&nbsp;на&nbsp;экране. Подборку обновляем каждый месяц.</p>
-        <article class="ev reveal">
+        <div class="evf reveal" id="evFilter" aria-label="Фильтр выставок">
+          <div class="evf__row"><span class="evf__lbl">Город</span><div class="evf__chips" data-group="city"></div></div>
+          <div class="evf__row"><span class="evf__lbl">Когда</span><div class="evf__chips" data-group="month"></div></div>
+        </div>
+        <div id="evList">
+        <article class="ev reveal" data-city="Москва" data-start="2026-11-13" data-end="2026-12-12" data-title="«Его Светлость Наив»" data-place="Sistema Gallery, Бобров пер., 4, стр. 4, Москва" data-url="https://moskvichmag.ru/?p=535617">
           <div class="ev__date"><b>13.11 — 12.12</b><span>2026</span></div>
           <div class="ev__body">
             <p class="ev__tag">Выставка · Москва</p>
@@ -185,9 +214,44 @@
               <li><b>Где:</b> Sistema Gallery, Бобров пер., 4, стр.&nbsp;4</li>
               <li><b>Метро:</b> «Чистые пруды», «Тургеневская», «Сретенский бульвар»&nbsp;— около 10&nbsp;минут пешком</li>
             </ul>
-            <a class="ev__more" href="https://moskvichmag.ru/?p=535617" target="_blank" rel="noopener">Подробнее о&nbsp;выставке&nbsp;→</a>
+            <div class="ev__actions">
+              <button class="ev__cal" type="button" aria-expanded="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>Напомнить в&nbsp;календаре</button>
+              <a class="ev__more" href="https://moskvichmag.ru/?p=535617" target="_blank" rel="noopener">Подробнее о&nbsp;выставке&nbsp;→</a>
+            </div>
+            <div class="ev__calbox" hidden>
+              <p class="ev__calnote"></p>
+              <div class="ev__calopts">
+                <a class="ev__ics" href="#" download="vystavka.ics">iPhone, Mac, Outlook</a>
+                <a class="ev__gcal" href="#" target="_blank" rel="noopener">Google Календарь (Android)</a>
+              </div>
+            </div>
           </div>
         </article>
+        <article class="ev reveal" data-city="Москва" data-start="2025-12-02" data-end="2027-01-17" data-title="«Африканское искусство: боги, предки, жизнь»" data-place="Музей «ЗИЛАРТ», бульвар Братьев Весниных, 3, Москва" data-url="https://zilartmuseum.ru/exhibitions/afrikanskoe-iskusstvo-predki-bogi-zhizn/">
+          <div class="ev__date"><b>до 17.01</b><span>2027</span></div>
+          <div class="ev__body">
+            <p class="ev__tag">Выставка · Москва · 12+</p>
+            <h3 class="ev__title">«Африканское искусство: боги, предки, жизнь»</h3>
+            <p class="ev__text">Больше 800 предметов из&nbsp;Западной и&nbsp;Центральной Африки, которые художник Михаил Звягин собирал почти тридцать лет: бронза и&nbsp;терракота Бенина и&nbsp;Нигерии, маски кифвебе народов луба и&nbsp;сонге, конголезские фигуры с&nbsp;гвоздями. Теперь это коллекция музея.</p>
+            <ul class="ev__meta">
+              <li><b>Где:</b> музей «ЗИЛАРТ», бульвар Братьев Весниных, 3, 4-й&nbsp;этаж</li>
+              <li><b>Когда:</b> вт–вс с&nbsp;10:00 до&nbsp;22:00, понедельник&nbsp;— выходной</li>
+            </ul>
+            <div class="ev__actions">
+              <button class="ev__cal" type="button" aria-expanded="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>Напомнить в&nbsp;календаре</button>
+              <a class="ev__more" href="https://zilartmuseum.ru/exhibitions/afrikanskoe-iskusstvo-predki-bogi-zhizn/" target="_blank" rel="noopener">Подробнее о&nbsp;выставке&nbsp;→</a>
+            </div>
+            <div class="ev__calbox" hidden>
+              <p class="ev__calnote"></p>
+              <div class="ev__calopts">
+                <a class="ev__ics" href="#" download="vystavka.ics">iPhone, Mac, Outlook</a>
+                <a class="ev__gcal" href="#" target="_blank" rel="noopener">Google Календарь (Android)</a>
+              </div>
+            </div>
+          </div>
+        </article>
+          <p class="ev__empty" id="evEmpty" hidden>Под этот фильтр выставок пока нет. Выбери другой город или месяц&nbsp;— или загляни позже.</p>
+        </div>
         <p class="ev__note reveal">Подборка пополняется. <a href="#news">Подпишись</a>, чтобы узнавать о&nbsp;новых выставках первой.</p>
       </div>
     </section>
@@ -286,5 +350,103 @@
   </footer>
 
   <script src="js/main.js?v=202612090010"></script>
+  <script>
+  /* Фильтр выставок: города и месяцы собираются сами из data-city, data-start и data-end у каждой <article class="ev"> */
+  (function () {
+    var list = document.getElementById('evList'), bar = document.getElementById('evFilter');
+    if (!list || !bar) return;
+    var evs = [].slice.call(list.querySelectorAll('.ev'));
+    var MON = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+    function d(str) { var p = str.split('-'); return new Date(+p[0], p[1] - 1, +p[2]); }
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    /* прошедшие выставки прячем */
+    evs = evs.filter(function (ev) { if (d(ev.dataset.end) < today) { ev.remove(); return false; } return true; });
+    /* сортируем по дате закрытия: кто закрывается раньше — выше */
+    evs.sort(function (a, b) { return d(a.dataset.end) - d(b.dataset.end); });
+    var empty = document.getElementById('evEmpty');
+    evs.forEach(function (ev) { list.insertBefore(ev, empty); });
+    var cities = ['Москва', 'Санкт-Петербург'];
+    evs.forEach(function (ev) { if (cities.indexOf(ev.dataset.city) < 0) cities.push(ev.dataset.city); });
+    /* месяцы: от текущего до последнего месяца, когда ещё идёт хоть одна выставка (не больше 6) */
+    var months = [], last = evs.reduce(function (m, ev) { var e = d(ev.dataset.end); return e > m ? e : m; }, today);
+    var cur = new Date(today.getFullYear(), today.getMonth(), 1);
+    while (cur <= last && months.length < 6) { months.push(new Date(cur)); cur.setMonth(cur.getMonth() + 1); }
+    var state = { city: 'all', month: 'all' };
+    function chip(group, value, text) {
+      var b = document.createElement('button'); b.type = 'button'; b.dataset.value = value; b.textContent = text;
+      b.setAttribute('aria-pressed', value === 'all' ? 'true' : 'false');
+      bar.querySelector('[data-group="' + group + '"]').appendChild(b);
+    }
+    chip('city', 'all', 'Все'); cities.forEach(function (c) { chip('city', c, c === 'Санкт-Петербург' ? 'Петербург' : c); });
+    chip('month', 'all', 'Сейчас и скоро');
+    months.forEach(function (m) { chip('month', m.getFullYear() + '-' + m.getMonth(), MON[m.getMonth()] + (m.getFullYear() !== today.getFullYear() ? ' ' + m.getFullYear() : '')); });
+    function apply() {
+      var shown = 0;
+      evs.forEach(function (ev) {
+        var ok = state.city === 'all' || ev.dataset.city === state.city;
+        if (ok && state.month !== 'all') {
+          var p = state.month.split('-'), ms = new Date(+p[0], +p[1], 1), me = new Date(+p[0], +p[1] + 1, 0);
+          ok = d(ev.dataset.start) <= me && d(ev.dataset.end) >= ms;
+        }
+        ev.hidden = !ok; if (ok) shown++;
+      });
+      empty.hidden = shown > 0;
+    }
+    bar.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      var group = b.parentNode.dataset.group;
+      state[group] = b.dataset.value;
+      b.parentNode.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      apply();
+    });
+    apply();
+  })();
+  </script>
+  <script>
+  /* «Напомнить в календаре»: событие на один день с напоминанием в 10:00.
+     Чтобы добавить кнопку к новой выставке, пропиши у <article class="ev"> атрибуты data-start, data-end, data-title, data-place, data-url и скопируй блоки ev__actions и ev__calbox */
+  (function () {
+    var MONTHS = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+    function d(str) { var p = str.split('-'); return new Date(+p[0], p[1] - 1, +p[2]); }
+    function ymd(x) { return x.getFullYear() + String(x.getMonth() + 1).padStart(2, '0') + String(x.getDate()).padStart(2, '0'); }
+    function human(x) { return x.getDate() + '\u00a0' + MONTHS[x.getMonth()]; }
+    function esc(t) { return String(t).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n'); }
+    document.querySelectorAll('.ev[data-start]').forEach(function (ev) {
+      var btn = ev.querySelector('.ev__cal'), box = ev.querySelector('.ev__calbox');
+      if (!btn || !box) return;
+      var start = d(ev.dataset.start), end = d(ev.dataset.end);
+      var today = new Date(); today.setHours(0, 0, 0, 0);
+      if (today > end) return; /* выставка закончилась — кнопку не показываем */
+      /* В какой день напомнить: в день открытия, если она ещё не началась; иначе за 5 дней до закрытия, но не раньше завтра */
+      var day;
+      if (today < start) day = start;
+      else {
+        day = new Date(end); day.setDate(day.getDate() - 5);
+        var tomorrow = new Date(today); tomorrow.setDate(tomorrow.getDate() + 1);
+        if (day < tomorrow) day = tomorrow <= end ? tomorrow : end;
+      }
+      var next = new Date(day); next.setDate(next.getDate() + 1);
+      var title = 'Сходить на выставку ' + ev.dataset.title;
+      var desc = 'Идёт до ' + human(end) + '. Подробнее: ' + ev.dataset.url + '\nПодборка «Африка рядом»: ' + location.href.split('#')[0] + '#where';
+      var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Afrika ryadom//RU', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
+        'UID:' + ymd(start) + '-' + ymd(end) + '@afrika-ryadom', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z',
+        'DTSTART;VALUE=DATE:' + ymd(day), 'DTEND;VALUE=DATE:' + ymd(next),
+        'SUMMARY:' + esc(title), 'LOCATION:' + esc(ev.dataset.place), 'DESCRIPTION:' + esc(desc), 'URL:' + ev.dataset.url,
+        'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc(title), 'TRIGGER:PT10H', 'END:VALARM',
+        'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+      ev.querySelector('.ev__ics').href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
+      ev.querySelector('.ev__gcal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+        + '&text=' + encodeURIComponent(title) + '&dates=' + ymd(day) + '/' + ymd(next)
+        + '&location=' + encodeURIComponent(ev.dataset.place) + '&details=' + encodeURIComponent(desc);
+      box.querySelector('.ev__calnote').textContent = 'Напомним ' + human(day) + ' в\u00a010:00 — выставка идёт до\u00a0' + human(end) + '. Выбери календарь:';
+      btn.hidden = false;
+      btn.addEventListener('click', function () {
+        var open = btn.getAttribute('aria-expanded') !== 'true';
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        box.hidden = !open;
+      });
+    });
+  })();
+  </script>
 </body>
 </html>
