@@ -17,6 +17,22 @@
   <link rel="stylesheet" href="css/layout.css?v=202612082300">
   <link rel="stylesheet" href="css/style.css?v=202612082300">
   <script>document.documentElement.classList.add('js')</script>
+  <style>
+  /* «Куда сходить»: карточка события (стили только этой страницы) */
+  .ev { margin-top: clamp(24px, 3vw, 40px); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(16px, 3vw, 36px); align-items: start; background: var(--bg); border: 1px solid rgba(185, 169, 154, .55); border-radius: 18px; padding: clamp(20px, 3vw, 36px); max-width: 880px; }
+  .ev__date { min-width: 120px; padding: 16px 18px; border-radius: 14px; background: var(--black); color: var(--bg); text-align: center; }
+  .ev__date b { display: block; font: 800 clamp(18px, 1.4vw + 10px, 24px)/1.15 var(--font-head); color: var(--accent); white-space: nowrap; }
+  .ev__date span { display: block; margin-top: 4px; font: 600 13px/1 var(--font-head); color: var(--pebble); }
+  .ev__tag { font: 700 12px/1 var(--font-head); letter-spacing: .1em; text-transform: uppercase; color: var(--taupe); }
+  .ev__title { margin-top: 10px; font: 800 clamp(22px, 1.6vw + 12px, 32px)/1.1 var(--font-head); color: var(--black); }
+  .ev__text { margin-top: 12px; max-width: 60ch; }
+  .ev__meta { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 6px; font-size: 15px; }
+  .ev__more { display: inline-block; margin-top: 16px; font: 700 16px/1.2 var(--font-head); color: var(--black); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .ev__more:hover { color: var(--accent); }
+  .ev__note { margin-top: 18px; font-size: 15px; color: var(--taupe); }
+  .ev__note a { color: var(--black); }
+  @media (max-width: 600px) { .ev { grid-template-columns: minmax(0, 1fr); } .ev__date { justify-self: start; } }
+  </style>
 </head>
 <body>
 
@@ -33,6 +49,7 @@
             <a href="art.html#traditional">Традиции</a>
             <a href="art.html#modern">Современность</a>
             <a href="art.html#gallery">Виртуальная галерея</a>
+            <a href="art.html#where">Куда сходить</a>
           </div>
         </div>
         <div class="nav__drop" data-section="shop">
@@ -70,6 +87,7 @@
           <a href="#traditional">Традиции</a>
           <a href="#modern">Современность</a>
           <a href="#gallery">Виртуальная галерея</a>
+          <a href="#where">Куда сходить</a>
         </nav>
       </div>
     </section>
@@ -94,8 +112,8 @@
     <section class="art-sec art-sec--alt" id="modern">
       <div class="wide">
         <p class="lbl">Современность</p>
-        <h2 class="reveal">Художники, которые говорят своим языком</h2>
-        <p class="sub reveal">Современные авторы из&nbsp;Африки и&nbsp;те, на&nbsp;кого повлияло африканское искусство, — от&nbsp;Баския до&nbsp;сенегальских художников из&nbsp;Дакара. Истории, работы и&nbsp;выставки, на&nbsp;которые стоит сходить.</p>
+        <h2 class="reveal">Современные африканские авторы и&nbsp;авторы из&nbsp;африканской диаспоры</h2>
+        <p class="sub reveal">А&nbsp;также те, на&nbsp;кого повлияло африканское искусство,&nbsp;— от&nbsp;Баския до&nbsp;сенегальских художников из&nbsp;Дакара. Истории, работы и&nbsp;выставки, на&nbsp;которые стоит сходить.</p>
         <details class="sb reveal" id="dakar">
           <summary class="sb__head">
             <span class="sb__tag">Раскадровка · Сенегал</span>
@@ -148,6 +166,27 @@
         </div>
       </div>
     </section>
+    <section class="art-sec art-sec--alt" id="where">
+      <div class="wide">
+        <p class="lbl">Куда сходить</p>
+        <h2 class="reveal">Африка рядом&nbsp;— в&nbsp;Москве и&nbsp;Петербурге</h2>
+        <p class="sub reveal">Выставки, музейные залы и&nbsp;события, где можно увидеть африканское искусство вживую, а&nbsp;не&nbsp;на&nbsp;экране. Подборку обновляем каждый месяц.</p>
+        <article class="ev reveal">
+          <div class="ev__date"><b>13.11 — 12.12</b><span>2026</span></div>
+          <div class="ev__body">
+            <p class="ev__tag">Выставка · Москва</p>
+            <h3 class="ev__title">«Его Светлость Наив»</h3>
+            <p class="ev__text">Сергей Ястржембский впервые показывает свою коллекцию, которую собирал больше двадцати лет: около 120 картин наивного искусства, а&nbsp;ещё скульптура и&nbsp;предметы искусства Африки и&nbsp;Полинезии.</p>
+            <ul class="ev__meta">
+              <li><b>Где:</b> Sistema Gallery, Бобров пер., 4, стр.&nbsp;4</li>
+              <li><b>Метро:</b> «Чистые пруды», «Тургеневская», «Сретенский бульвар»&nbsp;— около 10&nbsp;минут пешком</li>
+            </ul>
+            <a class="ev__more" href="https://moskvichmag.ru/?p=535617" target="_blank" rel="noopener">Подробнее о&nbsp;выставке&nbsp;→</a>
+          </div>
+        </article>
+        <p class="ev__note reveal">Подборка пополняется. <a href="#news">Подпишись</a>, чтобы узнавать о&nbsp;новых выставках первой.</p>
+      </div>
+    </section>
   </main>
 
   <!-- ===== ПОДВАЛ (общий для всех страниц) ===== -->
@@ -170,7 +209,7 @@
       <div class="news__text">
         <p class="news__kicker">Рассылка</p>
         <h2 class="news__title" id="newsTitle">Африка рядом&nbsp;— в&nbsp;твоём почтовом ящике</h2>
-        <p class="news__lead">Раз в&nbsp;месяц — новые гайды, истории масок и&nbsp;выставки, на&nbsp;которые стоит сходить. Без спама: только то, что хочется прочитать за&nbsp;чашкой чая.</p>
+        <p class="news__lead">Раз в&nbsp;месяц — новые гайды, истории масок и&nbsp;выставки, на&nbsp;которые стоит сходить. Без спама: только то, что хочется прочитать за&nbsp;чашкой кофе.</p>
       </div>
 
       <form class="news__form" id="newsForm" novalidate>

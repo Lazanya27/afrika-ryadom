@@ -55,7 +55,7 @@
 
   var SOON = {
     text: 'Материалы об этой стране готовятся. Подпишись, чтобы узнать первыми.',
-    link: '#subscribe', cta: 'Подписаться на обновления'
+    link: '#news', cta: 'Подписаться на обновления'
   };
 
   var chips = document.getElementById('mapChips');

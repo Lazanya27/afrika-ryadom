@@ -63,6 +63,24 @@ button,input{font:inherit;color:inherit}
 .sfilter__chip:hover{border-color:var(--g-black)}
 .sfilter__chip[aria-pressed="true"]{background:var(--g-black);border-color:var(--g-black);color:var(--g-latte)}
 [data-sec][hidden]{display:none!important}
+/* названия товаров в карточках: размер карточки, а не заголовка раздела */
+.c-opt{display:flex;gap:8px;align-items:flex-start;margin:8px 0 2px;padding:8px 10px;border-radius:10px;background:var(--g-ochre-soft);font-size:13px;line-height:1.35;cursor:pointer}
+.c-opt input{flex:none;width:16px;height:16px;margin-top:1px;accent-color:var(--g-fuchsia)}
+.c-opt b{white-space:nowrap;display:inline}
+/* карточки товаров: квадратное фото, 4 в ряд на компьютере, 2 на телефоне */
+#art .shop__grid,#books .shop__grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media (max-width:1023px){#art .shop__grid,#books .shop__grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){#art .shop__grid,#books .shop__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+#art .item__ph,#books .item__ph{aspect-ratio:1/1;background:#EFE5D3}
+#art .item__ph img,#books .item__ph img{object-fit:contain}
+#art .item__body,#books .item__body{padding:14px 14px 16px;gap:4px}
+#art .item__price,#books .item__price{font-size:18px;padding-top:6px}
+#art .item__acts .btn,#books .item__acts .btn{min-height:42px;font-size:14px}
+#art .item__origin,#books .item__origin{font-size:14px}
+#books .item__about p{aspect-ratio:1/1;font-size:14px}
+@media (max-width:760px){#art .item__origin,#books .item__origin{font-size:13px}#art .item__body,#books .item__body{padding:12px}}
+.section .item__name{font-size:clamp(15px,.4vw + 12px,17px);line-height:1.25;margin-bottom:0;letter-spacing:0}
+.section .item__body h2{margin-bottom:0}
 [data-sec]{scroll-margin-top:calc(var(--bar-h,68px) + 76px)}
 .nw{white-space:nowrap}
 @media (max-width:600px){.shero{padding:36px 0 12px}.sfilter__row{flex-wrap:wrap;gap:6px;padding:10px 0}.sfilter__chip{padding:0 14px;min-height:40px}}
@@ -93,9 +111,9 @@ button,input{font:inherit;color:inherit}
 @media (max-width:600px){.gift__card{grid-template-columns:1fr;padding:24px 20px;box-shadow:6px 6px 0 var(--g-fuchsia)}.gift__badge{width:72px;height:72px}.gift__badge span{font-size:19px}.gift__form{grid-template-columns:1fr}}
 
 /* ---------- Steps ---------- */
-.section{padding:72px 0}
+.section{padding:44px 0}
 .section h2{font-size:clamp(28px,4.2vw,48px);margin-bottom:16px}
-.section__lead{max-width:640px;font-size:18px;margin-bottom:40px}
+.section__lead{max-width:900px;font-size:18px;margin-bottom:28px}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
 .step{background:#fff;border:1px solid rgba(19,18,17,.08);border-radius:var(--g-r);padding:28px;counter-increment:s}
 .step::before{content:counter(s);display:inline-flex;width:44px;height:44px;border-radius:50%;background:var(--g-ochre-soft);color:var(--g-black);font-family:var(--g-display);font-weight:700;align-items:center;justify-content:center;margin-bottom:18px}
@@ -243,7 +261,7 @@ button,input{font:inherit;color:inherit}
   .ghero{padding:40px 0 32px}
   .ghero p{color:var(--text);font-size:17px}
   .ghero__cta .gbtn{width:100%}
-  .section{padding:52px 0}
+  .section{padding:40px 0}
   .builder{margin:0 8px;padding:48px 0;border-radius:22px}
   .builder .wrap{padding:0 16px}
   .gcards{grid-template-columns:1fr}
@@ -269,6 +287,7 @@ button,input{font:inherit;color:inherit}
             <a href="art.html#traditional">Традиции</a>
             <a href="art.html#modern">Современность</a>
             <a href="art.html#gallery">Виртуальная галерея</a>
+            <a href="art.html#where">Куда сходить</a>
           </div>
         </div>
         <div class="nav__drop is-current" data-section="shop">
@@ -427,7 +446,6 @@ button,input{font:inherit;color:inherit}
               <p class="item__unique">Единственный экземпляр</p>
               <p class="item__price">39&nbsp;000&nbsp;₽</p>
               <div class="item__acts">
-                <label class="item__extra"><input type="checkbox" data-desc-for="art-mask-fang-ngil" data-desc-title="Культурологическое описание: Маска нгиль, Фанг"><span>Добавить культурологическое описание <b>+199&nbsp;₽</b></span></label>
                 <button type="button" class="btn btn--accent" data-add-to-cart data-id="art-mask-fang-ngil" data-img="img/shop/mask-fang-ngil.webp" data-title="Маска нгиль, Фанг" data-price="39000" data-type="art">В корзину</button>
               </div>
             </div>
@@ -442,7 +460,6 @@ button,input{font:inherit;color:inherit}
               <p class="item__unique">Единственный экземпляр</p>
               <p class="item__price">32&nbsp;000&nbsp;₽</p>
               <div class="item__acts">
-                <label class="item__extra"><input type="checkbox" data-desc-for="art-mask-punu-okuyi" data-desc-title="Культурологическое описание: Маска окуйи, Пуну"><span>Добавить культурологическое описание <b>+199&nbsp;₽</b></span></label>
                 <button type="button" class="btn btn--accent" data-add-to-cart data-id="art-mask-punu-okuyi" data-img="img/shop/mask-punu-okuyi.webp" data-title="Маска окуйи, Пуну" data-price="32000" data-type="art">В корзину</button>
               </div>
             </div>
@@ -554,7 +571,7 @@ button,input{font:inherit;color:inherit}
       <div class="news__text">
         <p class="news__kicker">Рассылка</p>
         <h2 class="news__title" id="newsTitle">Африка рядом&nbsp;— в&nbsp;твоём почтовом ящике</h2>
-        <p class="news__lead">Раз в&nbsp;месяц — новые гайды, истории масок и&nbsp;выставки, на&nbsp;которые стоит сходить. Без спама: только то, что хочется прочитать за&nbsp;чашкой чая.</p>
+        <p class="news__lead">Раз в&nbsp;месяц — новые гайды, истории масок и&nbsp;выставки, на&nbsp;которые стоит сходить. Без спама: только то, что хочется прочитать за&nbsp;чашкой кофе.</p>
       </div>
 
       <form class="news__form" id="newsForm" novalidate>
@@ -811,6 +828,8 @@ document.addEventListener('click', e=>{
 });
 document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeCart(); });
 
+/* к каким предметам можно добавить культурологическое описание */
+const DESC_FOR = {'art-mask-fang-ngil':'Маска нгиль, Фанг','art-mask-punu-okuyi':'Маска окуйи, Пуну'};
 function renderCart(){
   const body = document.getElementById('cartBody'), foot = document.getElementById('cartFoot');
   const items = Cart.get();
@@ -818,12 +837,21 @@ function renderCart(){
     body.innerHTML = '<div class="c-empty">Корзина пока пуста.<br><br><a href="#builder" class="gbtn gbtn--accent" data-cart-close>Собрать гайд</a></div>';
     foot.innerHTML = ''; return;
   }
-  body.innerHTML = items.map(i=>`
+  /* Культурологическое описание (+199 ₽) — дополнительная опция к маскам, выбирается прямо в корзине */
+  const hasDesc = id => items.some(x=>x.id==='desc-'+id);
+  body.innerHTML = items.filter(i=>i.id.indexOf('desc-')!==0).map(i=>`
     <div class="c-item">
       ${i.img ? `<div class="c-item__thumb"><img src="${i.img}" alt="" loading="lazy"></div>` : `<div class="c-item__dot"></div>`}
-      <div class="c-item__info"><b>${i.title}</b>${i.sub?`<small>${i.sub}</small><br>`:''}<button class="c-item__rm" type="button" data-rm="${i.id}">Удалить</button></div>
+      <div class="c-item__info"><b>${i.title}</b>${i.sub?`<small>${i.sub}</small><br>`:''}
+        ${DESC_FOR[i.id] ? `<label class="c-opt"><input type="checkbox" data-desc="${i.id}" ${hasDesc(i.id)?'checked':''}> <span>Культурологическое описание <b>+199&nbsp;₽</b></span></label>` : ''}
+        <button class="c-item__rm" type="button" data-rm="${i.id}">Удалить</button></div>
       <div class="c-item__price">${rub(i.price)}</div>
     </div>`).join('');
+  body.querySelectorAll('[data-desc]').forEach(cb=>cb.onchange=()=>{
+    const id=cb.dataset.desc;
+    if(cb.checked) Cart.add({id:'desc-'+id, title:'Культурологическое описание: '+DESC_FOR[id], price:199, type:'service'});
+    else Cart.set(Cart.get().filter(x=>x.id!=='desc-'+id));
+  });
   /* Есть ли в корзине вещи, которые нужно доставить (арт-объекты, книги) */
   const phys = items.some(i=>i.type==='art' || i.type==='book');
   const digital = items.some(i=>!(i.type==='art' || i.type==='book'));
@@ -1058,15 +1086,6 @@ route();
   </script>
   <script src="js/main.js?v=202612081900"></script>
   <script>
-  /* Галочка «Культурологическое описание» (+199 ₽): добавляется в корзину вместе с маской */
-  document.querySelectorAll('[data-desc-for]').forEach(function(cb){
-    var btn = cb.closest('.item__acts').querySelector('[data-add-to-cart]');
-    btn.addEventListener('click', function(){
-      if (!cb.checked || !window.ArCart) return;
-      setTimeout(function(){ ArCart.add({ id: 'desc-' + cb.dataset.descFor, title: cb.dataset.descTitle, price: 199, type: 'service', img: btn.dataset.img }); }, 0); /* после самой маски */
-    });
-  });
-  
   /* Фильтр разделов магазина: можно включить несколько; «Всё» — показать всё.
      Ссылка с якорем (#builder, #ready, #art, #books) всегда показывает свой раздел. */
   (function(){
@@ -1081,7 +1100,9 @@ route();
       var k=c.dataset.show;
       if(k==='all') on=[]; else { var i=on.indexOf(k); if(i>-1) on.splice(i,1); else on.push(k); }
       apply();
-      var f=document.getElementById('sfilter'), top=f.getBoundingClientRect().top+window.scrollY-(parseInt(getComputedStyle(f).top)||68);
+      /* после переключения показываем начало списка, сразу под полосой фильтров.
+         Считаем от шапки страницы магазина: сама полоса «прилипает», и её положение обманчиво */
+      var hero=document.querySelector('.shero'), top=hero.offsetTop+hero.offsetHeight-(parseInt(getComputedStyle(document.getElementById('sfilter')).top)||68);
       if(window.scrollY>top) window.scrollTo({top:top, behavior:'smooth'});
     }); });
     function fromHash(){

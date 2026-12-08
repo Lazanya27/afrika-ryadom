@@ -19,13 +19,13 @@
   <script>document.documentElement.classList.add('js')</script>
   <style>
   /* «О проекте»: фото слева от текста (стили только этой страницы) */
-  .about { align-items: flex-start; }
+  .about { align-items: flex-start; min-height: 0; }
+  .about h1 { margin-top: 0; }
   .about__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .about__photo { margin: 0; max-width: 420px; }
   .about__photo img { display: block; width: 100%; height: auto; border-radius: 16px; box-shadow: 0 18px 40px -24px rgba(16, 13, 11, .5); }
   @media (min-width: 860px) {
     .about__grid { grid-template-columns: minmax(260px, 5fr) 7fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
-    .about__photo { position: sticky; top: 96px; }
   }
   @media (max-width: 859px) { .about__photo { max-width: 360px; } }
   </style>
@@ -45,6 +45,7 @@
             <a href="art.html#traditional">Традиции</a>
             <a href="art.html#modern">Современность</a>
             <a href="art.html#gallery">Виртуальная галерея</a>
+            <a href="art.html#where">Куда сходить</a>
           </div>
         </div>
         <div class="nav__drop" data-section="shop">
@@ -74,10 +75,9 @@
 
   <main>
     <section class="stub about">
-      <div class="wide reveal about__grid">
+      <div class="wide about__grid">
         <figure class="about__photo"><img src="img/about/anna.webp" alt="Аня Блинова на выставке у большой розовой картины со всадниками" width="720" height="938"></figure>
         <div class="about__body">
-        <p class="lbl">О проекте</p>
         <h1>Почему мы так мало знаем об&nbsp;Африке?</h1>
         <div class="about__text">
           <p>Привет! Меня зовут Аня Блинова, по&nbsp;базовому образованию я&nbsp;востоковед-африканист.</p>
@@ -110,7 +110,7 @@
       <div class="news__text">
         <p class="news__kicker">Рассылка</p>
         <h2 class="news__title" id="newsTitle">Африка рядом&nbsp;— в&nbsp;твоём почтовом ящике</h2>
-        <p class="news__lead">Раз в&nbsp;месяц — новые гайды, истории масок и&nbsp;выставки, на&nbsp;которые стоит сходить. Без спама: только то, что хочется прочитать за&nbsp;чашкой чая.</p>
+        <p class="news__lead">Раз в&nbsp;месяц — новые гайды, истории масок и&nbsp;выставки, на&nbsp;которые стоит сходить. Без спама: только то, что хочется прочитать за&nbsp;чашкой кофе.</p>
       </div>
 
       <form class="news__form" id="newsForm" novalidate>
