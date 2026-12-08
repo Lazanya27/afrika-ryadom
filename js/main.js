@@ -327,3 +327,9 @@ window.ArCart = (function () {
   }, { threshold: 0.12 });
   items.forEach(function (el) { io.observe(el); });
 })();
+
+/* Установка на экран «Домой»: регистрируем служебный скрипт sw.js (работает только по https, на GitHub Pages) */
+(function () {
+  if (!('serviceWorker' in navigator) || location.protocol !== 'https:') return;
+  window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+})();
