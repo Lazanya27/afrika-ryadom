@@ -145,7 +145,7 @@ button,input{font:inherit;color:inherit}
 .mod small{color:var(--g-taupe);font-size:14px}
 .mod .price{margin-left:auto;white-space:nowrap;font-weight:700}
 
-.summary{position:sticky;top:92px;background:var(--g-latte);color:var(--g-black);border-radius:var(--g-r);padding:28px}
+.summary{position:static;background:var(--g-latte);color:var(--g-black);border-radius:var(--g-r);padding:28px}
 .summary h3{font-size:20px;margin-bottom:6px}
 .summary__country{color:var(--g-fuchsia);font-weight:700;min-height:3em;margin-bottom:10px}
 .summary ul{list-style:none;border-top:1px solid rgba(19,18,17,.12);margin-bottom:16px}
@@ -313,6 +313,7 @@ button,input{font:inherit;color:inherit}
 .cpick.has-text .cpick__ico{display:none}
 .cpick__soon button{margin-top:10px}
 .cpick__pop{margin:4px 0 10px;font:600 13px/1.3 var(--g-display);opacity:.7}
+.cpick__pop--other{margin-top:22px}
   </style>
   <script>document.documentElement.classList.add('js')</script>
   <link rel="manifest" href="manifest.webmanifest">
@@ -329,9 +330,8 @@ button,input{font:inherit;color:inherit}
 
       <nav class="nav" id="nav" aria-label="Разделы сайта">
         <div class="nav__drop" data-section="travel">
-          <a class="nav__drop-link" href="shop.html#builder">Путешествия</a><button class="nav__drop-btn" type="button" aria-expanded="false" aria-label="Открыть разделы «Путешествий»">▾</button>
+          <a class="nav__drop-link" href="shop.html#ready">Путешествия</a><button class="nav__drop-btn" type="button" aria-expanded="false" aria-label="Открыть разделы «Путешествий»">▾</button>
           <div class="nav__drop-list">
-            <a href="shop.html#builder">Собрать гайд</a>
             <a href="shop.html#ready">Чек-листы</a>
             <a href="index.html#map">Карта по темам</a>
           </div>
@@ -348,6 +348,7 @@ button,input{font:inherit;color:inherit}
         <div class="nav__drop is-current" data-section="shop">
           <a class="nav__drop-link" href="shop.html">Магазин</a><button class="nav__drop-btn" type="button" aria-expanded="false" aria-label="Открыть разделы магазина">▾</button>
           <div class="nav__drop-list">
+            <a href="shop.html#builder">Гайды</a>
             <a href="shop.html#art">Арт-объекты</a>
             <a href="shop.html#books">Книги</a>
           </div>
@@ -412,7 +413,7 @@ button,input{font:inherit;color:inherit}
       <div class="builder__grid">
         <form id="builderForm" class="reveal" onsubmit="return false">
           <fieldset class="q">
-            <legend>1. Страна<small>Найди любую из 54 стран Африки или выбери из тех, что уже есть</small></legend>
+            <legend>1. Страна<small>Выбери из популярных направлений или найди любую из 54 стран Африки</small></legend>
             <div class="chips" id="countries"></div>
           </fieldset>
           <fieldset class="q">
@@ -1020,7 +1021,7 @@ const EN2RU = {q:'й',w:'ц',e:'у',r:'к',t:'е',y:'н',u:'г',i:'ш',o:'щ',p:
 const norm = t=>t.toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9]+/g,' ').trim();
 const toRu = t=>t.toLowerCase().split('').map(ch=>EN2RU[ch]||ch).join('');
 const ALL = AFRICA.flatMap(([reg,list])=>list.map(x=>{ const [name,...al]=x.split('|'); return {name, reg, keys:[name,...al].map(norm)}; }));
-function cpickInit(chipsWrap, radioPrefix){
+function cpickInit(chipsWrap, radioPrefix, below){
   const box=document.createElement('div'); box.className='cpick';
   const uid='cp-'+radioPrefix;
   box.innerHTML=`<input class="cpick__in" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="${uid}" aria-label="Найти страну" placeholder="Начни вводить страну" autocomplete="off">
@@ -1028,9 +1029,19 @@ function cpickInit(chipsWrap, radioPrefix){
     <button class="cpick__clear" type="button" aria-label="Стереть страну" title="Стереть" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     <ul class="cpick__list" id="${uid}" role="listbox" hidden></ul>
     <div class="cpick__soon" hidden></div>`;
-  chipsWrap.parentNode.insertBefore(box, chipsWrap);
-  const pop=document.createElement('p'); pop.className='cpick__pop'; pop.textContent='Уже есть материалы:';
-  chipsWrap.parentNode.insertBefore(pop, chipsWrap);
+  const pop=document.createElement('p'); pop.className='cpick__pop';
+  if(below){
+    /* конструктор: сначала «Популярные направления» с чипами, под ними — поиск другой страны */
+    pop.textContent='Популярные направления:';
+    chipsWrap.parentNode.insertBefore(pop, chipsWrap);
+    const other=document.createElement('p'); other.className='cpick__pop cpick__pop--other'; other.textContent='Выбери другую страну:';
+    chipsWrap.parentNode.insertBefore(other, chipsWrap.nextSibling);
+    other.parentNode.insertBefore(box, other.nextSibling);
+  } else {
+    pop.textContent='Уже есть материалы:';
+    chipsWrap.parentNode.insertBefore(box, chipsWrap);
+    chipsWrap.parentNode.insertBefore(pop, chipsWrap);
+  }
   const inp=box.querySelector('input'), list=box.querySelector('ul'), soon=box.querySelector('.cpick__soon');
   let opts=[], act=-1;
   const clr=box.querySelector('.cpick__clear');
@@ -1098,7 +1109,7 @@ function cpickInit(chipsWrap, radioPrefix){
   /* выбор чипом — показываем страну и в поле */
   chipsWrap.addEventListener('change',e=>{ const c=COUNTRIES.find(x=>x.id===e.target.value); if(c){ inp.value=c.name; soon.hidden=true; syncClear(); } });
 }
-cpickInit(document.getElementById('countries'),'c-');
+cpickInit(document.getElementById('countries'),'c-',true);
 cpickInit(document.getElementById('readyCountries'),'rc-');
 /* ---------- чтение, копирование, печать ---------- */
 const ckKey = (t,cid)=>'ar_ck_'+t+'_'+cid;

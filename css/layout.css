@@ -58,6 +58,9 @@
 .logo span { color: var(--accent); }
 .logo__text { font-weight: inherit; }
 .logo__img { height: 32px; width: auto; flex: none; }
+/* Название в шапке — в две строки, «Африка» над «рядом»: по высоте вровень с логотипом и заметнее */
+.bar .logo__text { display: flex; flex-direction: column; justify-content: center; height: 32px; font-size: 17px; line-height: 1; letter-spacing: .03em; }
+.bar .logo__text span { display: block; }
 
 
 .nav { display: flex; align-items: center; gap: clamp(14px, 2vw, 28px); }
@@ -345,6 +348,7 @@ body.cart-open .to-top { display: none; }
 @media (max-width: 380px) {
   .logo { font-size: 13px; gap: 8px; }
   .logo__img { height: 26px; }
+  .bar .logo__text { height: 26px; font-size: 14px; }
 }
 @media (max-width: 480px) {
   .footer__in { grid-template-columns: 1fr; gap: 28px; }
