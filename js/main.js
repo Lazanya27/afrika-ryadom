@@ -211,8 +211,8 @@ window.ArCart = (function () {
   var wish = []; try { wish = JSON.parse(localStorage.getItem(WKEY) || '[]'); } catch (err) {}
   var cset = document.createElement('fieldset');
   cset.className = 'news__topics news__countries'; cset.style.marginTop = '14px';
-  cset.innerHTML = '<legend>Напишем, когда выйдут гайды:</legend><div class="wish-chips"></div>' +
-    '<div class="wish-add"><button class="wish-add__btn" type="button" aria-expanded="false">Добавить ещё <i aria-hidden="true">▾</i></button>' +
+  cset.innerHTML = '<legend>Напишем, когда выйдут гайды по странам:</legend><div class="wish-chips"></div>' +
+    '<div class="wish-add"><button class="wish-add__btn" type="button" aria-expanded="false">Выбрать страны <i aria-hidden="true">▾</i></button>' +
     '<div class="wish-list" hidden role="group" aria-label="Страны, по которым ждёшь гайд"></div></div>';
   /* Страны Африки, по которым гайдов пока нет (Египет, Марокко и Танзания уже есть) — по алфавиту */
   var SOON = ['Алжир','Ливия','Судан','Тунис','Бенин','Буркина-Фасо','Кабо-Верде','Кот-д’Ивуар','Гамбия','Гана','Гвинея','Гвинея-Бисау','Либерия','Мали','Мавритания','Нигер','Нигерия','Сенегал','Сьерра-Леоне','Того','Ангола','Камерун','ЦАР','Чад','Республика Конго','ДР Конго','Экваториальная Гвинея','Габон','Сан-Томе и Принсипи','Бурунди','Коморы','Джибути','Эритрея','Эфиопия','Кения','Мадагаскар','Малави','Маврикий','Мозамбик','Руанда','Сейшелы','Сомали','Южный Судан','Уганда','Замбия','Зимбабве','Ботсвана','Эсватини','Лесото','Намибия','ЮАР'].sort(function (a, b) { return a.localeCompare(b, 'ru'); });
@@ -224,16 +224,25 @@ window.ArCart = (function () {
   function saveWish() { try { localStorage.setItem(WKEY, JSON.stringify(wish)); } catch (err) {} }
   function drawWish() {
     chipsBox.innerHTML = '';
-    wish.forEach(function (n) {
+    var allOn = SOON.every(function (n) { return wish.indexOf(n) > -1; });
+    /* если выбраны все страны — вместо полусотни чипов один: «Все страны» */
+    (allOn ? ['__all'] : wish).forEach(function (n) {
       var l = document.createElement('label'), i = document.createElement('input'), sp = document.createElement('span');
-      i.type = 'checkbox'; i.name = 'country'; i.value = n; i.checked = true; sp.textContent = n;
+      i.type = 'checkbox'; i.name = 'country'; i.value = n; i.checked = true; sp.textContent = n === '__all' ? 'Все страны' : n;
       l.appendChild(i); l.appendChild(sp); chipsBox.appendChild(l);
     });
     [].slice.call(listBox.querySelectorAll('input')).forEach(function (c) { c.checked = wish.indexOf(c.value) > -1; });
-    cset.hidden = !wish.length;
-    if (!wish.length) toggleList(false);
+    allI.checked = allOn; allB.textContent = allOn ? 'Снять все' : 'Выбрать все';
+    /* второй фильтр виден всегда: пока стран нет — «Выбрать страны», потом — «Изменить выбор» */
+    addBtn.firstChild.nodeValue = allOn ? 'Изменить выбор ' : wish.length ? 'Добавить ещё ' : 'Выбрать страны ';
   }
   /* «Добавить ещё»: раскрывающийся список всех стран с галочками, можно выбрать несколько */
+  /* Первая строка списка — «Выбрать все»: отмечает сразу все страны, повторное нажатие снимает */
+  var allL = document.createElement('label'), allI = document.createElement('input'), allB = document.createElement('b');
+  allL.className = 'wish-opt wish-opt--all'; allI.type = 'checkbox'; allI.value = '__all'; allB.textContent = 'Выбрать все';
+  allL.style.cssText = 'grid-column: 1 / -1; border-bottom: 1px solid rgba(185,169,154,.5); margin-bottom: 4px; padding-bottom: 8px;';
+  allB.style.color = 'var(--accent)';
+  allL.appendChild(allI); allL.appendChild(allB); listBox.appendChild(allL);
   SOON.forEach(function (n) {
     var l = document.createElement('label'), i = document.createElement('input'), b = document.createElement('b');
     l.className = 'wish-opt'; i.type = 'checkbox'; i.value = n; b.textContent = n;
@@ -245,13 +254,19 @@ window.ArCart = (function () {
   addBtn.addEventListener('click', function () { toggleList(listBox.hidden); });
   listBox.addEventListener('change', function (e) {
     var n = e.target.value;
+    if (n === '__all') {
+      wish = e.target.checked ? wish.concat(SOON.filter(function (x) { return wish.indexOf(x) < 0; })) : wish.filter(function (x) { return SOON.indexOf(x) < 0; });
+      saveWish(); drawWish();
+      if (!form.hidden) { msg.classList.remove('is-ok'); msg.textContent = wish.length ? 'Ждём гайды по всем странам из списка.' : 'Страны не выбраны.'; }
+      return;
+    }
     wish = e.target.checked ? (wish.indexOf(n) < 0 ? wish.concat(n) : wish) : wish.filter(function (x) { return x !== n; });
     saveWish(); drawWish();
     if (!form.hidden && wish.length) { msg.classList.remove('is-ok'); msg.textContent = 'Ждём гайды: ' + wish.join(', ') + '.'; }
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !listBox.hidden) { toggleList(false); addBtn.focus(); } });
   document.addEventListener('click', function (e) { if (!listBox.hidden && !e.target.closest('.wish-add')) toggleList(false); });
-  function countries() { return [].slice.call(form.querySelectorAll('input[name=country]:checked')).map(function (c) { return c.value; }); }
+  function countries() { return wish.slice(); }
   window.arWishList = function () { return wish.slice(); };
   drawWish();
   document.addEventListener('ar:wish', function (e) {
@@ -264,14 +279,15 @@ window.ArCart = (function () {
   });
   cset.addEventListener('change', function (e) {
     if (e.target.name !== 'country' || e.target.checked) return; /* сняли галочку на чипе — убираем страну */
-    wish = wish.filter(function (n) { return n !== e.target.value; }); saveWish(); drawWish();
+    var off = e.target.value;
+    wish = off === '__all' ? [] : wish.filter(function (n) { return n !== off; }); saveWish(); drawWish();
   });
   function bump() { box.classList.remove('is-bump'); void box.offsetWidth; box.classList.add('is-bump'); }
   function showDone(list, email, cs) {
     form.hidden = true; done.hidden = false;
     doneText.textContent = 'Будем писать ' + (list && list.length ? 'про ' + list.join(', ') : 'обо всём понемногу') +
-      (email ? ' на ' + email : '') + '.' + (cs && cs.length ? ' Отдельно сообщим о гайдах: ' + cs.join(', ') + '.' : '') +
-      ' Первое письмо прилетит, как только выйдет новый гайд.';
+      (email ? ' на ' + email : '') + '.' + (cs && cs.length ? ' Отдельно сообщим о материалах: ' + cs.slice(0, 3).join(', ') + (cs.length > 3 ? ' и другие' : '') + '.' : '') +
+      ' Первое письмо прилетит, как только выйдет подходящий материал.';
   }
 
   input.addEventListener('focus', function () { box.classList.add('is-open'); });

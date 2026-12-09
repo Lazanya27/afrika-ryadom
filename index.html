@@ -48,7 +48,9 @@
   /* Блок карты: вопрос розовым на чёрном */
   .map-sec h2.map-ask { color: var(--accent); }
   /* Подводка к карте — на всю ширину строки, выравнивание по ширине */
-  .map-sec .sub { max-width: none; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+  .map-sec .sub { max-width: none; text-align: left; hyphens: manual; -webkit-hyphens: manual; }
+  /* По ширине — только на широком экране: на телефоне без переносов между словами были бы дыры */
+  @media (min-width: 860px) { .map-sec .sub { text-align: justify; } }
   /* Темы-кнопки заполняют строку целиком, а не жмутся к левому краю */
   .map-sec .map-chips .map-chip { flex: 1 1 auto; justify-content: center; }
   /* Подсказка в карточке, пока ничего не выбрано, — спокойнее, чем название страны */
@@ -92,12 +94,23 @@
   @media (max-width: 859px) { .card__pic { aspect-ratio: auto; height: 260px; } }
   /* Карточки-плашки: картинка, название, текст и кнопка внутри одной плашки */
   .start { padding-top: clamp(8px, 2vw, 24px); }
+  /* Карточки и карта идут почти сплошным потоком: меньше пустоты между блоками */
+  .start { padding-bottom: clamp(32px, 4vw, 56px); }
+  .map-sec { padding-top: clamp(36px, 4.5vw, 64px); }
   .start .cards { margin-top: 0; align-items: stretch; }
   /* «Развилка» — обращение над тремя карточками */
-  .fork { margin: 0 auto clamp(20px, 3vw, 36px); text-align: center; }
-  .fork__pre { margin: 0 0 8px; font: 500 clamp(16px, .5vw + 13px, 19px)/1.4 var(--font-text); color: var(--taupe); }
-  .fork__title { margin: 0 auto; max-width: 22ch; font: 800 clamp(26px, 2.6vw + 12px, 44px)/1.1 var(--font-head); letter-spacing: -.01em; text-transform: none; color: var(--black); }
-  @media (max-width: 859px) { .fork { max-width: 460px; margin-inline: auto; } }
+  .fork { margin: 0 auto clamp(20px, 3vw, 36px); text-align: center; container-type: inline-size; }
+  .fork__title { margin: 0; font: 800 26px/1.15 var(--font-head); letter-spacing: -.01em; text-transform: none; color: var(--black); }
+  .fork__s { display: block; }                       /* телефон: каждое предложение — своя строка */
+  .fork__ask { display: block; margin-top: .2em; color: var(--accent); }
+  @supports (font-size: 1cqi) { .fork__title { font-size: clamp(22px, 6.6cqi, 30px); } }
+  /* широкий экран: «Представь… Перед тобой три пути.» — одной строкой, «Какой выберешь?» — второй */
+  @media (min-width: 860px) {
+    .fork__title { font-size: clamp(20px, 2.2vw, 36px); }
+    @supports (font-size: 1cqi) { .fork__title { font-size: clamp(20px, 2.5cqi, 40px); } }
+    .fork__line { white-space: nowrap; }
+    .fork__s { display: inline; }
+  }
   .start .card { background: #fff; border: 1px solid rgba(185, 169, 154, .45); border-radius: 18px; padding: clamp(18px, 2vw, 26px) clamp(16px, 2vw, 24px) clamp(20px, 2.4vw, 28px); transition: transform .25s, box-shadow .25s; }
   .start .card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -24px rgba(16, 13, 11, .45); }
   .card__title { margin-top: 18px; font: 800 clamp(20px, 1.6vw + 8px, 26px)/1.15 var(--font-head); color: var(--black); }
@@ -194,8 +207,7 @@
     <section class="start" id="start">
       <div class="wide">
         <div class="fork reveal">
-          <p class="fork__pre">Представь, что ты на&nbsp;развилке</p>
-          <h2 class="fork__title">Перед тобой три пути. Какой выберешь?</h2>
+          <h2 class="fork__title"><span class="fork__line"><span class="fork__s">Представь, что ты на&nbsp;развилке.</span> <span class="fork__s">Перед тобой три пути.</span></span> <span class="fork__ask">Какой выберешь?</span></h2>
         </div>
 
         <div class="cards">
@@ -226,7 +238,6 @@
     <!-- ===== БЛОК 3. Карта Африки ===== -->
     <section class="map-sec" id="map">
       <div class="wide">
-        <p class="lbl">Карта</p>
         <h2 class="reveal map-ask">Всё ещё не&nbsp;можешь определиться?</h2>
         <p class="sub reveal">Можно ориентироваться на&nbsp;известного блогера, а&nbsp;можно выбрать что-то по&nbsp;душе. Давай попробуем! Отметь, что тебе интересно,&nbsp;— страны подсветятся цветом темы. Можно выбрать несколько тем сразу. Нажми на&nbsp;страну, чтобы узнать, что в&nbsp;ней есть.</p>
 
