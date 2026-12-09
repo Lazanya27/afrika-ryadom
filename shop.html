@@ -10,17 +10,17 @@
   <meta property="og:image" content="https://lazanya27.github.io/afrika-ryadom/img/hero_og.jpg">
   <meta property="og:url" content="https://lazanya27.github.io/afrika-ryadom/shop.html">
   <meta property="og:type" content="website">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23FF1F8F%22/%3E%3Ctext x=%2232%22 y=%2246%22 text-anchor=%22middle%22 font-family=%22Arial,Helvetica,sans-serif%22 font-size=%2242%22 font-weight=%22700%22 fill=%22%23FFF8E7%22%3E%D0%90%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23C80B83%22/%3E%3Ctext x=%2232%22 y=%2246%22 text-anchor=%22middle%22 font-family=%22Arial,Helvetica,sans-serif%22 font-size=%2242%22 font-weight=%22700%22 fill=%22%23FFF8E7%22%3E%D0%90%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Unbounded:wght@400;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/layout.css?v=202612082300">
-  <link rel="stylesheet" href="css/style.css?v=202612082300">
+  <link rel="stylesheet" href="css/layout.css?v=202612091800">
+  <link rel="stylesheet" href="css/style.css?v=202612091800">
   <style>
 /* Страница «Гайды и чек-листы»: стили только этой страницы (общие — в css/style.css) */
 
 :root{
-  --g-latte:#FFF8E7; --g-black:#100D0B; --g-fuchsia:#FF1F8F; --g-gold:#C5AF0A;
+  --g-latte:#FFF8E7; --g-black:#100D0B; --g-fuchsia:#C80B83; --g-gold:#C5AF0A;
   --g-ochre:#BB8757; --g-taupe:#A58D8D; --g-ochre-soft:#EFE0C8;
   --g-text:var(--font-text); --g-display:var(--font-head);
   --g-wrap:1180px; --g-r:16px;
@@ -32,7 +32,7 @@ button,input{font:inherit;color:inherit}
 .kicker{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--g-fuchsia);margin-bottom:14px}
 .gbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:999px;border:2px solid var(--g-black);background:var(--g-black);color:var(--g-latte);font-weight:700;cursor:pointer;text-decoration:none;transition:transform .2s,background .2s,border-color .2s}
 .gbtn:hover{transform:translateY(-2px)}
-.gbtn--accent{background:var(--g-fuchsia);border-color:var(--g-fuchsia);color:var(--g-black)}
+.gbtn--accent{background:var(--g-fuchsia);border-color:var(--g-fuchsia);color:#FFF8E7}
 .gbtn--ghost{background:transparent;color:var(--g-black)}
 .gbtn:disabled{opacity:.4;cursor:not-allowed;transform:none}
 :focus-visible{outline:3px solid var(--g-gold);outline-offset:3px}
@@ -88,9 +88,9 @@ button,input{font:inherit;color:inherit}
 /* ---------- Подарок за подписку ---------- */
 .gift{padding:8px 0 40px}
 .gift__card{position:relative;display:grid;grid-template-columns:auto minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center;background:#fff;border:2px solid var(--g-black);border-radius:var(--g-r);padding:28px 32px;box-shadow:8px 8px 0 var(--g-fuchsia)}
-.gift__badge{width:96px;height:96px;border-radius:50%;background:var(--g-fuchsia);display:grid;place-items:center;transform:rotate(-12deg)}
+.gift__badge{width:96px;height:96px;border-radius:50%;background:var(--g-fuchsia);display:grid;place-items:center;transform:rotate(-12deg); color:#FFF8E7}
 /* В блоке два веса: 800 — заголовок и значок, 700 — надзаголовок, подзаголовок, кнопка; текст — обычный 400 */
-.gift__badge span{font-family:var(--g-display);font-weight:800;font-size:24px;color:var(--g-black)}
+.gift__badge span{font-family:var(--g-display);font-weight:800;font-size:24px;color:#FFF8E7}
 .gift h2{font-size:clamp(24px,3vw,34px);margin-bottom:10px}
 .gift__sub{font-size:18px;line-height:1.35;font-weight:700;color:var(--g-black);margin-bottom:8px}
 .gift__lead{font-size:16px;font-weight:400;color:#4a4443}
@@ -98,7 +98,7 @@ button,input{font:inherit;color:inherit}
 .gift__form input{min-height:50px;padding:0 18px;border:2px solid var(--g-black);border-radius:999px;background:var(--g-latte);font-size:16px;min-width:0}
 .gift__form input:focus{outline:none;border-color:var(--g-fuchsia)}
 .gift__form button{min-height:50px;padding:0 22px;border:0;border-radius:999px;background:var(--g-black);color:var(--g-latte);font-weight:700;cursor:pointer;white-space:nowrap}
-.gift__form button:hover{background:var(--g-fuchsia);color:var(--g-black)}
+.gift__form button:hover{background:var(--g-fuchsia);color:#FFF8E7}
 /* Под формой — только тихая юридическая строка; сообщение появляется лишь после отправки */
 .gift__legal{grid-column:1/-1;font-size:12px;line-height:1.45;font-weight:400;color:#8a7d7d;margin-top:2px}
 .gift__legal a{color:inherit}
@@ -122,15 +122,16 @@ button,input{font:inherit;color:inherit}
 /* ---------- Constructor ---------- */
 .builder{background:var(--g-black);color:var(--g-latte);border-radius:28px;margin:0 12px;padding:72px 0}
 .builder .kicker{color:var(--g-gold)}
-.builder__grid{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:start}
+.builder__grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:start}
 .q{margin-bottom:36px;border:0}
 .q legend{font-family:var(--g-display);font-size:20px;margin-bottom:16px}
 .q legend small{display:block;font-family:var(--g-text);font-size:14px;color:var(--g-taupe);font-weight:400;margin-top:4px}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
-.chip input,.mod input{position:absolute;opacity:0;pointer-events:none}
+.chip,.mod{position:relative}
+.chip input,.mod input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none} /* скрытое поле стоит на месте кнопки — при выборе страница не прыгает */
 .chip label{display:inline-flex;align-items:center;min-height:46px;padding:10px 18px;border-radius:999px;border:2px solid rgba(255,252,234,.25);cursor:pointer;transition:.2s;font-weight:500}
 .chip label:hover{border-color:var(--g-taupe)}
-.chip input:checked+label{background:var(--g-fuchsia);border-color:var(--g-fuchsia);color:var(--g-black)}
+.chip input:checked+label{background:var(--g-fuchsia);border-color:var(--g-fuchsia);color:#FFF8E7}
 .chip input:focus-visible+label,.mod input:focus-visible+label{outline:3px solid var(--g-gold);outline-offset:3px}
 .mods{display:grid;gap:12px}
 .mod label{display:flex;gap:16px;align-items:center;padding:18px;border-radius:var(--g-r);border:2px solid rgba(255,252,234,.18);cursor:pointer;transition:.2s}
@@ -146,12 +147,15 @@ button,input{font:inherit;color:inherit}
 
 .summary{position:sticky;top:92px;background:var(--g-latte);color:var(--g-black);border-radius:var(--g-r);padding:28px}
 .summary h3{font-size:20px;margin-bottom:6px}
-.summary__country{color:var(--g-fuchsia);font-weight:700;min-height:1.5em;margin-bottom:14px}
+.summary__country{color:var(--g-fuchsia);font-weight:700;min-height:3em;margin-bottom:10px}
 .summary ul{list-style:none;border-top:1px solid rgba(19,18,17,.12);margin-bottom:16px}
 .summary li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(19,18,17,.12);font-size:15px}
 .summary li.empty{color:var(--g-taupe)}
+.summary li.off{color:var(--g-taupe)}
+.summary li span:first-child{min-width:0}
+.summary li span:last-child{flex:none;font-variant-numeric:tabular-nums}
 .summary__total{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
-.summary__total strong{font-family:var(--g-display);font-size:28px}
+.summary__total strong{font-family:var(--g-display);font-size:28px;font-variant-numeric:tabular-nums}
 .summary__note{font-size:13px;color:#6f6262;margin-bottom:18px;min-height:1.4em}
 .summary .gbtn{width:100%}
 
@@ -205,9 +209,8 @@ button,input{font:inherit;color:inherit}
 .ckm__foot .gbtn{min-height:44px;padding:8px 18px;font-size:14px}
 .ckm__msg{flex-basis:100%;font-size:13px;color:#4a4443;min-height:1.2em}
 @media (max-width:480px){.ckm{padding:0;align-items:end}.ckm__box{max-height:92dvh;border-radius:18px 18px 0 0}.ckm__foot .gbtn{flex:1 1 100%}}
-/* Чек-лист: «Скопировать чек-лист» и «Распечатать» — на телефоне две кнопки в ряд под промптом */
+/* Чек-лист: «Скопировать», «Распечатать», «Поделиться» — одной строкой, на телефоне короткие подписи */
 .ckm__s{display:none}
-.ckm__foot #ckmCopy{flex:1 1 100%}
 .ckm__foot .ckm__alt{flex:1 1 0;min-width:0;padding-inline:12px}
 @media (max-width:480px){.ckm__foot .ckm__alt{flex:1 1 0;min-width:0;padding:8px 6px;font-size:13px}.ckm__l{display:none}.ckm__s{display:inline}}
 /* Печать чек-листа: на бумагу идёт только он */
@@ -285,6 +288,25 @@ button,input{font:inherit;color:inherit}
   .mod .price{font-size:14px}
 }
 
+/* Поиск страны: «Начни вводить страну» + подсказки; работает и на тёмном, и на светлом фоне */
+.cpick{position:relative;max-width:520px;margin-bottom:14px}
+.cpick__in{width:100%;min-height:50px;padding:12px 44px 12px 18px;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;font:500 16px/1.2 var(--g-text);outline:none}
+.cpick__in::placeholder{color:inherit;opacity:.55}
+.cpick__in:focus{border-color:var(--g-fuchsia)}
+.cpick__ico{position:absolute;right:18px;top:15px;width:20px;height:20px;opacity:.6;pointer-events:none}
+.cpick__list{position:absolute;z-index:30;left:0;right:0;top:calc(100% + 6px);max-height:min(340px,55vh);overflow:auto;margin:0;padding:6px;list-style:none;background:#fff;color:var(--g-black);border-radius:16px;box-shadow:0 12px 32px rgba(16,13,11,.18)}
+.cpick__list[hidden]{display:none}
+.cpick__grp{padding:10px 12px 4px;font:700 11px/1.2 var(--g-display);letter-spacing:.08em;text-transform:uppercase;color:var(--g-taupe)}
+.cpick__opt{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:8px 12px;border-radius:10px;cursor:pointer;font-size:15px}
+.cpick__opt[aria-selected="true"],.cpick__opt:hover{background:var(--g-latte)}
+.cpick__opt mark{background:none;color:inherit;font-weight:700}
+.cpick__badge{flex:none;padding:3px 9px;border-radius:99px;font:600 11px/1.3 var(--g-display);background:var(--g-ochre-soft);color:var(--g-black)}
+.cpick__badge--yes{background:var(--g-fuchsia); color:#FFF8E7}
+.cpick__none{padding:12px;font-size:14px;color:var(--g-taupe)}
+.cpick__soon{margin-top:10px;padding:14px 16px;border-radius:14px;border:1.5px dashed currentColor;font-size:15px;line-height:1.45}
+.cpick__soon[hidden]{display:none}
+.cpick__soon button{margin-top:10px}
+.cpick__pop{margin:4px 0 10px;font:600 13px/1.3 var(--g-display);opacity:.7}
   </style>
   <script>document.documentElement.classList.add('js')</script>
   <link rel="manifest" href="manifest.webmanifest">
@@ -406,7 +428,7 @@ button,input{font:inherit;color:inherit}
       <div class="builder__grid">
         <form id="builderForm" class="reveal" onsubmit="return false">
           <fieldset class="q">
-            <legend>1. Страна<small>Пока в наличии — будем добавлять новые направления</small></legend>
+            <legend>1. Страна<small>Найди любую из 54 стран Африки или выбери из тех, что уже есть</small></legend>
             <div class="chips" id="countries"></div>
           </fieldset>
           <fieldset class="q">
@@ -415,10 +437,10 @@ button,input{font:inherit;color:inherit}
           </fieldset>
         </form>
 
-        <aside class="summary reveal" aria-live="polite">
+        <aside class="summary" aria-live="polite">
           <h3>Твой гайд</h3>
           <div class="summary__country" id="sumCountry">Выбери страну</div>
-          <ul id="sumList"><li class="empty">Отметь хотя бы одну тему</li></ul>
+          <ul id="sumList"></ul>
           <div class="summary__total"><span>Итого</span><strong id="sumTotal">0 ₽</strong></div>
           <div class="summary__note" id="sumNote"></div>
           <button class="gbtn gbtn--accent" id="addGuide" type="button" disabled>Добавить в корзину</button>
@@ -432,7 +454,7 @@ button,input{font:inherit;color:inherit}
     <div class="wrap">
       <span class="kicker reveal">Готовые чек-листы</span>
       <h2 class="reveal">Взять и поехать</h2>
-      <p class="section__lead reveal">Все чек-листы бесплатные. Выбери страну — списки подстроятся под неё. Читай прямо на&nbsp;сайте и&nbsp;отмечай пункты или скопируй готовый промпт для нейросети.</p>
+      <p class="section__lead reveal">Все чек-листы бесплатные. Выбери страну — списки подстроятся под неё. Читай прямо на&nbsp;сайте, отмечай пункты, распечатай или отправь ссылку попутчикам.</p>
       <fieldset class="ready-pick reveal">
         <legend>Для какой страны?</legend>
         <div class="chips chips--light" id="readyCountries"></div>
@@ -568,8 +590,7 @@ button,input{font:inherit;color:inherit}
       <ul class="ckm__list" id="ckmList"></ul>
     </div>
     <div class="ckm__foot">
-      <button class="gbtn gbtn--accent" type="button" id="ckmCopy">Скопировать промпт для ИИ</button>
-      <button class="gbtn gbtn--ghost ckm__alt" type="button" id="ckmCopyList"><span class="ckm__l">Скопировать чек-лист</span><span class="ckm__s">Копировать</span></button>
+      <button class="gbtn gbtn--accent ckm__alt" type="button" id="ckmCopyList"><span class="ckm__l">Скопировать чек-лист</span><span class="ckm__s">Копировать</span></button>
       <button class="gbtn gbtn--ghost ckm__alt" type="button" id="ckmPrint"><span class="ckm__l">Распечатать</span><span class="ckm__s">Печать</span></button>
       <button class="gbtn gbtn--ghost ckm__alt" type="button" id="ckmShare">Поделиться</button>
       <p class="ckm__msg" id="ckmMsg" aria-live="polite"></p>
@@ -629,6 +650,7 @@ button,input{font:inherit;color:inherit}
       <div class="footer__brand">
         <a class="logo" href="index.html">Африка <span>рядом</span></a>
         <p class="footer__claim">Проект о знакомстве с другими культурами через искусство и путешествия</p>
+        <p class="footer__claim" style="margin-top:10px;font-weight:700">Об&nbsp;Африке&nbsp;— без клише и&nbsp;стереотипов</p>
       </div>
       <nav class="footer__nav" aria-label="Меню в подвале">
         <a href="shop.html#builder">Собрать гайд</a>
@@ -937,14 +959,14 @@ function readBuilder(){
 function renderSummary(){
   const {country, mods, price, full} = readBuilder();
   document.getElementById('sumCountry').textContent = country ? country.name : 'Выбери страну';
-  document.getElementById('sumList').innerHTML = mods.length
-    ? mods.map(m=>`<li><span>${m.name}</span><span>${rub(m.price)}</span></li>`).join('')
-    : '<li class="empty">Отметь хотя бы одну тему</li>';
+  /* все три темы всегда на месте (неотмеченные бледные) — блок не меняет высоту и не «прыгает» */
+  document.getElementById('sumList').innerHTML = MODULES.map(m=>{ const on=mods.includes(m);
+    return `<li class="${on?'':'off'}"><span>${m.name}</span><span>${on?rub(m.price):'—'}</span></li>`; }).join('');
   document.getElementById('sumTotal').textContent = rub(price);
   const note = document.getElementById('sumNote');
   if(mods.length===MODULES.length) note.textContent = `Полный гайд: экономия ${rub(full-price)}`;
   else if(mods.length) note.textContent = `Выбери все три темы — будет ${rub(BUNDLE_PRICE)}`;
-  else note.textContent = '';
+  else note.textContent = 'Отметь хотя бы одну тему';
   const btn = document.getElementById('addGuide');
   btn.disabled = !(country && mods.length);
   const id = country && mods.length ? guideId(country, mods) : null;
@@ -980,9 +1002,8 @@ function renderCards(){
       <p>${r.text}</p>
       <div class="gcard__foot"><strong class="gcard__free">Бесплатно</strong></div>
       <div class="gcard__acts">${c
-        ? `<button class="gbtn gbtn--accent" type="button" data-read="${r.id}">Читать</button>
-           <button class="mini" type="button" data-copy="${r.id}">Скопировать промпт для ИИ</button>`
-        : `<button class="gbtn gbtn--accent" type="button" disabled>Выбери страну</button>`}</div>
+        ? `<button class="gbtn gbtn--accent" type="button" data-read="${r.id}">Читать</button>`
+        : ''}</div>
     </div>
   </article>`).join('');
 }
@@ -1000,7 +1021,96 @@ rcWrap.addEventListener('change', e=>{
 document.getElementById('builderForm').addEventListener('change', e=>{
   if(e.target.name==='country' && !readyCountry) setReadyCountry(e.target.value);
 });
-/* ---------- чтение, скачивание, промпт ---------- */
+/* ---------- Поиск страны: 54 страны Африки, подсказки по мере ввода ----------
+   AVAILABLE — какие страны уже есть в магазине (id из COUNTRIES). Добавишь гайд по новой стране —
+   добавь её в COUNTRIES и сюда. Остальные страны показываются с пометкой «скоро» и ведут в подписку. */
+const AFRICA = [
+  ['Северная Африка',['Алжир','Египет','Ливия','Марокко','Судан','Тунис']],
+  ['Западная Африка',['Бенин','Буркина-Фасо','Кабо-Верде|Острова Зелёного Мыса','Кот-д\'Ивуар|Берег Слоновой Кости','Гамбия','Гана','Гвинея','Гвинея-Бисау','Либерия','Мали','Мавритания','Нигер','Нигерия','Сенегал|Дакар','Сьерра-Леоне','Того']],
+  ['Центральная Африка',['Ангола','Камерун','ЦАР|Центральноафриканская Республика','Чад','Республика Конго|Конго-Браззавиль','ДР Конго|Конго-Киншаса|Заир|Демократическая Республика Конго','Экваториальная Гвинея','Габон','Сан-Томе и Принсипи']],
+  ['Восточная Африка',['Бурунди','Коморы','Джибути','Эритрея','Эфиопия','Кения','Мадагаскар','Малави','Маврикий','Мозамбик','Руанда','Сейшелы','Сомали','Южный Судан','Танзания|Занзибар|Килиманджаро','Уганда','Замбия','Зимбабве']],
+  ['Южная Африка',['Ботсвана','Эсватини|Свазиленд','Лесото','Намибия','ЮАР|Южная Африка|Южно-Африканская Республика|Кейптаун']]
+];
+const AVAILABLE = { 'Египет':['eg'], 'Марокко':['ma'], 'Танзания':['tz-full','tz-main','tz-zanz'] };
+const EN2RU = {q:'й',w:'ц',e:'у',r:'к',t:'е',y:'н',u:'г',i:'ш',o:'щ',p:'з','[':'х',']':'ъ',a:'ф',s:'ы',d:'в',f:'а',g:'п',h:'р',j:'о',k:'л',l:'д',';':'ж',"'":'э',z:'я',x:'ч',c:'с',v:'м',b:'и',n:'т',m:'ь',',':'б','.':'ю'};
+const norm = t=>t.toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9]+/g,' ').trim();
+const toRu = t=>t.toLowerCase().split('').map(ch=>EN2RU[ch]||ch).join('');
+const ALL = AFRICA.flatMap(([reg,list])=>list.map(x=>{ const [name,...al]=x.split('|'); return {name, reg, keys:[name,...al].map(norm)}; }));
+function cpickInit(chipsWrap, radioPrefix){
+  const box=document.createElement('div'); box.className='cpick';
+  const uid='cp-'+radioPrefix;
+  box.innerHTML=`<input class="cpick__in" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="${uid}" aria-label="Найти страну" placeholder="Начни вводить страну" autocomplete="off">
+    <svg class="cpick__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+    <ul class="cpick__list" id="${uid}" role="listbox" hidden></ul>
+    <div class="cpick__soon" hidden></div>`;
+  chipsWrap.parentNode.insertBefore(box, chipsWrap);
+  const pop=document.createElement('p'); pop.className='cpick__pop'; pop.textContent='Уже есть материалы:';
+  chipsWrap.parentNode.insertBefore(pop, chipsWrap);
+  const inp=box.querySelector('input'), list=box.querySelector('ul'), soon=box.querySelector('.cpick__soon');
+  let opts=[], act=-1;
+  const hl=(name,q)=>{ if(!q) return name; const i=norm(name).indexOf(q); return i<0?name:name.slice(0,i)+'<mark>'+name.slice(i,i+q.length)+'</mark>'+name.slice(i+q.length); };
+  function items(qRaw){
+    let q=norm(qRaw), res=ALL;
+    if(q){
+      const m=c=>c.keys.some(k=>k.includes(q));
+      res=ALL.filter(m);
+      if(!res.length){ const q2=norm(toRu(qRaw)); res=ALL.filter(c=>c.keys.some(k=>k.includes(q2))); if(res.length) q=q2; }
+      res=res.slice().sort((a,b)=>(a.keys.some(k=>k.startsWith(q))?0:1)-(b.keys.some(k=>k.startsWith(q))?0:1));
+    }
+    return {res,q};
+  }
+  function render(){
+    const {res,q}=items(inp.value); opts=[]; act=-1;
+    let html='';
+    const opt=(label,data,yes)=>{ opts.push(data); return `<li class="cpick__opt" role="option" id="${uid}-${opts.length-1}" data-i="${opts.length-1}"><span>${label}</span><span class="cpick__badge${yes?' cpick__badge--yes':''}">${yes?'есть':'скоро'}</span></li>`; };
+    const row=c=> AVAILABLE[c.name]
+      ? AVAILABLE[c.name].map(id=>opt(hl(COUNTRIES.find(x=>x.id===id).name,q),{id},true)).join('')
+      : opt(hl(c.name,q),{soon:c.name},false);
+    if(!q){
+      html+='<li class="cpick__grp">Есть материалы</li>'+ALL.filter(c=>AVAILABLE[c.name]).map(row).join('');
+      AFRICA.forEach(([reg])=>{ const cs=ALL.filter(c=>c.reg===reg&&!AVAILABLE[c.name]); if(cs.length) html+=`<li class="cpick__grp">${reg}</li>`+cs.map(row).join(''); });
+    } else html = res.length ? res.map(row).join('') : '<li class="cpick__none">Такой страны в Африке не нашли — проверь написание</li>';
+    list.innerHTML=html; list.hidden=false; inp.setAttribute('aria-expanded','true');
+  }
+  function close(){ list.hidden=true; inp.setAttribute('aria-expanded','false'); inp.removeAttribute('aria-activedescendant'); }
+  function pick(i){
+    const d=opts[i]; if(!d) return; close();
+    if(d.id){
+      soon.hidden=true; inp.value=COUNTRIES.find(x=>x.id===d.id).name;
+      const r=document.getElementById(radioPrefix+d.id); if(r && !r.checked) r.click();
+    } else {
+      inp.value=d.soon;
+      const inList=(window.arWishList?window.arWishList():[]).includes(d.soon);
+      soon.innerHTML=`Материалов по стране «${d.soon}» пока нет. Добавь её в подписку — напишем, когда гайд выйдет.<br><button class="gbtn gbtn--accent" type="button">${inList?'✓ Уже в подписке':'Хочу гайд: '+d.soon}</button>`;
+      soon.hidden=false;
+      soon.querySelector('button').onclick=e=>{
+        document.dispatchEvent(new CustomEvent('ar:wish',{detail:{name:d.soon}}));
+        e.target.textContent='✓ В подписке — она внизу страницы';
+      };
+    }
+  }
+  function move(dlt){
+    if(!opts.length) return; act=(act+dlt+opts.length)%opts.length;
+    list.querySelectorAll('.cpick__opt').forEach(o=>o.setAttribute('aria-selected', +o.dataset.i===act?'true':'false'));
+    const el=document.getElementById(uid+'-'+act); if(el){ el.scrollIntoView({block:'nearest'}); inp.setAttribute('aria-activedescendant',el.id); }
+  }
+  inp.addEventListener('focus',render);
+  inp.addEventListener('input',()=>{ soon.hidden=true; render(); });
+  inp.addEventListener('keydown',e=>{
+    if(e.key==='ArrowDown'){e.preventDefault(); if(list.hidden) render(); move(1);}
+    else if(e.key==='ArrowUp'){e.preventDefault(); move(-1);}
+    else if(e.key==='Enter'){e.preventDefault(); pick(act>-1?act:(opts.length===1||(inp.value&&opts.length)?0:-1));}
+    else if(e.key==='Escape') close();
+  });
+  list.addEventListener('mousedown',e=>e.preventDefault());
+  list.addEventListener('click',e=>{ const o=e.target.closest('.cpick__opt'); if(o) pick(+o.dataset.i); });
+  document.addEventListener('click',e=>{ if(!box.contains(e.target)) close(); });
+  /* выбор чипом — показываем страну и в поле */
+  chipsWrap.addEventListener('change',e=>{ const c=COUNTRIES.find(x=>x.id===e.target.value); if(c){ inp.value=c.name; soon.hidden=true; } });
+}
+cpickInit(document.getElementById('countries'),'c-');
+cpickInit(document.getElementById('readyCountries'),'rc-');
+/* ---------- чтение, копирование, печать ---------- */
 const ckKey = (t,cid)=>'ar_ck_'+t+'_'+cid;
 function ckDone(t,cid){ try{ return JSON.parse(localStorage.getItem(ckKey(t,cid))||'[]'); }catch(e){ return []; } }
 function ckText(t,cid){
@@ -1009,17 +1119,6 @@ function ckText(t,cid){
     ckItems(t,cid).map((x,i)=>`${done.includes(i)?'[x]':'[ ]'} ${x}`).join('\n')+
     `\n\nЕщё больше — на сайте: https://lazanya27.github.io/afrika-ryadom/shop.html`;
 }
-function ckPrompt(t,cid){
-  const r=READY.find(x=>x.id===t), c=COUNTRIES.find(x=>x.id===cid);
-  return `Ты — опытный тревел-эксперт по направлению «${c.name}» и бережный гид по местной культуре.\n`+
-    `Я готовлюсь к поездке и хочу проработать тему «${r.title}».\n\n`+
-    `Вот мой базовый чек-лист от проекта «Африка рядом»:\n`+ckItems(t,cid).map(x=>`- ${x}`).join('\n')+
-    `\n\nЧто нужно сделать:\n`+
-    `1. Задай мне 5 коротких уточняющих вопросов: даты и сезон, длительность, с кем я еду, бюджет, стиль поездки.\n`+
-    `2. После моих ответов дополни и перестрой чек-лист под меня: что убрать, что добавить, на что обратить внимание.\n`+
-    `3. Отметь пункты, которые зависят от правил въезда, и напомни проверить их на официальном сайте посольства — правила меняются.\n`+
-    `Пиши по-русски, коротко и списком.`;
-}
 function ckSave(name, text){
   try{
     const blob=new Blob([text],{type:'text/plain;charset=utf-8'}), a=document.createElement('a');
@@ -1027,7 +1126,6 @@ function ckSave(name, text){
     setTimeout(()=>URL.revokeObjectURL(a.href),2000); return true;
   }catch(e){ return false; }
 }
-const fname=(t,cid,ai)=>`africa-ryadom-${t}-${cid}${ai?'-prompt':''}.txt`;
 function ckMsg(t){ const m=document.getElementById('ckmMsg'); if(m) m.textContent=t; }
 let ckOpen=null;
 function renderCk(){
@@ -1057,16 +1155,12 @@ document.getElementById('ckmList').addEventListener('change', e=>{
   try{ localStorage.setItem(ckKey(t,cid), JSON.stringify(d)); }catch(err){}
   renderCk();
 });
-/* Копирование промпта: сначала современный способ, если браузер не дал — запасной */
+/* Копирование текста: сначала современный способ, если браузер не дал — запасной */
 function copyText(text, ok, fail){
   const old=()=>{ try{ const ta=document.createElement('textarea'); ta.value=text; ta.setAttribute('readonly',''); ta.style.cssText='position:fixed;top:0;left:0;opacity:0';
     document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0,text.length); const r=document.execCommand('copy'); ta.remove(); r?ok():fail(); }catch(e){ fail(); } };
   try{ navigator.clipboard.writeText(text).then(ok,old); }catch(e){ old(); }
 }
-document.getElementById('ckmCopy').addEventListener('click', ()=>{
-  const {t,cid}=ckOpen;
-  copyText(ckPrompt(t,cid), ()=>ckMsg('Промпт скопирован — вставь его в ChatGPT, Claude, GigaChat или «Алису».'), ()=>ckMsg('Скопировать не вышло — попробуй ещё раз.'));
-});
 /* Скопировать сам чек-лист (с отметками [x]) */
 document.getElementById('ckmCopyList').addEventListener('click', ()=>{
   const {t,cid}=ckOpen;
@@ -1098,10 +1192,9 @@ document.getElementById('ckmShare').addEventListener('click', ()=>{
   else copyLink();
 });
 document.getElementById('cards').addEventListener('click', e=>{
-  const b=e.target.closest('[data-read],[data-copy]'); if(!b) return;
+  const b=e.target.closest('[data-read]'); if(!b) return;
   const c=COUNTRIES.find(x=>x.id===readyCountry); if(!c) return;
-  if(b.dataset.read) openCk(b.dataset.read);
-  else copyText(ckPrompt(b.dataset.copy,c.id), ()=>showToast('Промпт скопирован — вставь его в чат с нейросетью'), ()=>showToast('Скопировать не вышло — открой «Читать» и попробуй там'));
+  openCk(b.dataset.read);
 });
 function syncCardButtons(){}
 renderCards();
