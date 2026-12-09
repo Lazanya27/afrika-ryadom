@@ -14,17 +14,30 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Unbounded:wght@400;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/layout.css?v=202612091800">
-  <link rel="stylesheet" href="css/style.css?v=202612091800">
+  <link rel="stylesheet" href="css/layout.css?v=202612092200">
+  <link rel="stylesheet" href="css/style.css?v=202612092210">
   <script>document.documentElement.classList.add('js')</script>
   <style>
   /* Разделы «Традиции», «Современность»…: отступы вдвое меньше, заголовок раздела сразу под шапкой */
+  /* Подводки разделов — на всю ширину страницы, по левому краю */
+  .art-sec .sub { max-width: none; }
   .art-sec { padding-top: clamp(24px, 3.5vw, 48px); padding-bottom: clamp(24px, 3.5vw, 48px); scroll-margin-top: 64px; }
   /* Спецпроект: маска и микрофон рядом, как в лонгриде */
   .art-feature__media { position: relative; width: 100%; max-width: 360px; justify-self: center; }
   .art-feature__media .art-feature__img { display: block; max-width: none; }
-  .art-feature__mic { position: absolute; left: 44%; top: 56%; width: 62%; height: auto; pointer-events: none; transform: rotate(-6deg); }
-  @media (min-width: 860px) { .art-feature__mic { left: 40%; top: 66%; width: 31%; } }
+  /* Микрофон и звуковые волны стоят там же, где на странице спецпроекта (координаты — доли той же фотографии маски) */
+  .art-feature__mic { position: absolute; left: 57%; top: 60%; width: 46%; height: auto; pointer-events: none;
+    -webkit-mask-image: linear-gradient(to left, transparent 0, #000 16%); mask-image: linear-gradient(to left, transparent 0, #000 16%); }
+  /* «Читать» + крупная стрелка (слово «Спецпроект» уже есть в плашке сверху) */
+  .art-feature__go { gap: 12px; font-size: 20px; }
+  .art-feature__go i { font-size: 1.7em; line-height: .8; }
+  .art-feature__waves { position: absolute; inset: 0; pointer-events: none; }
+  .art-feature__wave { position: absolute; left: 43.38%; top: 70.11%; width: 13.77%; height: auto; transform-origin: 0 50%;
+    filter: brightness(1.45) saturate(1.5) drop-shadow(0 0 6px rgba(255,200,31,.55)); animation: afTalk 1.8s ease-in-out infinite; }
+  .art-feature__wave.w2 { animation-delay: .2s; }
+  .art-feature__wave.w1 { animation-delay: .4s; }
+  @keyframes afTalk { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+  @media (prefers-reduced-motion: reduce) { .art-feature__wave { animation: none; } }
   @media (max-width: 859px) { .art-feature__media { max-width: 260px; order: -1; } }
   /* «Куда сходить»: карточка события (стили только этой страницы) */
   .ev { margin-top: clamp(24px, 3vw, 40px); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(16px, 3vw, 36px); align-items: start; background: var(--bg); border: 1px solid rgba(185, 169, 154, .55); border-radius: 18px; padding: clamp(20px, 3vw, 36px); max-width: 880px; }
@@ -163,10 +176,15 @@
             <span class="art-feature__tag">Спецпроект</span>
             <h3>Если бы африканские маски <em>заговорили…</em></h3>
             <p>Артефакт за&nbsp;$100&nbsp;000 или сувенир за&nbsp;$100? Лонгрид о&nbsp;том, как понимать непонятное искусство, — или судебно-медицинская экспертиза против древности.</p>
-            <span class="art-feature__go">Читать спецпроект <i aria-hidden="true">→</i></span>
+            <span class="art-feature__go">Читать <i aria-hidden="true">→</i></span>
           </div>
           <div class="art-feature__media">
             <img class="art-feature__img" src="img/mask-punu.jpg" alt="Белая маска пуну из Габона" width="770" height="813" loading="lazy">
+            <div class="art-feature__waves" aria-hidden="true">
+              <img class="art-feature__wave w3" src="img/wave3.webp" alt="" width="106" height="196" loading="lazy">
+              <img class="art-feature__wave w2" src="img/wave2.webp" alt="" width="106" height="196" loading="lazy">
+              <img class="art-feature__wave w1" src="img/wave1.webp" alt="" width="106" height="196" loading="lazy">
+            </div>
             <img class="art-feature__mic" src="img/mic.webp" alt="" width="596" height="458" loading="lazy" aria-hidden="true">
           </div>
         </a>
@@ -394,7 +412,7 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=202612090010"></script>
+  <script src="js/main.js?v=202612092200"></script>
   <script>
   /* Фильтр выставок: города и месяцы собираются сами из data-city, data-start и data-end у каждой <article class="ev"> */
   (function () {

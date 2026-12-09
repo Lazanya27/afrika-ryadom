@@ -127,7 +127,7 @@
     if (window.__mapMark) window.__mapMark(id);
     var info = INFO[id] || SOON;
     var th = themesOf(id);
-    nameEl.textContent = name;
+    nameEl.textContent = name; nameEl.classList.remove('is-hint');
     listBox().hidden = true;
     textEl.textContent = info.text;
     linkEl.hidden = false;
@@ -179,6 +179,7 @@
     countEl.textContent = selected.length ? 'Выбрано тем: ' + selected.length : '';
     /* заголовок карточки справа: «Вам подходят N стран» вместо «54 страны» */
     if (window.__mapDeselect) window.__mapDeselect();
+    nameEl.classList.toggle('is-hint', !selected.length);
     nameEl.textContent = !selected.length ? DEF.name
       : n ? 'Тебе ' + (n % 10 === 1 && n % 100 !== 11 ? 'подходит ' : 'подходят ') + n + '\u00a0' + word(n)
       : 'Таких стран пока нет';

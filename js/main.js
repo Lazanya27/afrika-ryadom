@@ -211,24 +211,51 @@ window.ArCart = (function () {
   var wish = []; try { wish = JSON.parse(localStorage.getItem(WKEY) || '[]'); } catch (err) {}
   var cset = document.createElement('fieldset');
   cset.className = 'news__topics news__countries'; cset.style.marginTop = '14px';
-  cset.innerHTML = '<legend>Напишем, когда выйдут гайды:</legend>';
+  cset.innerHTML = '<legend>Напишем, когда выйдут гайды:</legend><div class="wish-chips"></div>' +
+    '<div class="wish-add"><button class="wish-add__btn" type="button" aria-expanded="false">Добавить ещё <i aria-hidden="true">▾</i></button>' +
+    '<div class="wish-list" hidden role="group" aria-label="Страны, по которым ждёшь гайд"></div></div>';
+  /* Страны Африки, по которым гайдов пока нет (Египет, Марокко и Танзания уже есть) — по алфавиту */
+  var SOON = ['Алжир','Ливия','Судан','Тунис','Бенин','Буркина-Фасо','Кабо-Верде','Кот-д’Ивуар','Гамбия','Гана','Гвинея','Гвинея-Бисау','Либерия','Мали','Мавритания','Нигер','Нигерия','Сенегал','Сьерра-Леоне','Того','Ангола','Камерун','ЦАР','Чад','Республика Конго','ДР Конго','Экваториальная Гвинея','Габон','Сан-Томе и Принсипи','Бурунди','Коморы','Джибути','Эритрея','Эфиопия','Кения','Мадагаскар','Малави','Маврикий','Мозамбик','Руанда','Сейшелы','Сомали','Южный Судан','Уганда','Замбия','Зимбабве','Ботсвана','Эсватини','Лесото','Намибия','ЮАР'].sort(function (a, b) { return a.localeCompare(b, 'ru'); });
+  var chipsBox = cset.querySelector('.wish-chips'), addBtn = cset.querySelector('.wish-add__btn'), listBox = cset.querySelector('.wish-list');
+  var fixName = function (n) { return String(n).replace(/'/g, '’'); };
+  wish = wish.map(fixName).filter(function (n, i, a) { return a.indexOf(n) === i; });
   var topicsSet = form.querySelector('.news__topics');
   topicsSet.parentNode.insertBefore(cset, topicsSet.nextSibling);
   function saveWish() { try { localStorage.setItem(WKEY, JSON.stringify(wish)); } catch (err) {} }
   function drawWish() {
-    [].slice.call(cset.querySelectorAll('label')).forEach(function (l) { l.remove(); });
+    chipsBox.innerHTML = '';
     wish.forEach(function (n) {
       var l = document.createElement('label'), i = document.createElement('input'), sp = document.createElement('span');
       i.type = 'checkbox'; i.name = 'country'; i.value = n; i.checked = true; sp.textContent = n;
-      l.appendChild(i); l.appendChild(sp); cset.appendChild(l);
+      l.appendChild(i); l.appendChild(sp); chipsBox.appendChild(l);
     });
+    [].slice.call(listBox.querySelectorAll('input')).forEach(function (c) { c.checked = wish.indexOf(c.value) > -1; });
     cset.hidden = !wish.length;
+    if (!wish.length) toggleList(false);
   }
+  /* «Добавить ещё»: раскрывающийся список всех стран с галочками, можно выбрать несколько */
+  SOON.forEach(function (n) {
+    var l = document.createElement('label'), i = document.createElement('input'), b = document.createElement('b');
+    l.className = 'wish-opt'; i.type = 'checkbox'; i.value = n; b.textContent = n;
+    l.appendChild(i); l.appendChild(b); listBox.appendChild(l);
+  });
+  function toggleList(open) {
+    listBox.hidden = !open; addBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  addBtn.addEventListener('click', function () { toggleList(listBox.hidden); });
+  listBox.addEventListener('change', function (e) {
+    var n = e.target.value;
+    wish = e.target.checked ? (wish.indexOf(n) < 0 ? wish.concat(n) : wish) : wish.filter(function (x) { return x !== n; });
+    saveWish(); drawWish();
+    if (!form.hidden && wish.length) { msg.classList.remove('is-ok'); msg.textContent = 'Ждём гайды: ' + wish.join(', ') + '.'; }
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !listBox.hidden) { toggleList(false); addBtn.focus(); } });
+  document.addEventListener('click', function (e) { if (!listBox.hidden && !e.target.closest('.wish-add')) toggleList(false); });
   function countries() { return [].slice.call(form.querySelectorAll('input[name=country]:checked')).map(function (c) { return c.value; }); }
   window.arWishList = function () { return wish.slice(); };
   drawWish();
   document.addEventListener('ar:wish', function (e) {
-    var n = e.detail && e.detail.name; if (!n) return;
+    var n = e.detail && e.detail.name; if (!n) return; n = fixName(n);
     if (wish.indexOf(n) < 0) { wish.push(n); saveWish(); drawWish(); }
     if (!form.hidden) { bump(); msg.classList.remove('is-ok'); msg.textContent = 'Добавили: ' + wish.join(', ') + '. Осталось вписать адрес.'; }
     else {
@@ -236,7 +263,7 @@ window.ArCart = (function () {
     }
   });
   cset.addEventListener('change', function (e) {
-    if (e.target.name !== 'country' || e.target.checked) return;
+    if (e.target.name !== 'country' || e.target.checked) return; /* сняли галочку на чипе — убираем страну */
     wish = wish.filter(function (n) { return n !== e.target.value; }); saveWish(); drawWish();
   });
   function bump() { box.classList.remove('is-bump'); void box.offsetWidth; box.classList.add('is-bump'); }

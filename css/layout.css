@@ -249,6 +249,21 @@ body.cart-open .to-top { display: none; }
 .news__topics input:checked + span { background: var(--black); color: var(--bg); }
 .news__topics input:checked + span::before { content: "✓"; }
 .news__topics input:focus-visible + span { outline: 3px solid var(--gold); outline-offset: 2px; }
+/* Подписка на гайды по странам: «Добавить ещё» раскрывает список с галочками */
+.news__countries .wish-chips { display: contents; }
+.wish-add { flex: 1 1 100%; }
+.wish-add__btn { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 4px; background: none; border: 0; font: 700 14px/1 var(--font-head); color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+.wish-add__btn::before { content: "+"; font-weight: 800; text-decoration: none; }
+.wish-add__btn i { display: inline-block; font-style: normal; font-size: 11px; transition: transform .2s; }
+.wish-add__btn[aria-expanded="true"] i { transform: rotate(180deg); }
+.wish-list { margin-top: 8px; max-height: 260px; overflow-y: auto; overscroll-behavior: contain; padding: 6px; background: #fff; border: 2px solid var(--black); border-radius: 14px; display: grid; grid-template-columns: 1fr; }
+.wish-list[hidden] { display: none; }
+@media (min-width: 520px) { .wish-list { grid-template-columns: 1fr 1fr; } }
+.news__topics .wish-opt { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 4px 10px; border-radius: 8px; }
+.news__topics .wish-opt:hover { background: rgba(200, 11, 131, .08); }
+.news__topics .wish-opt input { position: static; opacity: 1; pointer-events: auto; flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+.news__topics .wish-opt b { font: 500 15px/1.25 var(--font-body, inherit); }
+
 
 .news__row { display: flex; gap: 8px; margin-top: 16px; padding: 5px; background: #fff; border: 2px solid var(--black); border-radius: 99px; }
 .news__row input { flex: 1; min-width: 0; min-height: 46px; padding: 0 16px; border: 0; background: transparent; font: 500 16px var(--font-text); color: var(--black); outline: none; }
