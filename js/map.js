@@ -24,7 +24,7 @@
     { id: 'fashion',  name: 'Неделя моды',            c: '#FF9ED2', ids: ['566','710','686','288','404','231'] },
     { id: 'music',    name: 'Музыкальный фестиваль',  c: '#F4F1EA', ids: ['504','834','454','686','710','566','288','404','508'] }
   ];
-  var MULTI = '#FF1F8F';
+  var MULTI = '#C80B83';
   var selected = [];
   function themesOf(id) { return THEMES.filter(function (t) { return t.ids.indexOf(id) > -1; }); }
 
@@ -66,9 +66,15 @@
   var FLIGHTS_UPD = 'декабрь 2026';
 
   var SOON = {
-    text: 'Материалы об этой стране готовятся. Подпишись, чтобы узнать первыми.',
-    link: '#news', cta: 'Подписаться на обновления'
+    text: 'Гайда по этой стране пока нет. Нажми кнопку — страна добавится в подписку, и мы напишем, когда гайд выйдет. Можно отметить несколько стран.',
+    link: '#news', cta: 'Хочу гайд'
   };
+  /* Страны без гайда → в список подписки (его показывает блок рассылки, js/main.js) */
+  linkEl.addEventListener('click', function () {
+    var w = linkEl.dataset.wish; if (!w) return;
+    document.dispatchEvent(new CustomEvent('ar:wish', { detail: { name: w } }));
+    linkEl.textContent = '✓ ' + w + ' — в подписке';
+  });
 
   var chips = document.getElementById('mapChips');
   var countEl = document.getElementById('mapCount');
@@ -125,8 +131,13 @@
     listBox().hidden = true;
     textEl.textContent = info.text;
     linkEl.hidden = false;
-    linkEl.textContent = info.cta;
     linkEl.setAttribute('href', info.link);
+    if (INFO[id]) { delete linkEl.dataset.wish; linkEl.textContent = info.cta; }
+    else {
+      linkEl.dataset.wish = name;
+      var inList = (window.arWishList ? window.arWishList() : []).indexOf(name) > -1;
+      linkEl.textContent = inList ? '✓ ' + name + ' — в подписке' : 'Хочу гайд: ' + name;
+    }
     var box = document.getElementById('mapThemes');
     if (!box) { box = document.createElement('div'); box.id = 'mapThemes'; box.className = 'map-themes'; nameEl.parentNode.insertBefore(box, textEl); }
     box.innerHTML = th.length ? '<b class="map-themes__lbl">Чем известна:</b>' : '';

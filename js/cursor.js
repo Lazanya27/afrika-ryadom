@@ -17,7 +17,7 @@
   function cursorFor(deg) {
     if (cache[deg]) return cache[deg];
     var svg = "<svg xmlns='http://www.w3.org/2000/svg' width='" + SIZE + "' height='" + SIZE + "' viewBox='0 0 24 24'>" +
-      "<g transform='rotate(" + deg + " 12 12)'><path d='" + PLANE + "' fill='#FF1F8F' stroke='#100D0B' stroke-width='1.1' stroke-linejoin='round'/></g></svg>";
+      "<g transform='rotate(" + deg + " 12 12)'><path d='" + PLANE + "' fill='#C80B83' stroke='#100D0B' stroke-width='1.1' stroke-linejoin='round'/></g></svg>";
     /* где окажется нос после поворота — туда ставим точку клика */
     var r = deg * Math.PI / 180, nx = -0.5, ny = -10;
     var hx = Math.round((12 + nx * Math.cos(r) - ny * Math.sin(r)) * SIZE / 24);

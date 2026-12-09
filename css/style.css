@@ -39,7 +39,7 @@ h2 { font-size: clamp(30px, 3.6vw, 52px); line-height: 1.06; }
 .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--black); }
 .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .btn--gold   { background: var(--hero-gold); color: var(--black); }
-.btn--accent { background: var(--accent); color: var(--black); }
+.btn--accent { background: var(--accent); color:#FFF8E7; }
 
 /* ---------- Блок 1: первый экран ---------- */
 .hero { padding-top: clamp(48px, 8vw, 110px); padding-bottom: clamp(56px, 8vw, 110px); text-align: center; }
@@ -60,7 +60,7 @@ h2 { font-size: clamp(30px, 3.6vw, 52px); line-height: 1.06; }
 }
 .subscribe__row input::placeholder { color: #9a8b80; }
 .subscribe__row input:hover { border-color: var(--taupe); }
-.subscribe__row input:focus, .subscribe__row input:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(255, 31, 143, .18); }
+.subscribe__row input:focus, .subscribe__row input:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(200, 11, 131, .18); }
 .subscribe__row .btn { min-height: 54px; }
 /* Юридическая строка: под шириной формы, без висячих слов и разрывов ссылок */
 .subscribe__legal { margin-top: 12px; max-width: 100%; font-size: 12px; line-height: 1.5; color: #8a7d7d; text-wrap: pretty; hyphens: none; }
@@ -82,8 +82,8 @@ h2 { font-size: clamp(30px, 3.6vw, 52px); line-height: 1.06; }
 /* ---------- Курсоры на первом экране (только там, где есть мышь) ---------- */
 .collage-hit { fill: transparent; pointer-events: fill; }
 @media (hover: hover) and (pointer: fine) {
-  .hero { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24'%3E%3Cg transform='rotate%28-45 12 12%29'%3E%3Cpath d='M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z' fill='%23FF1F8F' stroke='%23100D0B' stroke-width='1.1' stroke-linejoin='round'/%3E%3C/g%3E%3C/svg%3E") 6 7, auto; }                         /* самолётик */
-  .hero .collage-hit, .hero .collage-tile, .hero .collage-pop { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg stroke='%23100D0B' stroke-width='1.3' stroke-linejoin='round'%3E%3Ccircle cx='3.8' cy='16.5' r='2.8' fill='%23FF1F8F'/%3E%3Cpath d='M5.5 21.5V14.2q0-1.2 1.2-1.2H9.6l1.6-6.2h9.4l3.2 6.2h3.5q1.4 0 1.4 1.4v7.1h-2.3a3.6 3.6 0 0 0-7.1 0h-6.4a3.6 3.6 0 0 0-7.1 0z' fill='%23FF1F8F'/%3E%3Cpath d='M12.4 8.4h3.4v4.6h-4.6zM17.6 8.4h2.4l2.4 4.6h-4.8z' fill='%23FFF8E7' stroke-width='.9'/%3E%3Ccircle cx='10.6' cy='22' r='3' fill='%23FF1F8F'/%3E%3Ccircle cx='23.2' cy='22' r='3' fill='%23FF1F8F'/%3E%3C/g%3E%3Ccircle cx='10.6' cy='22' r='1' fill='%23100D0B'/%3E%3Ccircle cx='23.2' cy='22' r='1' fill='%23100D0B'/%3E%3C/svg%3E") 16 16, crosshair; }  /* джип над Африкой */
+  .hero { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24'%3E%3Cg transform='rotate%28-45 12 12%29'%3E%3Cpath d='M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z' fill='%23C80B83' stroke='%23100D0B' stroke-width='1.1' stroke-linejoin='round'/%3E%3C/g%3E%3C/svg%3E") 6 7, auto; }                         /* самолётик */
+  .hero .collage-hit, .hero .collage-tile, .hero .collage-pop { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg stroke='%23100D0B' stroke-width='1.3' stroke-linejoin='round'%3E%3Ccircle cx='3.8' cy='16.5' r='2.8' fill='%23C80B83'/%3E%3Cpath d='M5.5 21.5V14.2q0-1.2 1.2-1.2H9.6l1.6-6.2h9.4l3.2 6.2h3.5q1.4 0 1.4 1.4v7.1h-2.3a3.6 3.6 0 0 0-7.1 0h-6.4a3.6 3.6 0 0 0-7.1 0z' fill='%23C80B83'/%3E%3Cpath d='M12.4 8.4h3.4v4.6h-4.6zM17.6 8.4h2.4l2.4 4.6h-4.8z' fill='%23FFF8E7' stroke-width='.9'/%3E%3Ccircle cx='10.6' cy='22' r='3' fill='%23C80B83'/%3E%3Ccircle cx='23.2' cy='22' r='3' fill='%23C80B83'/%3E%3C/g%3E%3Ccircle cx='10.6' cy='22' r='1' fill='%23100D0B'/%3E%3Ccircle cx='23.2' cy='22' r='1' fill='%23100D0B'/%3E%3C/svg%3E") 16 16, crosshair; }  /* джип над Африкой */
   .hero a, .hero button, .hero .btn { cursor: default; }           /* обычная стрелка на кнопках */
   .hero input { cursor: text; }
 }
@@ -229,7 +229,7 @@ h2 { font-size: clamp(30px, 3.6vw, 52px); line-height: 1.06; }
 .fb textarea, .fb input[type=text] { width: 100%; min-height: 52px; padding: 14px 18px; border: 1.5px solid var(--pebble); border-radius: 14px; background: #fff; font: 400 16px/1.5 var(--font-text); color: var(--black); transition: border-color .2s, box-shadow .2s; }
 .fb textarea { resize: vertical; min-height: 140px; }
 .fb textarea:hover, .fb input[type=text]:hover { border-color: var(--taupe); }
-.fb textarea:focus, .fb input[type=text]:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(255, 31, 143, .18); }
+.fb textarea:focus, .fb input[type=text]:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(200, 11, 131, .18); }
 .fb .is-bad { border-color: var(--accent); }
 .fb__consent { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.45; color: #6f6262; }
 .fb__consent input { flex: none; width: 18px; height: 18px; margin-top: 1px; accent-color: var(--accent); }
@@ -258,7 +258,7 @@ h2 { font-size: clamp(30px, 3.6vw, 52px); line-height: 1.06; }
 .sb__frame { display: grid; gap: 12px; align-content: start; }
 .sb__shot { position: relative; aspect-ratio: 16 / 10; border-radius: 12px; padding: 40px 16px 16px; display: flex; align-items: flex-end; background: linear-gradient(150deg, #3a2c24, #6b4a37 55%, #905D5D); border: 1px dashed rgba(244, 241, 234, .3); }
 .sb__frame:nth-child(3n+2) .sb__shot { background: linear-gradient(150deg, #2a2320, #8a6a3a 60%, #E2B977); }
-.sb__frame:nth-child(3n) .sb__shot { background: linear-gradient(150deg, #241d26, #6a2a4f 60%, #FF1F8F); }
+.sb__frame:nth-child(3n) .sb__shot { background: linear-gradient(150deg, #241d26, #6a2a4f 60%, #C80B83); }
 .sb__shot p { font-size: 13px; line-height: 1.4; color: rgba(244, 241, 234, .92); }
 .sb__num { position: absolute; top: 12px; left: 12px; padding: 4px 10px; border-radius: 99px; background: rgba(16, 13, 11, .7); font: 700 12px/1.2 var(--font-head); color: var(--gold); }
 .sb__text { font-size: 15px; line-height: 1.55; color: #E6E0D6; }

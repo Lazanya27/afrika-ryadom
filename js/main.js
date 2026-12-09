@@ -206,11 +206,45 @@ window.ArCart = (function () {
   function topics() {
     return [].slice.call(form.querySelectorAll('input[name=topic]:checked')).map(function (c) { return NAMES[c.value]; });
   }
+  /* Страны, по которым ждут гайд: приходят с карты (кнопка «Хочу гайд»), можно отметить несколько */
+  var WKEY = 'ar_wish';
+  var wish = []; try { wish = JSON.parse(localStorage.getItem(WKEY) || '[]'); } catch (err) {}
+  var cset = document.createElement('fieldset');
+  cset.className = 'news__topics news__countries'; cset.style.marginTop = '14px';
+  cset.innerHTML = '<legend>Напишем, когда выйдут гайды:</legend>';
+  var topicsSet = form.querySelector('.news__topics');
+  topicsSet.parentNode.insertBefore(cset, topicsSet.nextSibling);
+  function saveWish() { try { localStorage.setItem(WKEY, JSON.stringify(wish)); } catch (err) {} }
+  function drawWish() {
+    [].slice.call(cset.querySelectorAll('label')).forEach(function (l) { l.remove(); });
+    wish.forEach(function (n) {
+      var l = document.createElement('label'), i = document.createElement('input'), sp = document.createElement('span');
+      i.type = 'checkbox'; i.name = 'country'; i.value = n; i.checked = true; sp.textContent = n;
+      l.appendChild(i); l.appendChild(sp); cset.appendChild(l);
+    });
+    cset.hidden = !wish.length;
+  }
+  function countries() { return [].slice.call(form.querySelectorAll('input[name=country]:checked')).map(function (c) { return c.value; }); }
+  window.arWishList = function () { return wish.slice(); };
+  drawWish();
+  document.addEventListener('ar:wish', function (e) {
+    var n = e.detail && e.detail.name; if (!n) return;
+    if (wish.indexOf(n) < 0) { wish.push(n); saveWish(); drawWish(); }
+    if (!form.hidden) { bump(); msg.classList.remove('is-ok'); msg.textContent = 'Добавили: ' + wish.join(', ') + '. Осталось вписать адрес.'; }
+    else {
+      try { var sv = JSON.parse(localStorage.getItem(KEY) || 'null'); if (sv) { sv.countries = wish.slice(); localStorage.setItem(KEY, JSON.stringify(sv)); showDone(sv.topics, sv.email, sv.countries); } } catch (err) {}
+    }
+  });
+  cset.addEventListener('change', function (e) {
+    if (e.target.name !== 'country' || e.target.checked) return;
+    wish = wish.filter(function (n) { return n !== e.target.value; }); saveWish(); drawWish();
+  });
   function bump() { box.classList.remove('is-bump'); void box.offsetWidth; box.classList.add('is-bump'); }
-  function showDone(list, email) {
+  function showDone(list, email, cs) {
     form.hidden = true; done.hidden = false;
     doneText.textContent = 'Будем писать ' + (list && list.length ? 'про ' + list.join(', ') : 'обо всём понемногу') +
-      (email ? ' на ' + email : '') + '. Первое письмо прилетит, как только выйдет новый гайд.';
+      (email ? ' на ' + email : '') + '.' + (cs && cs.length ? ' Отдельно сообщим о гайдах: ' + cs.join(', ') + '.' : '') +
+      ' Первое письмо прилетит, как только выйдет новый гайд.';
   }
 
   input.addEventListener('focus', function () { box.classList.add('is-open'); });
@@ -234,22 +268,22 @@ window.ArCart = (function () {
       msg.classList.remove('is-ok'); msg.textContent = 'Кажется, в адресе опечатка — проверь, пожалуйста.';
       input.focus(); return;
     }
-    var email = input.value.trim(), t = topics();
+    var email = input.value.trim(), t = topics(), cs = countries();
     box.classList.remove('is-open', 'is-error'); box.classList.add('is-sent');
-    try { localStorage.setItem(KEY, JSON.stringify({ email: email, topics: t })); } catch (err) {}
-    setTimeout(function () { showDone(t, email); }, 700);
+    try { localStorage.setItem(KEY, JSON.stringify({ email: email, topics: t, countries: cs })); } catch (err) {}
+    setTimeout(function () { showDone(t, email, cs); }, 700);
     /* Чтобы письма реально приходили, подключите сервис рассылок (например, Formspree или Unisender) — здесь отправьте email и темы */
   });
   document.getElementById('newsAgain').addEventListener('click', function () {
     try { localStorage.removeItem(KEY); } catch (err) {}
     box.classList.remove('is-sent'); done.hidden = true; form.hidden = false;
-    form.reset(); msg.classList.remove('is-ok'); msg.textContent = 'Впиши адрес друга — пришлём и ему.'; input.focus();
+    form.reset(); drawWish(); msg.classList.remove('is-ok'); msg.textContent = 'Впиши адрес друга — пришлём и ему.'; input.focus();
   });
 
   /* если уже подписались на другой странице — сразу показываем «спасибо» */
   try {
     var saved = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if (saved && saved.email) { box.classList.add('is-sent'); showDone(saved.topics, saved.email); }
+    if (saved && saved.email) { box.classList.add('is-sent'); showDone(saved.topics, saved.email, saved.countries); }
   } catch (err) {}
 })();
 
