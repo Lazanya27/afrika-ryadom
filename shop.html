@@ -305,6 +305,12 @@ button,input{font:inherit;color:inherit}
 .cpick__none{padding:12px;font-size:14px;color:var(--g-taupe)}
 .cpick__soon{margin-top:10px;padding:14px 16px;border-radius:14px;border:1.5px dashed currentColor;font-size:15px;line-height:1.45}
 .cpick__soon[hidden]{display:none}
+/* Крестик «Стереть»: появляется, когда в поле есть текст, вместо лупы */
+.cpick__clear{position:absolute;right:4px;top:3px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer}
+.cpick__clear[hidden]{display:none}
+.cpick__clear svg{width:20px;height:20px}
+.cpick__clear:hover,.cpick__clear:focus-visible{color:var(--g-fuchsia);outline:none}
+.cpick.has-text .cpick__ico{display:none}
 .cpick__soon button{margin-top:10px}
 .cpick__pop{margin:4px 0 10px;font:600 13px/1.3 var(--g-display);opacity:.7}
   </style>
@@ -384,28 +390,6 @@ button,input{font:inherit;color:inherit}
       </div>
     </div>
   </div>
-
-  <!-- ===== БЕСПЛАТНЫЙ ГАЙД ЗА ПОДПИСКУ ===== -->
-  <section class="gift" id="gift" data-sec="guides">
-    <div class="wrap">
-      <div class="gift__card reveal">
-        <div class="gift__badge" aria-hidden="true"><span>0 ₽</span></div>
-        <div class="gift__text">
-          <span class="kicker">Подарок за подписку</span>
-          <h2>Первый гайд&nbsp;— бесплатно</h2>
-          <p class="gift__sub">«С чего начать знакомство с Африкой: как выбрать, куда поехать»</p>
-          <p class="gift__lead">Гайд придёт на почту сразу, дальше&nbsp;— одно письмо в месяц с новыми маршрутами и историями. Без спама, отписаться можно в один клик.</p>
-        </div>
-        <form class="gift__form" id="giftForm" novalidate>
-          <label class="sr" for="giftEmail">Электронная почта</label>
-          <input id="giftEmail" type="email" placeholder="твоя@почта.ru" autocomplete="email" required>
-          <button type="submit">Получить гайд</button>
-          <p class="gift__msg" id="giftMsg" aria-live="polite"></p>
-          <p class="gift__legal">Нажимая «Получить гайд», ты соглашаешься с&nbsp;<a href="privacy.html">политикой конфиденциальности</a> и&nbsp;даёшь <a href="consent.html">согласие на&nbsp;рассылку</a>.</p>
-        </form>
-      </div>
-    </div>
-  </section>
 
   <!-- ===== HOW IT WORKS ===== -->
   <section class="section" style="padding-top:24px" data-sec="guides">
@@ -1041,6 +1025,7 @@ function cpickInit(chipsWrap, radioPrefix){
   const uid='cp-'+radioPrefix;
   box.innerHTML=`<input class="cpick__in" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="${uid}" aria-label="Найти страну" placeholder="Начни вводить страну" autocomplete="off">
     <svg class="cpick__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+    <button class="cpick__clear" type="button" aria-label="Стереть страну" title="Стереть" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     <ul class="cpick__list" id="${uid}" role="listbox" hidden></ul>
     <div class="cpick__soon" hidden></div>`;
   chipsWrap.parentNode.insertBefore(box, chipsWrap);
@@ -1048,6 +1033,10 @@ function cpickInit(chipsWrap, radioPrefix){
   chipsWrap.parentNode.insertBefore(pop, chipsWrap);
   const inp=box.querySelector('input'), list=box.querySelector('ul'), soon=box.querySelector('.cpick__soon');
   let opts=[], act=-1;
+  const clr=box.querySelector('.cpick__clear');
+  /* крестик виден, только когда в поле что-то написано */
+  const syncClear=()=>{ const on=!!inp.value; clr.hidden=!on; box.classList.toggle('has-text',on); };
+  clr.addEventListener('click',()=>{ inp.value=''; soon.hidden=true; syncClear(); inp.focus(); render(); });
   const hl=(name,q)=>{ if(!q) return name; const i=norm(name).indexOf(q); return i<0?name:name.slice(0,i)+'<mark>'+name.slice(i,i+q.length)+'</mark>'+name.slice(i+q.length); };
   function items(qRaw){
     let q=norm(qRaw), res=ALL;
@@ -1074,7 +1063,7 @@ function cpickInit(chipsWrap, radioPrefix){
   }
   function close(){ list.hidden=true; inp.setAttribute('aria-expanded','false'); inp.removeAttribute('aria-activedescendant'); }
   function pick(i){
-    const d=opts[i]; if(!d) return; close();
+    const d=opts[i]; if(!d) return; close(); setTimeout(syncClear);
     if(d.id){
       soon.hidden=true; inp.value=COUNTRIES.find(x=>x.id===d.id).name;
       const r=document.getElementById(radioPrefix+d.id); if(r && !r.checked) r.click();
@@ -1094,8 +1083,9 @@ function cpickInit(chipsWrap, radioPrefix){
     list.querySelectorAll('.cpick__opt').forEach(o=>o.setAttribute('aria-selected', +o.dataset.i===act?'true':'false'));
     const el=document.getElementById(uid+'-'+act); if(el){ el.scrollIntoView({block:'nearest'}); inp.setAttribute('aria-activedescendant',el.id); }
   }
-  inp.addEventListener('focus',render);
-  inp.addEventListener('input',()=>{ soon.hidden=true; render(); });
+  inp.addEventListener('focus',()=>{ syncClear(); render(); });
+  setTimeout(syncClear);
+  inp.addEventListener('input',()=>{ soon.hidden=true; syncClear(); render(); });
   inp.addEventListener('keydown',e=>{
     if(e.key==='ArrowDown'){e.preventDefault(); if(list.hidden) render(); move(1);}
     else if(e.key==='ArrowUp'){e.preventDefault(); move(-1);}
@@ -1106,7 +1096,7 @@ function cpickInit(chipsWrap, radioPrefix){
   list.addEventListener('click',e=>{ const o=e.target.closest('.cpick__opt'); if(o) pick(+o.dataset.i); });
   document.addEventListener('click',e=>{ if(!box.contains(e.target)) close(); });
   /* выбор чипом — показываем страну и в поле */
-  chipsWrap.addEventListener('change',e=>{ const c=COUNTRIES.find(x=>x.id===e.target.value); if(c){ inp.value=c.name; soon.hidden=true; } });
+  chipsWrap.addEventListener('change',e=>{ const c=COUNTRIES.find(x=>x.id===e.target.value); if(c){ inp.value=c.name; soon.hidden=true; syncClear(); } });
 }
 cpickInit(document.getElementById('countries'),'c-');
 cpickInit(document.getElementById('readyCountries'),'rc-');
@@ -1198,22 +1188,6 @@ document.getElementById('cards').addEventListener('click', e=>{
 });
 function syncCardButtons(){}
 renderCards();
-
-/* ================= ПОДАРОК ЗА ПОДПИСКУ ================= */
-(function(){
-  const form=document.getElementById('giftForm'), input=document.getElementById('giftEmail'), msg=document.getElementById('giftMsg'), box=document.getElementById('gift');
-  const show=email=>{ box.classList.add('done'); msg.className='gift__msg ok'; msg.textContent='Готово! Гайд «С чего начать знакомство с Африкой» уже летит на '+email+'.'; };
-  try{ const s=JSON.parse(localStorage.getItem('ar_news')||'null'); if(s&&s.email) show(s.email); }catch(e){}
-  form.addEventListener('submit',e=>{
-    e.preventDefault();
-    const v=input.value.trim();
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){ msg.className='gift__msg err'; msg.textContent='Кажется, в адресе опечатка — проверь, пожалуйста.'; input.focus(); return; }
-    try{ localStorage.setItem('ar_news', JSON.stringify({email:v, topics:['путешествия']})); }catch(e){}
-    show(v);
-    /* Чтобы гайд реально приходил, подключите сервис рассылок и отправьте адрес здесь */
-  });
-})();
-
 
 /* ================= СТАРТ ================= */
 window.addEventListener('storage', e=>{ if(e.key===CART_KEY){ renderCount(true); renderCart(); renderSummary(); } });
