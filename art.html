@@ -18,6 +18,14 @@
   <link rel="stylesheet" href="css/style.css?v=202612082300">
   <script>document.documentElement.classList.add('js')</script>
   <style>
+  /* Разделы «Традиции», «Современность»…: отступы вдвое меньше, заголовок раздела сразу под шапкой */
+  .art-sec { padding-top: clamp(24px, 3.5vw, 48px); padding-bottom: clamp(24px, 3.5vw, 48px); scroll-margin-top: 64px; }
+  /* Спецпроект: маска и микрофон рядом, как в лонгриде */
+  .art-feature__media { position: relative; width: 100%; max-width: 360px; justify-self: center; }
+  .art-feature__media .art-feature__img { display: block; max-width: none; }
+  .art-feature__mic { position: absolute; left: 44%; top: 56%; width: 62%; height: auto; pointer-events: none; transform: rotate(-6deg); }
+  @media (min-width: 860px) { .art-feature__mic { left: 40%; top: 66%; width: 31%; } }
+  @media (max-width: 859px) { .art-feature__media { max-width: 260px; order: -1; } }
   /* «Куда сходить»: карточка события (стили только этой страницы) */
   .ev { margin-top: clamp(24px, 3vw, 40px); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(16px, 3vw, 36px); align-items: start; background: var(--bg); border: 1px solid rgba(185, 169, 154, .55); border-radius: 18px; padding: clamp(20px, 3vw, 36px); max-width: 880px; }
   .ev__date { min-width: 120px; padding: 16px 18px; border-radius: 14px; background: var(--black); color: var(--bg); text-align: center; }
@@ -41,6 +49,26 @@
   .ev__empty { margin-top: 24px; padding: 18px 20px; border-radius: 14px; border: 1.5px dashed var(--pebble); font-size: 15px; }
   .ev__empty a { color: var(--black); }
   .ev__empty[hidden] { display: none; }
+  /* Компактная карточка события: название и одна строка, остальное по кнопке «Подробнее» */
+  .ev__lead { margin-top: 8px; max-width: 60ch; color: var(--black); }
+  .ev__toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 18px; border-radius: 99px; border: 2px solid var(--black); background: transparent; color: var(--black); font: 700 15px/1.2 var(--font-head); cursor: pointer; }
+  .ev__toggle i { font-style: normal; transition: transform .2s; }
+  .ev__toggle[aria-expanded="true"] i { transform: rotate(180deg); }
+  .ev__toggle:hover { border-color: var(--accent); color: var(--accent); }
+  .ev__details { margin-top: 4px; }
+  .ev__details[hidden] { display: none; }
+  .ev__details .ev__more { margin-top: 14px; }
+  .ev { padding-block: clamp(16px, 2vw, 24px); }
+  .ev__cal-s { display: none; }
+  @media (max-width: 600px) {
+    .ev__date { display: inline-flex; align-items: baseline; gap: 8px; min-width: 0; padding: 8px 14px; border-radius: 99px; }
+    .ev__date b { font-size: 16px; }
+    .ev__date span { margin-top: 0; font-size: 12px; }
+    .ev { gap: 12px; }
+    .ev .ev__toggle, .ev .ev__cal { min-height: 42px; padding: 8px 12px; font-size: 14px; gap: 6px; }
+    .ev .ev__actions { gap: 10px 8px; }
+    .ev__cal-l { display: none; } .ev__cal-s { display: inline; }
+  }
   /* Кнопка «Напомнить в календаре» */
   .ev__actions { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
   .ev__actions .ev__more { margin-top: 0; }
@@ -70,7 +98,14 @@
       <a class="logo" href="index.html"><img class="logo__img" src="img/logo.webp" alt="" width="50" height="32"><b class="logo__text">Африка <span>рядом</span></b></a>
 
       <nav class="nav" id="nav" aria-label="Разделы сайта">
-        <a href="index.html#map">Путешествия</a>
+        <div class="nav__drop" data-section="travel">
+          <a class="nav__drop-link" href="shop.html#builder">Путешествия</a><button class="nav__drop-btn" type="button" aria-expanded="false" aria-label="Открыть разделы «Путешествий»">▾</button>
+          <div class="nav__drop-list">
+            <a href="shop.html#builder">Собрать гайд</a>
+            <a href="shop.html#ready">Чек-листы</a>
+            <a href="index.html#map">Карта по темам</a>
+          </div>
+        </div>
         <div class="nav__drop is-current" data-section="art">
           <a class="nav__drop-link" href="art.html">Искусство и культура</a><button class="nav__drop-btn" type="button" aria-expanded="false" aria-label="Открыть разделы «Искусства и культуры»">▾</button>
           <div class="nav__drop-list">
@@ -83,8 +118,6 @@
         <div class="nav__drop" data-section="shop">
           <a class="nav__drop-link" href="shop.html">Магазин</a><button class="nav__drop-btn" type="button" aria-expanded="false" aria-label="Открыть разделы магазина">▾</button>
           <div class="nav__drop-list">
-            <a href="shop.html#builder">Гайды</a>
-            <a href="shop.html#ready">Чек-листы</a>
             <a href="shop.html#art">Арт-объекты</a>
             <a href="shop.html#books">Книги</a>
           </div>
@@ -132,7 +165,10 @@
             <p>Артефакт за&nbsp;$100&nbsp;000 или сувенир за&nbsp;$100? Лонгрид о&nbsp;том, как понимать непонятное искусство, — или судебно-медицинская экспертиза против древности.</p>
             <span class="art-feature__go">Читать спецпроект <i aria-hidden="true">→</i></span>
           </div>
-          <img class="art-feature__img" src="img/mask-punu.jpg" alt="Белая маска пуну из Габона" width="770" height="813" loading="lazy">
+          <div class="art-feature__media">
+            <img class="art-feature__img" src="img/mask-punu.jpg" alt="Белая маска пуну из Габона" width="770" height="813" loading="lazy">
+            <img class="art-feature__mic" src="img/mic.webp" alt="" width="596" height="458" loading="lazy" aria-hidden="true">
+          </div>
         </a>
       </div>
     </section>
@@ -209,14 +245,10 @@
           <div class="ev__body">
             <p class="ev__tag">Выставка · Москва</p>
             <h3 class="ev__title">«Его Светлость Наив»</h3>
-            <p class="ev__text">Сергей Ястржембский впервые показывает свою коллекцию, которую собирал больше двадцати лет: около 120 картин наивного искусства, а&nbsp;ещё скульптура и&nbsp;предметы искусства Африки и&nbsp;Полинезии.</p>
-            <ul class="ev__meta">
-              <li><b>Где:</b> Sistema Gallery, Бобров пер., 4, стр.&nbsp;4</li>
-              <li><b>Метро:</b> «Чистые пруды», «Тургеневская», «Сретенский бульвар»&nbsp;— около 10&nbsp;минут пешком</li>
-            </ul>
+            <p class="ev__lead">Наивное искусство из коллекции Сергея Ястржембского</p>
             <div class="ev__actions">
-              <button class="ev__cal" type="button" aria-expanded="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>Напомнить в&nbsp;календаре</button>
-              <a class="ev__more" href="https://moskvichmag.ru/?p=535617" target="_blank" rel="noopener">Подробнее о&nbsp;выставке&nbsp;→</a>
+              <button class="ev__toggle" type="button" aria-expanded="false">Подробнее <i aria-hidden="true">▾</i></button>
+              <button class="ev__cal" type="button" aria-expanded="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg><span class="ev__cal-l">Напомнить в&nbsp;календаре</span><span class="ev__cal-s">В&nbsp;календарь</span></button>
             </div>
             <div class="ev__calbox" hidden>
               <p class="ev__calnote"></p>
@@ -224,6 +256,14 @@
                 <a class="ev__ics" href="#" download="vystavka.ics">iPhone, Mac, Outlook</a>
                 <a class="ev__gcal" href="#" target="_blank" rel="noopener">Google Календарь (Android)</a>
               </div>
+            </div>
+            <div class="ev__details" hidden>
+              <p class="ev__text">Сергей Ястржембский впервые показывает свою коллекцию, которую собирал больше двадцати лет: около 120 картин наивного искусства, а&nbsp;ещё скульптура и&nbsp;предметы искусства Африки и&nbsp;Полинезии.</p>
+              <ul class="ev__meta">
+              <li><b>Где:</b> Sistema Gallery, Бобров пер., 4, стр.&nbsp;4</li>
+              <li><b>Метро:</b> «Чистые пруды», «Тургеневская», «Сретенский бульвар»&nbsp;— около 10&nbsp;минут пешком</li>
+            </ul>
+              <a class="ev__more" href="https://moskvichmag.ru/?p=535617" target="_blank" rel="noopener">Подробнее о&nbsp;выставке&nbsp;→</a>
             </div>
           </div>
         </article>
@@ -232,14 +272,10 @@
           <div class="ev__body">
             <p class="ev__tag">Выставка · Москва · 12+</p>
             <h3 class="ev__title">«Африканское искусство: боги, предки, жизнь»</h3>
-            <p class="ev__text">Больше 800 предметов из&nbsp;Западной и&nbsp;Центральной Африки, которые художник Михаил Звягин собирал почти тридцать лет: бронза и&nbsp;терракота Бенина и&nbsp;Нигерии, маски кифвебе народов луба и&nbsp;сонге, конголезские фигуры с&nbsp;гвоздями. Теперь это коллекция музея.</p>
-            <ul class="ev__meta">
-              <li><b>Где:</b> музей «ЗИЛАРТ», бульвар Братьев Весниных, 3, 4-й&nbsp;этаж</li>
-              <li><b>Когда:</b> вт–вс с&nbsp;10:00 до&nbsp;22:00, понедельник&nbsp;— выходной</li>
-            </ul>
+            <p class="ev__lead">800+ предметов искусства Западной и&nbsp;Центральной Африки</p>
             <div class="ev__actions">
-              <button class="ev__cal" type="button" aria-expanded="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>Напомнить в&nbsp;календаре</button>
-              <a class="ev__more" href="https://zilartmuseum.ru/exhibitions/afrikanskoe-iskusstvo-predki-bogi-zhizn/" target="_blank" rel="noopener">Подробнее о&nbsp;выставке&nbsp;→</a>
+              <button class="ev__toggle" type="button" aria-expanded="false">Подробнее <i aria-hidden="true">▾</i></button>
+              <button class="ev__cal" type="button" aria-expanded="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg><span class="ev__cal-l">Напомнить в&nbsp;календаре</span><span class="ev__cal-s">В&nbsp;календарь</span></button>
             </div>
             <div class="ev__calbox" hidden>
               <p class="ev__calnote"></p>
@@ -247,6 +283,14 @@
                 <a class="ev__ics" href="#" download="vystavka.ics">iPhone, Mac, Outlook</a>
                 <a class="ev__gcal" href="#" target="_blank" rel="noopener">Google Календарь (Android)</a>
               </div>
+            </div>
+            <div class="ev__details" hidden>
+              <p class="ev__text">Больше 800 предметов из&nbsp;Западной и&nbsp;Центральной Африки, которые художник Михаил Звягин собирал почти тридцать лет: бронза и&nbsp;терракота Бенина и&nbsp;Нигерии, маски кифвебе народов луба и&nbsp;сонге, конголезские фигуры с&nbsp;гвоздями. Теперь это коллекция музея.</p>
+              <ul class="ev__meta">
+              <li><b>Где:</b> музей «ЗИЛАРТ», бульвар Братьев Весниных, 3, 4-й&nbsp;этаж</li>
+              <li><b>Когда:</b> вт–вс с&nbsp;10:00 до&nbsp;22:00, понедельник&nbsp;— выходной</li>
+            </ul>
+              <a class="ev__more" href="https://zilartmuseum.ru/exhibitions/afrikanskoe-iskusstvo-predki-bogi-zhizn/" target="_blank" rel="noopener">Подробнее о&nbsp;выставке&nbsp;→</a>
             </div>
           </div>
         </article>
@@ -309,10 +353,10 @@
         <p class="footer__claim">Проект о знакомстве с другими культурами через искусство и путешествия</p>
       </div>
       <nav class="footer__nav" aria-label="Меню в подвале">
-        <a href="index.html#map">Путешествия</a>
-        <a href="art.html">Искусство и культура</a>
+        <a href="shop.html#builder">Собрать гайд</a>
         <a href="shop.html#ready">Чек-листы</a>
-        <a href="shop.html#builder">Гайды</a>
+        <a href="index.html#map">Карта по темам</a>
+        <a href="art.html">Искусство и культура</a>
         <a href="shop.html#art">Арт-объекты и книги</a>
         <a href="about.html">О проекте</a>
         <a href="contacts.html">Контакты</a>
@@ -401,6 +445,15 @@
     });
     apply();
   })();
+  </script>
+  <script>
+  document.querySelectorAll('.ev__toggle').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var d = b.closest('.ev').querySelector('.ev__details'), open = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', open ? 'true' : 'false'); d.hidden = !open;
+      b.firstChild.textContent = open ? 'Свернуть ' : 'Подробнее ';
+    });
+  });
   </script>
   <script>
   /* «Напомнить в календаре»: событие на один день с напоминанием в 10:00.

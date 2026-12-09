@@ -487,7 +487,14 @@
       <a class="logo" href="index.html"><img class="logo__img" src="img/logo.webp" alt="" width="50" height="32"><b class="logo__text">Африка <span>рядом</span></b></a>
 
       <nav class="nav" id="nav" aria-label="Разделы сайта">
-        <a href="index.html#map">Путешествия</a>
+        <div class="nav__drop" data-section="travel">
+          <a class="nav__drop-link" href="shop.html#builder">Путешествия</a><button class="nav__drop-btn" type="button" aria-expanded="false" aria-label="Открыть разделы «Путешествий»">▾</button>
+          <div class="nav__drop-list">
+            <a href="shop.html#builder">Собрать гайд</a>
+            <a href="shop.html#ready">Чек-листы</a>
+            <a href="index.html#map">Карта по темам</a>
+          </div>
+        </div>
         <div class="nav__drop is-current" data-section="art">
           <a class="nav__drop-link" href="art.html">Искусство и культура</a><button class="nav__drop-btn" type="button" aria-expanded="false" aria-label="Открыть разделы «Искусства и культуры»">▾</button>
           <div class="nav__drop-list">
@@ -500,8 +507,6 @@
         <div class="nav__drop" data-section="shop">
           <a class="nav__drop-link" href="shop.html">Магазин</a><button class="nav__drop-btn" type="button" aria-expanded="false" aria-label="Открыть разделы магазина">▾</button>
           <div class="nav__drop-list">
-            <a href="shop.html#builder">Гайды</a>
-            <a href="shop.html#ready">Чек-листы</a>
             <a href="shop.html#art">Арт-объекты</a>
             <a href="shop.html#books">Книги</a>
           </div>
@@ -1002,10 +1007,10 @@
         <p class="footer__claim">Проект о знакомстве с другими культурами через искусство и путешествия</p>
       </div>
       <nav class="footer__nav" aria-label="Меню в подвале">
-        <a href="index.html#map">Путешествия</a>
-        <a href="art.html">Искусство и культура</a>
+        <a href="shop.html#builder">Собрать гайд</a>
         <a href="shop.html#ready">Чек-листы</a>
-        <a href="shop.html#builder">Гайды</a>
+        <a href="index.html#map">Карта по темам</a>
+        <a href="art.html">Искусство и культура</a>
         <a href="shop.html#art">Арт-объекты и книги</a>
         <a href="about.html">О проекте</a>
         <a href="contacts.html">Контакты</a>
