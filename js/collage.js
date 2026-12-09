@@ -53,17 +53,60 @@
       pops.appendChild(g); els[i].classList.add('lit');
       setTimeout(function () { g.remove(); els[i].classList.remove('lit'); delete busy[i]; }, 3000);
     }
+    /* мерцание плиток без пересчёта разметки: уже мерцающую пропускаем */
     function blink() {
       var e = els[Math.floor(Math.random() * els.length)];
-      e.classList.remove('dim'); void e.getBBox(); e.classList.add('dim');
+      if (e.classList.contains('dim')) return;
+      e.classList.add('dim');
       setTimeout(function () { e.classList.remove('dim'); }, 1600);
     }
+    /* анимация идёт, только пока карта видна на экране и вкладка открыта — телефон не греется и не тормозит прокрутку */
+    var seen = true;
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { seen = en[0].isIntersecting; }).observe(svg);
+    function live() { return seen && !document.hidden; }
 
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setInterval(function () { if (!document.hidden && pops.childElementCount < 7) pop(Math.floor(Math.random() * tiles.length)); }, 420);
-      setInterval(function () { if (!document.hidden) blink(); }, 70);
+      setInterval(function () { if (live() && pops.childElementCount < 7) pop(Math.floor(Math.random() * tiles.length)); }, 420);
+      setInterval(function () { if (live()) blink(); }, 140);
       for (var n = 0; n < 4; n++) setTimeout(function () { pop(Math.floor(Math.random() * tiles.length)); }, n * 300);
     }
+    /* Розовые точки в столицах: появляются по одной в случайном месте, пока предыдущая гаснет. Подписей нет. */
+    /* точка горит около 5 секунд; если навести курсор (или нажать пальцем) — рядом появляется название столицы, а точка ждёт, пока курсор не уйдёт */
+    var CAPS = [[3.06,36.75,'Алжир'],[13.23,-8.84,'Луанда'],[2.63,6.5,'Порто-Ново'],[25.91,-24.65,'Габороне'],[-1.52,12.37,'Уагадугу'],[29.92,-3.43,'Гитега'],[11.5,3.87,'Яунде'],[18.56,4.39,'Банги'],[15.04,12.13,'Нджамена'],[15.28,-4.27,'Браззавиль'],[15.31,-4.32,'Киншаса'],[-5.28,6.82,'Ямусукро'],[43.15,11.59,'Джибути'],[31.24,30.04,'Каир'],[8.78,3.75,'Малабо'],[38.93,15.32,'Асмэра'],[31.14,-26.31,'Мбабане'],[38.75,9.03,'Аддис-Абеба'],[9.45,0.39,'Либревиль'],[-16.58,13.45,'Банжул'],[-0.19,5.6,'Аккра'],[-13.68,9.51,'Конакри'],[-15.6,11.86,'Бисау'],[36.82,-1.29,'Найроби'],[27.48,-29.31,'Масеру'],[-10.8,6.3,'Монровия'],[13.19,32.89,'Триполи'],[47.52,-18.88,'Антананариву'],[33.79,-13.96,'Лилонгве'],[-8,12.64,'Бамако'],[-15.98,18.09,'Нуакшот'],[-6.84,34.02,'Рабат'],[32.57,-25.97,'Мапуту'],[17.08,-22.56,'Виндхук'],[2.11,13.51,'Ниамей'],[7.4,9.06,'Абуджа'],[30.06,-1.95,'Кигали'],[-17.45,14.69,'Дакар'],[-13.23,8.48,'Фритаун'],[45.32,2.05,'Могадишо'],[28.19,-25.75,'Претория'],[31.58,4.85,'Джуба'],[32.56,15.5,'Хартум'],[35.74,-6.17,'Додома'],[1.23,6.13,'Ломе'],[10.18,36.81,'Тунис'],[32.58,0.35,'Кампала'],[28.32,-15.39,'Лусака'],[31.05,-17.83,'Хараре']];
+    var dots = document.getElementById('collageDots'), recent = [];
+    function capital() {
+      if (!dots || !live()) return;
+      var k;
+      do { k = Math.floor(Math.random() * CAPS.length); } while (recent.indexOf(k) > -1);
+      recent.push(k); if (recent.length > 8) recent.shift();
+      var c = P(CAPS[k]), x = c[0].toFixed(1), y = c[1].toFixed(1), g = document.createElementNS(NS, 'g');
+      g.setAttribute('class', 'cap-dot');
+      g.innerHTML = '<circle class="cap-dot__ring" cx="' + x + '" cy="' + y + '" r="8"/>' +
+        '<circle class="cap-dot__core" cx="' + x + '" cy="' + y + '" r="8"/>' +
+        '<circle class="cap-dot__hit" cx="' + x + '" cy="' + y + '" r="24"/>' +
+        '<g class="cap-dot__lbl"><rect rx="10"/><text dominant-baseline="central"></text></g>';
+      var txt = g.querySelector('text'), rect = g.querySelector('rect');
+      txt.textContent = CAPS[k][2];
+      dots.appendChild(g);
+      /* подпись справа от точки, а у правого края материка — слева, чтобы не обрезалась */
+      var w = txt.getBBox().width;
+      txt.setAttribute('x', c[0] > 520 ? c[0] - 26 - w : c[0] + 26);
+      txt.setAttribute('y', c[1]);
+      var b = txt.getBBox();
+      rect.setAttribute('x', b.x - 12); rect.setAttribute('y', b.y - 7);
+      rect.setAttribute('width', b.width + 24); rect.setAttribute('height', b.height + 14);
+      var t;
+      function show() { clearTimeout(t); g.classList.add('is-on'); }
+      function hide() { g.classList.remove('is-on'); }
+      g.addEventListener('pointerenter', show);
+      g.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hide(); else t = setTimeout(hide, 2200); });
+      g.addEventListener('click', function () { show(); t = setTimeout(hide, 2200); });
+      g.querySelector('.cap-dot__core').addEventListener('animationend', function () { g.remove(); });
+    }
+    function nextCapital() { capital(); setTimeout(nextCapital, 3800 + Math.random() * 900); }
+
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) setTimeout(nextCapital, 600);
+
     svg.addEventListener('pointerover', function (e) {
       var i = e.target.getAttribute && e.target.getAttribute('data-i');
       if (i !== null && i !== undefined) pop(+i, 3);

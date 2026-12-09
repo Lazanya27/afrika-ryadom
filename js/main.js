@@ -221,6 +221,8 @@ window.ArCart = (function () {
   wish = wish.map(fixName).filter(function (n, i, a) { return a.indexOf(n) === i; });
   var topicsSet = form.querySelector('.news__topics');
   topicsSet.parentNode.insertBefore(cset, topicsSet.nextSibling);
+  /* в сообщении — не больше трёх стран, остальные — «и другие» */
+  function few(list) { return list.slice(0, 3).join(', ') + (list.length > 3 ? ' и другие' : ''); }
   function saveWish() { try { localStorage.setItem(WKEY, JSON.stringify(wish)); } catch (err) {} }
   function drawWish() {
     chipsBox.innerHTML = '';
@@ -257,12 +259,12 @@ window.ArCart = (function () {
     if (n === '__all') {
       wish = e.target.checked ? wish.concat(SOON.filter(function (x) { return wish.indexOf(x) < 0; })) : wish.filter(function (x) { return SOON.indexOf(x) < 0; });
       saveWish(); drawWish();
-      if (!form.hidden) { msg.classList.remove('is-ok'); msg.textContent = wish.length ? 'Ждём гайды по всем странам из списка.' : 'Страны не выбраны.'; }
+      if (!form.hidden) { msg.classList.remove('is-ok'); msg.textContent = wish.length ? 'Ждём материалы по всем странам из списка.' : 'Страны не выбраны.'; }
       return;
     }
     wish = e.target.checked ? (wish.indexOf(n) < 0 ? wish.concat(n) : wish) : wish.filter(function (x) { return x !== n; });
     saveWish(); drawWish();
-    if (!form.hidden && wish.length) { msg.classList.remove('is-ok'); msg.textContent = 'Ждём гайды: ' + wish.join(', ') + '.'; }
+    if (!form.hidden && wish.length) { msg.classList.remove('is-ok'); msg.textContent = 'Ждём материалы: ' + few(wish) + '.'; }
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !listBox.hidden) { toggleList(false); addBtn.focus(); } });
   document.addEventListener('click', function (e) { if (!listBox.hidden && !e.target.closest('.wish-add')) toggleList(false); });
@@ -272,7 +274,7 @@ window.ArCart = (function () {
   document.addEventListener('ar:wish', function (e) {
     var n = e.detail && e.detail.name; if (!n) return; n = fixName(n);
     if (wish.indexOf(n) < 0) { wish.push(n); saveWish(); drawWish(); }
-    if (!form.hidden) { bump(); msg.classList.remove('is-ok'); msg.textContent = 'Добавили: ' + wish.join(', ') + '. Осталось вписать адрес.'; }
+    if (!form.hidden) { bump(); msg.classList.remove('is-ok'); msg.textContent = 'Добавили: ' + few(wish) + '. Осталось вписать адрес.'; }
     else {
       try { var sv = JSON.parse(localStorage.getItem(KEY) || 'null'); if (sv) { sv.countries = wish.slice(); localStorage.setItem(KEY, JSON.stringify(sv)); showDone(sv.topics, sv.email, sv.countries); } } catch (err) {}
     }
@@ -442,8 +444,8 @@ window.ArCart = (function () {
   box.className = 'ck';
   box.setAttribute('role', 'region');
   box.setAttribute('aria-label', 'Уведомление о cookie');
-  box.innerHTML = '<p class="ck__text">Сайт использует cookie и хранит данные в браузере, чтобы работали корзина и подписка. ' +
-    'Оставаясь на сайте, ты соглашаешься с этим. Подробнее — в <a href="privacy.html#cookies">политике конфиденциальности</a>.</p>' +
+  box.innerHTML = '<p class="ck__text">Сайт использует cookie и хранит данные в браузере, чтобы работали корзина и подписка. ' +
+    'Оставаясь на сайте, ты соглашаешься с этим. Подробнее — в <a href="privacy.html#cookies">политике конфиденциальности</a>.</p>' +
     '<button type="button" class="ck__ok">Понятно</button>';
   document.body.appendChild(box);
   requestAnimationFrame(function () { requestAnimationFrame(function () { box.classList.add('is-on'); }); });

@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Африка рядом — сайт (прототип)</title>
+  <meta name="claude:search" content="Главная страница сайта о путешествиях, искусстве и культуре Африки. На первом экране — карта материка, собранная из маленьких картинок, с всплывающими плитками и розовыми точками столиц, дальше три карточки-раздела и интерактивная карта стран по темам. Лендинг, прототип туристическо-культурной платформы.">
   <meta name="description" content="Сайт о путешествиях и знакомстве с культурой и искусством африканских стран — без клише и колониальной оптики.">
   <meta property="og:title" content="Африка рядом">
   <meta property="og:description" content="Сайт о&nbsp;путешествиях и&nbsp;знакомстве с&nbsp;культурой и&nbsp;искусством. Об&nbsp;африканских странах без&nbsp;клише и&nbsp;колониальной оптики.">
@@ -80,6 +81,27 @@
   }
   .map-themes__lbl { flex-basis: 100%; margin-bottom: 2px; font: 600 13px/1.3 var(--font-head); color: var(--ochre); }
 
+  /* Розовые точки-столицы на коллаже: одна гаснет, следующая загорается (js/collage.js) */
+  /* Точка горит ~5 секунд. Навёл курсор или нажал пальцем — рядом название столицы, точка замирает */
+  #collageDots { pointer-events: none; }
+  .cap-dot circle { transform-box: fill-box; transform-origin: center; }
+  .cap-dot__core { fill: var(--accent, #C80B83); stroke: #FFF8E7; stroke-width: 3; animation: capCore 5s ease-in-out forwards; }
+  .cap-dot__ring { fill: none; stroke: var(--accent, #C80B83); stroke-width: 2.5; opacity: 0; animation: capRing 5s ease-out forwards; }
+  .cap-dot__hit { fill: transparent; pointer-events: all; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .cap-dot.is-on .cap-dot__core, .cap-dot.is-on .cap-dot__ring { animation-play-state: paused; }
+  .cap-dot__lbl { opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .cap-dot.is-on .cap-dot__lbl { opacity: 1; }
+  .cap-dot__lbl rect { fill: #100D0B; }
+  .cap-dot__lbl text { fill: #FFF8E7; font: 600 22px/1 var(--font-head, "Unbounded", sans-serif); }
+  @keyframes capCore { 0% { opacity: 0; transform: scale(.2); } 8% { opacity: 1; transform: scale(1.15); } 13% { transform: scale(1); } 82% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(.85); } }
+  @keyframes capRing { 0%, 5% { opacity: 0; transform: scale(1); } 10% { opacity: .9; } 40% { opacity: 0; transform: scale(2.6); } 100% { opacity: 0; } }
+  /* на телефоне карта мельче: точка крупнее, зона нажатия шире пальца, подпись читаемая */
+  @media (max-width: 600px) {
+    .cap-dot__core { r: 11px; stroke-width: 4; } .cap-dot__ring { r: 11px; stroke-width: 3.5; }
+    .cap-dot__hit { r: 46px; }
+    .cap-dot__lbl text { font-size: 34px; }
+  }
+
   .hero__cta { margin-top: clamp(24px, 3vw, 36px); }
   .hero__cta .btn { min-height: 56px; padding: 0 30px; font-size: 17px; }
   .hero__cta .btn i { font-style: normal; transition: transform .25s; }
@@ -139,9 +161,8 @@
 
       <nav class="nav" id="nav" aria-label="Разделы сайта">
         <div class="nav__drop" data-section="travel">
-          <a class="nav__drop-link" href="shop.html#builder">Путешествия</a><button class="nav__drop-btn" type="button" aria-expanded="false" aria-label="Открыть разделы «Путешествий»">▾</button>
+          <a class="nav__drop-link" href="shop.html#ready">Путешествия</a><button class="nav__drop-btn" type="button" aria-expanded="false" aria-label="Открыть разделы «Путешествий»">▾</button>
           <div class="nav__drop-list">
-            <a href="shop.html#builder">Собрать гайд</a>
             <a href="shop.html#ready">Чек-листы</a>
             <a href="index.html#map">Карта по темам</a>
           </div>
@@ -158,6 +179,7 @@
         <div class="nav__drop" data-section="shop">
           <a class="nav__drop-link" href="shop.html">Магазин</a><button class="nav__drop-btn" type="button" aria-expanded="false" aria-label="Открыть разделы магазина">▾</button>
           <div class="nav__drop-list">
+            <a href="shop.html#builder">Гайды</a>
             <a href="shop.html#art">Арт-объекты</a>
             <a href="shop.html#books">Книги</a>
           </div>
@@ -198,6 +220,7 @@
           <g clip-path="url(#africaClip)" id="collageTiles"></g>
           <use href="#africaShape" class="collage-outline"/>
           <g id="collagePops"></g>
+          <g id="collageDots"></g>
         </svg>
       </figure>
       </div>
@@ -362,12 +385,13 @@
   </footer>
 
   <!-- Библиотеки для карты (только на главной) -->
-  <script src="https://cdn.jsdelivr.net/npm/d3-array@3"></script>
-  <script src="https://cdn.jsdelivr.net/npm/d3-geo@3"></script>
-  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
-  <script src="js/main.js?v=202612092200"></script>
-  <script src="js/collage.js?v=202612082300"></script>
-  <script src="js/cursor.js?v=202612092230"></script>
-  <script src="js/map.js?v=202612092205"></script>
+  <!-- defer: страница показывается сразу, скрипты догружаются параллельно и выполняются по порядку -->
+  <script defer src="https://cdn.jsdelivr.net/npm/d3-array@3"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/d3-geo@3"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+  <script defer src="js/main.js?v=202612092340"></script>
+  <script defer src="js/collage.js?v=202612092340"></script>
+  <script defer src="js/cursor.js?v=202612092230"></script>
+  <script defer src="js/map.js?v=202612092205"></script>
 </body>
 </html>
