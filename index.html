@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Африка рядом — путешествия, культура и искусство Африки</title>
+  <title>Африка рядом — сайт (прототип)</title>
   <meta name="description" content="Сайт о путешествиях и знакомстве с культурой и искусством африканских стран — без клише и колониальной оптики.">
   <meta property="og:title" content="Африка рядом">
   <meta property="og:description" content="Сайт о&nbsp;путешествиях и&nbsp;знакомстве с&nbsp;культурой и&nbsp;искусством. Об&nbsp;африканских странах без&nbsp;клише и&nbsp;колониальной оптики.">
@@ -35,13 +35,13 @@
   @supports (font-size: 1cqi) { .hero h1.hero__manifest { font-size: clamp(24px, 9cqi, 56px); } }
   .hero h1.hero__manifest .ml { display: block; white-space: nowrap; color: var(--black); }
   .dot { display: inline-block; width: .34em; height: .34em; border-radius: 50%; background: var(--accent); margin-right: .32em; vertical-align: .14em; }
-  /* Точка в заголовке карточки: появляется, когда к ней «прилетает» точка с первого экрана */
+  /* Точка в заголовке карточки — статичная */
   .card__dot { width: .38em; height: .38em; vertical-align: .12em; }
-  .js .card__dot { transform: scale(0); }
-  .js .card__dot.is-in { transform: scale(1); transition: transform .35s cubic-bezier(.3,1.6,.5,1); }
-  .fly-dot { position: fixed; left: 0; top: 0; border-radius: 50%; background: var(--accent); pointer-events: none; z-index: 60; will-change: transform; }
   @media (min-width: 860px) { .hero h1.hero__manifest { margin-left: 0; } }
-  .hero__lead2 { margin: clamp(16px, 2vw, 24px) auto 0; max-width: 46ch; font: 400 clamp(17px, .6vw + 13px, 20px)/1.55 var(--font-text); color: var(--black); }
+  .hero__lead2 { margin: clamp(18px, 2.2vw, 28px) auto 0; max-width: 42ch; font: 400 clamp(19px, .8vw + 14px, 24px)/1.5 var(--font-text); color: var(--black); }
+  /* Заголовок выше: на телефоне меньше отступ сверху, на широком экране текст прижат к верху, а не по центру карты */
+  @media (max-width: 859px) { .hero { padding-top: clamp(20px, 5vw, 40px); } }
+  @media (min-width: 860px) { .hero__text { align-self: start; padding-top: clamp(8px, 2.4vw, 40px); } }
   .hero__key { display: inline-block; margin-top: clamp(18px, 2.4vw, 28px); padding: 10px 18px; border-radius: 99px; background: var(--black); color: var(--bg); font: 700 clamp(15px, .5vw + 12px, 18px)/1.3 var(--font-head); }
   .hero__key::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 10px; border-radius: 50%; background: var(--accent); vertical-align: 1px; }
   @media (min-width: 860px) { .hero__lead2 { margin-left: 0; } }
@@ -72,6 +72,10 @@
   .map-flight b { display: block; margin-bottom: 2px; font: 600 13px/1.3 var(--font-head); color: var(--pebble); }
   .map-flight.is-direct b { color: #2EC4B6; }
   .map-flight[hidden] { display: none; }
+  /* Курсор над картой: на чёрном фоне — самолётик (js/cursor.js), над самими странами — джип со светлой обводкой */
+  @media (hover: hover) and (pointer: fine) {
+    .map-sec #africa .country { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg stroke='%23FFF8E7' stroke-width='1.3' stroke-linejoin='round'%3E%3Ccircle cx='3.8' cy='16.5' r='2.8' fill='%23C80B83'/%3E%3Cpath d='M5.5 21.5V14.2q0-1.2 1.2-1.2H9.6l1.6-6.2h9.4l3.2 6.2h3.5q1.4 0 1.4 1.4v7.1h-2.3a3.6 3.6 0 0 0-7.1 0h-6.4a3.6 3.6 0 0 0-7.1 0z' fill='%23C80B83'/%3E%3Cpath d='M12.4 8.4h3.4v4.6h-4.6zM17.6 8.4h2.4l2.4 4.6h-4.8z' fill='%23FFF8E7' stroke-width='.9'/%3E%3Ccircle cx='10.6' cy='22' r='3' fill='%23C80B83'/%3E%3Ccircle cx='23.2' cy='22' r='3' fill='%23C80B83'/%3E%3C/g%3E%3Ccircle cx='10.6' cy='22' r='1' fill='%23100D0B'/%3E%3Ccircle cx='23.2' cy='22' r='1' fill='%23100D0B'/%3E%3C/svg%3E") 16 16, crosshair; }
+  }
   .map-themes__lbl { flex-basis: 100%; margin-bottom: 2px; font: 600 13px/1.3 var(--font-head); color: var(--ochre); }
 
   .hero__cta { margin-top: clamp(24px, 3vw, 36px); }
@@ -89,6 +93,11 @@
   /* Карточки-плашки: картинка, название, текст и кнопка внутри одной плашки */
   .start { padding-top: clamp(8px, 2vw, 24px); }
   .start .cards { margin-top: 0; align-items: stretch; }
+  /* «Развилка» — обращение над тремя карточками */
+  .fork { margin: 0 auto clamp(20px, 3vw, 36px); text-align: center; }
+  .fork__pre { margin: 0 0 8px; font: 500 clamp(16px, .5vw + 13px, 19px)/1.4 var(--font-text); color: var(--taupe); }
+  .fork__title { margin: 0 auto; max-width: 22ch; font: 800 clamp(26px, 2.6vw + 12px, 44px)/1.1 var(--font-head); letter-spacing: -.01em; text-transform: none; color: var(--black); }
+  @media (max-width: 859px) { .fork { max-width: 460px; margin-inline: auto; } }
   .start .card { background: #fff; border: 1px solid rgba(185, 169, 154, .45); border-radius: 18px; padding: clamp(18px, 2vw, 26px) clamp(16px, 2vw, 24px) clamp(20px, 2.4vw, 28px); transition: transform .25s, box-shadow .25s; }
   .start .card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -24px rgba(16, 13, 11, .45); }
   .card__title { margin-top: 18px; font: 800 clamp(20px, 1.6vw + 8px, 26px)/1.15 var(--font-head); color: var(--black); }
@@ -162,7 +171,6 @@
     <section class="hero">
       <div class="wide hero__grid">
       <div class="hero__text reveal">
-        <p class="hero__pre">То, что нельзя оцифровать.</p>
         <h1 class="hero__manifest"><span class="ml"><i class="dot" aria-hidden="true"></i>Живой разговор</span> <span class="ml"><i class="dot" aria-hidden="true"></i>Тактильный опыт</span> <span class="ml"><i class="dot" aria-hidden="true"></i>Личное присутствие</span></h1>
         <p class="hero__lead2">Мы исследуем другие культуры через непосредственное общение и&nbsp;аналоговые впечатления, которые делают мир шире, а&nbsp;жизнь&nbsp;— полнее.</p>
 
@@ -185,7 +193,10 @@
     <!-- ===== БЛОК 2. С чего начнём знакомство? ===== -->
     <section class="start" id="start">
       <div class="wide">
-        <h2 class="sr">С чего начнём знакомство?</h2> <!-- заголовок скрыт: его роль играет кнопка на первом экране -->
+        <div class="fork reveal">
+          <p class="fork__pre">Представь, что ты на&nbsp;развилке</p>
+          <h2 class="fork__title">Перед тобой три пути. Какой выберешь?</h2>
+        </div>
 
         <div class="cards">
           <article class="card reveal">
@@ -340,51 +351,12 @@
   </footer>
 
   <!-- Библиотеки для карты (только на главной) -->
-  <script>
-  /* Точки с первого экрана «отщепляются» и прилетают в заголовки трёх карточек.
-     Каждая карточка ловит свою точку, когда появляется на экране (на телефоне — по очереди). */
-  (function(){
-    var src = [].slice.call(document.querySelectorAll('.hero__manifest .dot'));
-    var dst = [].slice.call(document.querySelectorAll('.card__dot'));
-    if (!src.length || src.length !== dst.length) return;
-    var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (still || !('IntersectionObserver' in window) || !Element.prototype.animate) { dst.forEach(function(d){ d.classList.add('is-in'); }); return; }
-    function fly(i){
-      var a = src[i].getBoundingClientRect(), b = dst[i].getBoundingClientRect();
-      var s0 = a.width;
-      var bw = dst[i].offsetWidth / s0;                       /* настоящий размер точки в карточке */
-      var tx = b.left + b.width/2 - s0/2, ty = b.top + b.height/2 - s0/2;
-      if (!b.width) { var r = dst[i].parentNode.getBoundingClientRect(); tx = r.left; ty = r.top; }
-      var mx = (a.left + tx)/2 + (i-1)*40, my = Math.min(a.top, ty) - 80;
-      var el = document.createElement('i'); el.className = 'fly-dot';
-      el.style.width = el.style.height = s0 + 'px';
-      document.body.appendChild(el);
-      src[i].animate([{transform:'scale(1)'},{transform:'scale(1.35)'},{transform:'scale(1)'}], {duration:420, easing:'ease-out'});
-      var anim = el.animate([
-        { transform: 'translate('+a.left+'px,'+a.top+'px) scale(1)' },
-        { transform: 'translate('+mx+'px,'+my+'px) scale(.85)', offset: .45 },
-        { transform: 'translate('+tx+'px,'+ty+'px) scale('+bw+')' }
-      ], { duration: 950, easing: 'cubic-bezier(.45,0,.25,1)', fill: 'forwards' });
-      anim.onfinish = function(){ dst[i].classList.add('is-in'); el.remove(); };
-    }
-    var io = new IntersectionObserver(function(es){
-      es.forEach(function(e){
-        if (!e.isIntersecting) return;
-        var i = dst.indexOf(e.target.querySelector('.card__dot'));
-        io.unobserve(e.target);
-        /* ждём, пока карточка доедет (у неё своя анимация появления), и запускаем с небольшой очередью */
-        setTimeout(function(){ fly(i); }, 450 + i*160);
-      });
-    }, { threshold: .55 });
-    dst.forEach(function(d){ io.observe(d.closest('.card')); });
-  })();
-  </script>
   <script src="https://cdn.jsdelivr.net/npm/d3-array@3"></script>
   <script src="https://cdn.jsdelivr.net/npm/d3-geo@3"></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
   <script src="js/main.js?v=202612092200"></script>
   <script src="js/collage.js?v=202612082300"></script>
-  <script src="js/cursor.js?v=202612091800"></script>
+  <script src="js/cursor.js?v=202612092230"></script>
   <script src="js/map.js?v=202612092205"></script>
 </body>
 </html>

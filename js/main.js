@@ -394,3 +394,47 @@ window.ArCart = (function () {
   if (!('serviceWorker' in navigator) || location.protocol !== 'https:') return;
   window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
 })();
+
+/* Плашка о cookie: появляется внизу при первом заходе на любую страницу.
+   После «Понятно» запоминаем выбор в браузере (ключ ar_cookie_ok) и больше не показываем.
+   Стили лежат здесь же, поэтому плашка одинаково выглядит на всех страницах, включая лонгрид. */
+(function () {
+  var KEY = 'ar_cookie_ok';
+  try { if (localStorage.getItem(KEY)) return; } catch (e) {}
+
+  var css = '' +
+    '.ck{position:fixed;z-index:1000;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));' +
+      'max-width:520px;margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;' +
+      'padding:16px 18px;border-radius:18px;background:#100D0B;color:#FFF8E7;' +
+      'box-shadow:0 18px 40px -16px rgba(16,13,11,.55);' +
+      'font:400 15px/1.45 "Manrope",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;' +
+      'transform:translateY(calc(100% + 32px));opacity:0;transition:transform .45s cubic-bezier(.2,.9,.3,1),opacity .3s}' +
+    '.ck.is-on{transform:none;opacity:1}' +
+    '.ck__text{flex:1 1 240px;margin:0}' +
+    '.ck__text::before{content:"";display:inline-block;width:9px;height:9px;margin-right:8px;border-radius:50%;background:#C80B83;vertical-align:1px}' +
+    '.ck__text a{color:#FFF8E7;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#C80B83}' +
+    '.ck__text a:hover{color:#E2B977}' +
+    '.ck__ok{flex:none;min-height:44px;padding:0 22px;border:0;border-radius:99px;background:#C80B83;color:#FFF8E7;' +
+      'font:700 15px/1 "Unbounded","Manrope",system-ui,sans-serif;cursor:pointer;transition:background .2s,color .2s}' +
+    '.ck__ok:hover,.ck__ok:focus-visible{background:#FFF8E7;color:#100D0B;outline:none}' +
+    '@media (max-width:480px){.ck{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:14px 16px;font-size:14px}.ck__ok{width:100%}}' +
+    '@media (min-width:860px){.ck{left:24px;bottom:24px;right:auto}}' +
+    '@media (prefers-reduced-motion:reduce){.ck{transition:none}}';
+  var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+
+  var box = document.createElement('div');
+  box.className = 'ck';
+  box.setAttribute('role', 'region');
+  box.setAttribute('aria-label', 'Уведомление о cookie');
+  box.innerHTML = '<p class="ck__text">Сайт использует cookie и хранит данные в браузере, чтобы работали корзина и подписка. ' +
+    'Оставаясь на сайте, ты соглашаешься с этим. Подробнее — в <a href="privacy.html#cookies">политике конфиденциальности</a>.</p>' +
+    '<button type="button" class="ck__ok">Понятно</button>';
+  document.body.appendChild(box);
+  requestAnimationFrame(function () { requestAnimationFrame(function () { box.classList.add('is-on'); }); });
+
+  box.querySelector('.ck__ok').addEventListener('click', function () {
+    try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
+    box.classList.remove('is-on');
+    setTimeout(function () { box.remove(); }, 450);
+  });
+})();
