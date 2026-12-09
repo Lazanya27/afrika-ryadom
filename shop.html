@@ -205,6 +205,22 @@ button,input{font:inherit;color:inherit}
 .ckm__foot .gbtn{min-height:44px;padding:8px 18px;font-size:14px}
 .ckm__msg{flex-basis:100%;font-size:13px;color:#4a4443;min-height:1.2em}
 @media (max-width:480px){.ckm{padding:0;align-items:end}.ckm__box{max-height:92dvh;border-radius:18px 18px 0 0}.ckm__foot .gbtn{flex:1 1 100%}}
+/* Чек-лист: «Скопировать чек-лист» и «Распечатать» — на телефоне две кнопки в ряд под промптом */
+.ckm__s{display:none}
+.ckm__foot #ckmCopy{flex:1 1 100%}
+.ckm__foot .ckm__alt{flex:1 1 0;min-width:0;padding-inline:12px}
+@media (max-width:480px){.ckm__foot .ckm__alt{flex:1 1 0;min-width:0;padding:8px 6px;font-size:13px}.ckm__l{display:none}.ckm__s{display:inline}}
+/* Печать чек-листа: на бумагу идёт только он */
+#ckPrint{display:none}
+@media print{
+  body.ck-printing > *:not(#ckPrint){display:none !important}
+  body.ck-printing #ckPrint{display:block;color:#000;font:12pt/1.45 Arial,sans-serif}
+  #ckPrint h1{font-size:18pt;margin:0 0 2pt} #ckPrint .p-country{font-size:12pt;margin:0 0 10pt;color:#444}
+  #ckPrint .p-intro{margin:0 0 12pt} #ckPrint ul{list-style:none;padding:0;margin:0}
+  #ckPrint li{display:flex;gap:8pt;padding:5pt 0;border-bottom:1px solid #ddd;break-inside:avoid}
+  #ckPrint li b{flex:none;width:12pt;height:12pt;border:1.5px solid #000;border-radius:2pt;font-size:10pt;line-height:12pt;text-align:center}
+  #ckPrint .p-foot{margin-top:14pt;font-size:10pt;color:#444}
+}
 
 /* ---------- Cart drawer ---------- */
 .overlay{position:fixed;inset:0;background:rgba(19,18,17,.5);opacity:0;visibility:hidden;transition:.3s;z-index:90}
@@ -548,6 +564,9 @@ button,input{font:inherit;color:inherit}
     </div>
     <div class="ckm__foot">
       <button class="gbtn gbtn--accent" type="button" id="ckmCopy">Скопировать промпт для ИИ</button>
+      <button class="gbtn gbtn--ghost ckm__alt" type="button" id="ckmCopyList"><span class="ckm__l">Скопировать чек-лист</span><span class="ckm__s">Копировать</span></button>
+      <button class="gbtn gbtn--ghost ckm__alt" type="button" id="ckmPrint"><span class="ckm__l">Распечатать</span><span class="ckm__s">Печать</span></button>
+      <button class="gbtn gbtn--ghost ckm__alt" type="button" id="ckmShare">Поделиться</button>
       <p class="ckm__msg" id="ckmMsg" aria-live="polite"></p>
     </div>
   </div>
@@ -1043,6 +1062,36 @@ document.getElementById('ckmCopy').addEventListener('click', ()=>{
   const {t,cid}=ckOpen;
   copyText(ckPrompt(t,cid), ()=>ckMsg('Промпт скопирован — вставь его в ChatGPT, Claude, GigaChat или «Алису».'), ()=>ckMsg('Скопировать не вышло — попробуй ещё раз.'));
 });
+/* Скопировать сам чек-лист (с отметками [x]) */
+document.getElementById('ckmCopyList').addEventListener('click', ()=>{
+  const {t,cid}=ckOpen;
+  copyText(ckText(t,cid), ()=>ckMsg('Чек-лист скопирован — вставь его в заметки или отправь в мессенджер.'), ()=>ckMsg('Скопировать не вышло — попробуй ещё раз.'));
+});
+/* Распечатать: собираем чистую страницу только с чек-листом и открываем окно печати (там же можно сохранить в PDF) */
+document.getElementById('ckmPrint').addEventListener('click', ()=>{
+  const {t,cid}=ckOpen, r=READY.find(x=>x.id===t), c=COUNTRIES.find(x=>x.id===cid), done=ckDone(t,cid);
+  let box=document.getElementById('ckPrint');
+  if(!box){ box=document.createElement('div'); box.id='ckPrint'; document.body.appendChild(box); }
+  const esc=x=>String(x).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+  box.innerHTML=`<h1>${esc(r.title)}</h1><p class="p-country">${esc(c.name)} · чек-лист проекта «Африка рядом»</p>`+
+    `<p class="p-intro">${esc(CK[t].intro)}</p><ul>`+
+    ckItems(t,cid).map((x,i)=>`<li><b>${done.includes(i)?'✓':''}</b><span>${esc(x)}</span></li>`).join('')+
+    `</ul><p class="p-foot">Ещё чек-листы и гайды: lazanya27.github.io/afrika-ryadom</p>`;
+  document.body.classList.add('ck-printing');
+  const done2=()=>{ document.body.classList.remove('ck-printing'); window.removeEventListener('afterprint',done2); };
+  window.addEventListener('afterprint',done2);
+  window.print();
+});
+/* Поделиться: ссылка ведёт прямо на этот чек-лист для этой страны.
+   На телефоне откроется системное меню «Поделиться», на компьютере ссылка скопируется */
+function ckLink(t,cid){ return location.href.split('#')[0]+'#ck-'+t+'--'+cid; }
+document.getElementById('ckmShare').addEventListener('click', ()=>{
+  const {t,cid}=ckOpen, r=READY.find(x=>x.id===t), c=COUNTRIES.find(x=>x.id===cid), url=ckLink(t,cid);
+  const title=`${r.title} — ${c.name}`, text=`Чек-лист «${r.title}» для поездки: ${c.name}. Бесплатно на «Африка рядом»`;
+  const copyLink=()=>copyText(url, ()=>ckMsg('Ссылка на чек-лист скопирована — отправь её в мессенджер.'), ()=>ckMsg('Скопировать не вышло. Ссылка: '+url));
+  if(navigator.share){ navigator.share({title, text, url}).then(()=>ckMsg('Готово!'), err=>{ if(err && err.name!=='AbortError') copyLink(); }); }
+  else copyLink();
+});
 document.getElementById('cards').addEventListener('click', e=>{
   const b=e.target.closest('[data-read],[data-copy]'); if(!b) return;
   const c=COUNTRIES.find(x=>x.id===readyCountry); if(!c) return;
@@ -1078,6 +1127,14 @@ document.addEventListener('click', e=>{ const a=e.target.closest('[data-cart-lin
 function route(){
   const h = location.hash;
   if(h==='#cart'){ openCart(); return; }
+  /* ссылка «Поделиться» из чек-листа: #ck-<чек-лист>--<страна> */
+  if(h.indexOf('#ck-')===0){
+    const [t,cid]=h.slice(4).split('--');
+    if(READY.find(x=>x.id===t) && COUNTRIES.find(x=>x.id===cid)){
+      setReadyCountry(cid); document.getElementById('ready').scrollIntoView(); openCk(t);
+    }
+    return;
+  }
   if(h.indexOf('#guide-')===0){
     const r = document.getElementById('c-'+h.slice(7));
     if(r){ r.checked = true; renderSummary(); setReadyCountry(h.slice(7)); document.getElementById('builder').scrollIntoView({behavior:'smooth'}); }
