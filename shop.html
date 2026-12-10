@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Магазин — Африка рядом</title>
-  <meta name="description" content="Гайды и чек-листы для поездки в Африку, арт-объекты и книги — всё в одном магазине.">
+  <meta name="description" content="Гайды для поездки в Африку, арт-объекты и книги — всё в одном магазине.">
   <meta property="og:title" content="Магазин — Африка рядом">
-  <meta property="og:description" content="Гайды и чек-листы для поездки в Африку, арт-объекты и книги — всё в одном магазине.">
+  <meta property="og:description" content="Гайды для поездки в Африку, арт-объекты и книги — всё в одном магазине.">
   <meta property="og:image" content="https://lazanya27.github.io/afrika-ryadom/img/hero_og.jpg">
   <meta property="og:url" content="https://lazanya27.github.io/afrika-ryadom/shop.html">
   <meta property="og:type" content="website">
@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Unbounded:wght@400;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/layout.css?v=202612101400">
+  <link rel="stylesheet" href="css/layout.css?v=202612101430">
   <link rel="stylesheet" href="css/style.css?v=202612092210">
   <style>
 /* Страница «Гайды и чек-листы»: стили только этой страницы (общие — в css/style.css) */
@@ -114,10 +114,6 @@ button,input{font:inherit;color:inherit}
 .section{padding:44px 0}
 .section h2{font-size:clamp(28px,4.2vw,48px);margin-bottom:16px}
 .section__lead{max-width:900px;font-size:18px;margin-bottom:28px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
-.step{background:#fff;border:1px solid rgba(19,18,17,.08);border-radius:var(--g-r);padding:28px;counter-increment:s}
-.step::before{content:counter(s);display:inline-flex;width:44px;height:44px;border-radius:50%;background:var(--g-ochre-soft);color:var(--g-black);font-family:var(--g-display);font-weight:700;align-items:center;justify-content:center;margin-bottom:18px}
-.step h3{font-size:19px;margin-bottom:8px}
 
 /* ---------- Constructor ---------- */
 .builder{background:var(--g-black);color:var(--g-latte);border-radius:28px;margin:0 12px;padding:72px 0}
@@ -287,7 +283,6 @@ button,input{font:inherit;color:inherit}
 @media (max-width:820px){
   .ghero .wrap{grid-template-columns:1fr;gap:32px}
   .gph--hero{min-height:280px}
-  .steps{grid-template-columns:1fr}
 }
 @media (max-width:480px){
   body{font-size:16px}
@@ -328,8 +323,17 @@ button,input{font:inherit;color:inherit}
 .cpick__soon button{margin-top:10px}
 .cpick__pop{margin:4px 0 10px;font:600 13px/1.3 var(--g-display);opacity:.7}
 .cpick__pop--other{margin-top:22px}
-  </style>
+  /* Карточка товара: закрывается крестиком сверху (и кликом по фону, и Esc), внизу одна кнопка «В корзину» */
+@media (min-width: 600px){ #itm .ckm__foot .gbtn{ flex: 0 1 auto; min-width: 260px; } }
+/* Шапка магазина: подводка на всю ширину (на телефоне переносится обычным образом) */
+/* «Магазин» уже подсвечен в меню — на странице заголовок только для экранных дикторов */
+.shero h1.shero__title{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.shero{padding-top:36px}
+.shero p{max-width:none}
+</style>
   <script>document.documentElement.classList.add('js')</script>
+  <script>/* Чек-листы переехали на отдельную страницу — старые ссылки ведут туда */
+  (function(h){ if(h==='#ready'||h.indexOf('#ck-')===0) location.replace('checklists.html'+(h==='#ready'?'':h)); })(location.hash);</script>
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#FFF8E7">
   <link rel="apple-touch-icon" href="img/icons/apple-touch-icon.png">
@@ -344,9 +348,9 @@ button,input{font:inherit;color:inherit}
 
       <nav class="nav" id="nav" aria-label="Разделы сайта">
         <div class="nav__drop" data-section="travel">
-          <a class="nav__drop-link" href="shop.html#ready">Путешествия</a><button class="nav__drop-btn" type="button" aria-expanded="false" aria-label="Открыть разделы «Путешествий»">▾</button>
+          <a class="nav__drop-link" href="checklists.html">Путешествия</a><button class="nav__drop-btn" type="button" aria-expanded="false" aria-label="Открыть разделы «Путешествий»">▾</button>
           <div class="nav__drop-list">
-            <a href="shop.html#ready">Чек-листы</a>
+            <a href="checklists.html">Чек-листы</a>
             <a href="index.html#map">Карта по темам</a>
           </div>
         </div>
@@ -387,8 +391,7 @@ button,input{font:inherit;color:inherit}
   <!-- ===== HERO МАГАЗИНА ===== -->
   <section class="shero">
     <div class="wrap">
-      <span class="kicker">Магазин</span>
-      <h1>Гайды, <span class="nw">чек-листы</span>, <span class="nw">арт-объекты</span> и&nbsp;книги</h1>
+      <h1 class="shero__title">Магазин</h1>
       <p>Всё для знакомства с&nbsp;Африкой в&nbsp;одном месте. Выбери, что показать, — фильтр можно поменять в&nbsp;любой момент.</p>
     </div>
   </section>
@@ -399,25 +402,11 @@ button,input{font:inherit;color:inherit}
       <div class="sfilter__row" role="group" aria-label="Что показать">
         <button type="button" class="sfilter__chip" data-show="all" aria-pressed="true">Всё</button>
         <button type="button" class="sfilter__chip" data-show="guides" aria-pressed="false">Гайды</button>
-        <button type="button" class="sfilter__chip" data-show="checklists" aria-pressed="false">Чек-листы</button>
         <button type="button" class="sfilter__chip" data-show="art" aria-pressed="false">Арт-объекты</button>
         <button type="button" class="sfilter__chip" data-show="books" aria-pressed="false">Книги</button>
       </div>
     </div>
   </div>
-
-  <!-- ===== HOW IT WORKS ===== -->
-  <section class="section" style="padding-top:24px" data-sec="guides">
-    <div class="wrap">
-      <span class="kicker reveal">Как это работает</span>
-      <h2 class="reveal">Три шага без регистрации</h2>
-      <div class="steps">
-        <div class="step reveal"><h3>Выбери страну</h3><p>Танзания, Занзибар, Марокко или Египет — список будет пополняться.</p></div>
-        <div class="step reveal"><h3>Отметь темы</h3><p>Маршруты, культурный досуг, локальная кухня — одна тема или все сразу.</p></div>
-        <div class="step reveal"><h3>Оформи заказ</h3><p>Укажи имя и email в корзине — файлы придут на почту.</p></div>
-      </div>
-    </div>
-  </section>
 
   <!-- ===== CONSTRUCTOR ===== -->
   <section class="builder" id="builder" data-sec="guides">
@@ -445,20 +434,6 @@ button,input{font:inherit;color:inherit}
           <button class="gbtn gbtn--accent" id="addGuide" type="button" disabled>Добавить в корзину</button>
         </aside>
       </div>
-    </div>
-  </section>
-
-  <!-- ===== READY CHECKLISTS ===== -->
-  <section class="section" id="ready" data-sec="checklists">
-    <div class="wrap">
-      <span class="kicker reveal">Готовые чек-листы</span>
-      <h2 class="reveal">Взять и поехать</h2>
-      <p class="section__lead reveal">Все чек-листы бесплатные. Выбери страну — списки подстроятся под неё. Читай прямо на&nbsp;сайте, отмечай пункты, распечатай или отправь ссылку попутчикам.</p>
-      <fieldset class="ready-pick reveal">
-        <legend>Для какой страны?</legend>
-        <div class="chips chips--light" id="readyCountries"></div>
-      </fieldset>
-      <div class="gcards" id="cards"></div>
     </div>
   </section>
 
@@ -584,28 +559,6 @@ button,input{font:inherit;color:inherit}
 </aside>
 
 
-<!-- ===== ЧЕК-ЛИСТ: ОКНО ЧТЕНИЯ ===== -->
-<div class="ckm" id="ckm" role="dialog" aria-modal="true" aria-labelledby="ckmTitle" hidden>
-  <div class="ckm__veil" data-ck-close></div>
-  <div class="ckm__box">
-    <div class="ckm__head">
-      <div><span class="ckm__tag" id="ckmTag">Чек-лист</span><h2 id="ckmTitle">Чек-лист</h2><p class="ckm__country" id="ckmCountry"></p></div>
-      <button class="x" type="button" data-ck-close aria-label="Закрыть">×</button>
-    </div>
-    <div class="ckm__body">
-      <p class="ckm__intro" id="ckmIntro"></p>
-      <div class="ckm__bar"><span id="ckmBarFill"></span></div>
-      <p class="ckm__count" id="ckmCount"></p>
-      <ul class="ckm__list" id="ckmList"></ul>
-    </div>
-    <div class="ckm__foot">
-      <button class="gbtn gbtn--accent ckm__alt" type="button" id="ckmCopyList"><span class="ckm__l">Скопировать чек-лист</span><span class="ckm__s">Копировать</span></button>
-      <button class="gbtn gbtn--ghost ckm__alt" type="button" id="ckmPrint"><span class="ckm__l">Распечатать</span><span class="ckm__s">Печать</span></button>
-      <button class="gbtn gbtn--ghost ckm__alt" type="button" id="ckmShare">Поделиться</button>
-      <p class="ckm__msg" id="ckmMsg" aria-live="polite"></p>
-    </div>
-  </div>
-</div>
 <!-- Окно «Подробнее» для арт-объектов и книг -->
 <div class="ckm" id="itm" role="dialog" aria-modal="true" aria-labelledby="itmTitle" hidden>
   <div class="ckm__veil" data-itm-close></div>
@@ -623,7 +576,6 @@ button,input{font:inherit;color:inherit}
     </div>
     <div class="ckm__foot">
       <button class="gbtn gbtn--accent ckm__alt" type="button" id="itmCart">В корзину</button>
-      <button class="gbtn gbtn--ghost ckm__alt" type="button" data-itm-close>Закрыть</button>
     </div>
   </div>
 </div>
@@ -679,12 +631,12 @@ button,input{font:inherit;color:inherit}
     <div class="footer__in">
       <div class="footer__brand">
         <a class="logo" href="index.html">Африка <span>рядом</span></a>
-        <p class="footer__claim">Проект о знакомстве с другими культурами через искусство и путешествия</p>
-        <p class="footer__claim" style="margin-top:10px;font-weight:700">Об&nbsp;Африке&nbsp;— без клише и&nbsp;стереотипов</p>
+        <p class="footer__claim">Проект о знакомстве с другими культурами через искусство и&nbsp;путешествия.</p>
+        <p class="footer__claim" style="margin-top:10px;font-weight:700">Об&nbsp;Африке&nbsp;— без клише и&nbsp;стереотипов.</p>
       </div>
       <nav class="footer__nav" aria-label="Меню в подвале">
         <a href="shop.html#builder">Собрать гайд</a>
-        <a href="shop.html#ready">Чек-листы</a>
+        <a href="checklists.html">Чек-листы</a>
         <a href="index.html#map">Карта по темам</a>
         <a href="art.html">Искусство и культура</a>
         <a href="shop.html#art">Арт-объекты и книги</a>
@@ -740,140 +692,6 @@ const MODULES = [
   {id:'food',    name:'Знакомство с локальной кухней', hint:'Блюда, рынки, где попробовать', price:490}
 ];
 const BUNDLE_PRICE = 1190; // все три темы
-const READY = [
-  {id:'pack', tag:'Чек-лист', title:'Что взять с собой', text:'Одежда по сезону, аптечка, техника и мелочи, о которых вспоминают уже в аэропорту.', color:'linear-gradient(140deg,#BB8757,#A58D8D)'},
-  {id:'docs', tag:'Чек-лист', title:'Документы и визы', text:'Виза, страховка, прививки и что проверить перед вылетом.', color:'linear-gradient(140deg,#C80B83,#131211)'},
-  {id:'etiq', tag:'Чек-лист', title:'Этикет и уважение к культуре', text:'Как фотографировать людей, одеваться и торговаться на рынке.', color:'linear-gradient(140deg,#C8AF0B,#BB8757)'}
-];
-/* Обложки чек-листов: ключ «чек-лист|страна». Нет обложки — показывается цветная заглушка */
-const COVERS = {
-  'pack|tz-main': {src:'img/checklists/tz-main-pack.webp', alt:'Сафари-джипы на стоянке у входа в национальный парк, Танзания', cap:'Фото автора · Танзания'}
-};
-/* ================= ТЕКСТЫ ЧЕК-ЛИСТОВ (по странам) =================
-   Правила въезда проверены в декабре 2026 года (для граждан России). Курс: 1 $ ≈ 83 ₽.
-   Перед поездкой сверяйтесь с сайтом посольства — правила меняются. */
-const CK = {
-  pack: {
-    intro: 'Собирай чемодан по списку — и отмечай, что уже положили.',
-    common: [
-      'Загранпаспорт и его копия — фото в телефоне и бумажная в другой сумке',
-      'Банковская карта зарубежного банка или наличные доллары/евро — российские карты в этих странах не работают',
-      'Аптечка: средство от расстройства желудка, регидратация, жаропонижающее, пластыри, антисептик',
-      'Солнцезащитный крем SPF 50, очки и головной убор',
-      'Пауэрбанк и запасной кабель',
-      'Лёгкий шарф или палантин — от солнца, ветра и для посещения религиозных мест'
-    ],
-    tz: [
-      'Одежда спокойных цветов — хаки, бежевый: на сафари яркое и тёмно-синее привлекает мух цеце',
-      'Флиска или тёплая кофта: утренние выезды на сафари и предгорья Килиманджаро — прохладно',
-      'Закрытая удобная обувь и лёгкие брюки с длинными штанинами',
-      'Репеллент с DEET и консультация врача о профилактике малярии до поездки',
-      'Бинокль — на сафари пригодится больше, чем кажется',
-      'Переходник для розеток типа G (британский)',
-      'Наличные доллары новыми купюрами без надрывов — старые и мятые часто не принимают'
-    ],
-    zanz: [
-      'Купальник и пляжная одежда — только для пляжа и отеля',
-      'Одежда, закрывающая плечи и колени, для Стоун-Тауна и деревень',
-      'Коралловые тапочки: на отмелях кораллы и морские ежи',
-      'Солнцезащитный крем, безопасный для рифов',
-      'Водонепроницаемый мешок для телефона — для лодочных прогулок'
-    ],
-    zanzBase: [
-      'Репеллент с DEET',
-      'Переходник для розеток типа G (британский)'
-    ],
-    ma: [
-      'Слои одежды: днём жарко, ночью в пустыне и в горах Атласа холодно',
-      'Удобная обувь для медины — камни, ступени, много ходьбы',
-      'Одежда, закрывающая плечи и колени',
-      'Наличные дирхамы для рынков и такси — валюта закрытая, менять лучше на месте',
-      'Розетки как в России (типы C и E) — переходник не нужен'
-    ],
-    eg: [
-      'Лёгкая одежда из натуральных тканей с длинным рукавом — от солнца',
-      'Коралловые тапочки и маска для снорклинга на Красном море',
-      'Одежда, закрывающая плечи и колени, для Каира, Луксора и мечетей',
-      'Мелкие купюры для чаевых (бакшиш) — без них сложно',
-      'Розетки как в России (типы C и F) — переходник не нужен'
-    ]
-  },
-  docs: {
-    intro: 'Правила проверены в декабре 2026 года для граждан России. Перед поездкой сверься с сайтом посольства — они меняются.',
-    common: [
-      'Загранпаспорт, действительный не менее 6 месяцев после выезда из страны',
-      'Медицинская страховка на всю поездку',
-      'Обратный билет и бронь жилья — могут спросить на границе',
-      'Копии документов в облаке и на бумаге'
-    ],
-    tz: [
-      'Виза Танзании: 50 $ (≈4 150 ₽), до 90 дней. Электронная — заранее на сайте иммиграционной службы Танзании, или по прилёте в аэропорту',
-      'В паспорте — минимум одна чистая страница',
-      'Обязательная местная страховка NIC при въезде через материк — 44 $ (≈3 650 ₽), действует с 1 октября 2026 года',
-      'Сертификат о прививке от жёлтой лихорадки — только если летишь из страны, где она распространена, или с долгой пересадкой там'
-    ],
-    zanzBase: [
-      'Виза Танзании — та же, что для материка: 50 $ (≈4 150 ₽), электронная или по прилёте',
-      'Сертификат о прививке от жёлтой лихорадки — только при прилёте из стран, где она распространена'
-    ],
-    zanz: [
-      'Обязательная страховка Zanzibar Insurance Corporation (ZIC) — 44 $ (≈3 650 ₽), если въезжаешь в страну сразу на Занзибаре',
-      'Если сначала прилетаешь на материк, а потом на Занзибар — достаточно одной страховки: её тип зависит от места въезда'
-    ],
-    ma: [
-      'Виза не нужна: без визы можно находиться до 90 дней',
-      'Паспорт — действителен минимум 6 месяцев после выезда из Марокко',
-      'Миграционную карту заполняют в самолёте или на границе'
-    ],
-    eg: [
-      'Виза по прилёте — 30 $ (≈2 500 ₽), действует 30 дней; с 1 января 2027 года — 33 $ (≈2 750 ₽). Платить наличными',
-      'В аэропорту Каира вместо наклейки — электронная виза с QR-кодом: 36 $ (≈3 000 ₽) вместе с сервисным сбором',
-      'Отдых только на Южном Синае (Шарм-эль-Шейх, Дахаб) до 15 дней — бесплатный синайский штамп вместо визы. Для поездки в Каир или Луксор он не подходит',
-      'Некоторые источники пишут о повышении сбора до 40 $ — уточни перед вылетом'
-    ]
-  },
-  etiq: {
-    intro: 'Короткие правила, которые помогут уважать людей вокруг — и чувствовать себя спокойнее.',
-    common: [
-      'Спрашивай разрешения, прежде чем фотографировать людей, — и не настаивай, если отказали',
-      'Давай и бери вещи и деньги правой рукой',
-      'Одевайся скромнее вне пляжа и отеля: плечи и колени закрыты',
-      'Торгуйся на рынках спокойно и с улыбкой — это часть общения, а не спор'
-    ],
-    tz: [
-      'Начинай разговор с приветствия: «Джамбо» или «Хабари» — сразу к делу здесь не принято',
-      'Масаи часто просят плату за фото — договорись заранее',
-      'Чаевые гидам и водителям на сафари — обычная практика, уточни сумму у организатора',
-      'Не торопи людей: «поле-поле» — «потихоньку» — здесь образ жизни'
-    ],
-    zanz: [
-      'Большинство жителей — мусульмане: в Стоун-Тауне закрывай плечи и колени',
-      'Купальник — только на пляже и в отеле',
-      'В Рамадан не ешь и не пей на улице днём',
-      'Алкоголь — в отелях и ресторанах для туристов, не на улице'
-    ],
-    ma: [
-      'В большинство мечетей немусульманам входить нельзя — исключение мечеть Хасана II в Касабланке',
-      'Если угощают мятным чаем — не отказывайся сразу, это знак гостеприимства',
-      'За фото с уличными артистами и заклинателями змей попросят деньги — реши заранее, нужно ли тебе это',
-      'В пятницу днём и в Рамадан многое закрыто — планируй покупки заранее'
-    ],
-    eg: [
-      'Бакшиш — мелкие чаевые за любую помощь — здесь норма',
-      'Не фотографируй военных, полицию, мосты и правительственные здания',
-      'В Каире и Луксоре одевайся скромнее, чем на курорте',
-      'В Рамадан не ешь и не пей на улице днём'
-    ]
-  }
-};
-/* для каких стран какие части списков брать */
-const CK_PARTS = { 'tz-full':['tz','zanz'], 'tz-main':['tz'], 'tz-zanz':['zanzBase','zanz'], 'ma':['ma'], 'eg':['eg'] };
-function ckItems(type, cid){
-  const src = CK[type], seen = new Set(), out = [];
-  [...src.common, ...CK_PARTS[cid].flatMap(p=>src[p]||[])].forEach(t=>{ if(!seen.has(t)){ seen.add(t); out.push(t); } });
-  return out;
-}
-
 
 /* ================= КОРЗИНА (общая для всех страниц сайта) ================= */
 const CART_KEY = 'ar_cart';
@@ -895,7 +713,6 @@ function renderCount(bump){
     el.hidden = n===0;
     if(bump && n>0){ el.classList.remove('is-bump'); void el.offsetWidth; el.classList.add('is-bump'); }
   });
-  syncCardButtons();
 }
 
 /* ---------- Drawer ---------- */
@@ -1013,44 +830,6 @@ document.getElementById('addGuide').addEventListener('click', ()=>{
   renderSummary();
 });
 
-/* ================= ГОТОВЫЕ ЧЕК-ЛИСТЫ (под выбранную страну) ================= */
-let readyCountry = null;
-const rcWrap = document.getElementById('readyCountries');
-rcWrap.innerHTML = COUNTRIES.map(c=>`<span class="chip"><input type="radio" name="rcountry" id="rc-${c.id}" value="${c.id}"><label for="rc-${c.id}">${c.name}</label></span>`).join('');
-function renderCards(){
-  const c = COUNTRIES.find(x=>x.id===readyCountry);
-  document.getElementById('cards').innerHTML = READY.map(r=>`
-  <article class="gcard reveal is-visible in">
-    ${(()=>{ const cov = c && COVERS[r.id+'|'+c.id];
-      return cov
-        ? `<figure class="gph gph--photo" style="background:${r.color}"><img src="${cov.src}" alt="${cov.alt}" loading="lazy" width="800" height="500"><figcaption>${cov.cap}</figcaption></figure>`
-        : `<figure class="gph" style="background:${r.color}"><figcaption>Иллюстрация: ${r.title.toLowerCase()}</figcaption></figure>`; })()}
-    <div class="gcard__body">
-      <span class="gcard__tag">${r.tag}</span>
-      <h3>${r.title}</h3>
-      <span class="gcard__for${c?'':' none'}">${c ? c.name : 'Сначала выбери страну'}</span>
-      <p>${r.text}</p>
-      <div class="gcard__foot"><strong class="gcard__free">Бесплатно</strong></div>
-      <div class="gcard__acts">${c
-        ? `<button class="gbtn gbtn--accent" type="button" data-read="${r.id}">Читать</button>`
-        : ''}</div>
-    </div>
-  </article>`).join('');
-}
-function setReadyCountry(id){
-  readyCountry = id;
-  const r = document.getElementById('rc-'+id); if(r) r.checked = true;
-  renderCards();
-}
-rcWrap.addEventListener('change', e=>{
-  setReadyCountry(e.target.value);
-  /* та же страна сразу выбирается и в конструкторе */
-  const b = document.getElementById('c-'+e.target.value);
-  if(b && !document.querySelector('input[name=country]:checked')){ b.checked = true; renderSummary(); }
-});
-document.getElementById('builderForm').addEventListener('change', e=>{
-  if(e.target.name==='country' && !readyCountry) setReadyCountry(e.target.value);
-});
 /* ---------- Поиск страны: 54 страны Африки, подсказки по мере ввода ----------
    AVAILABLE — какие страны уже есть в магазине (id из COUNTRIES). Добавишь гайд по новой стране —
    добавь её в COUNTRIES и сюда. Остальные страны показываются с пометкой «скоро» и ведут в подписку. */
@@ -1155,96 +934,6 @@ function cpickInit(chipsWrap, radioPrefix, below){
   chipsWrap.addEventListener('change',e=>{ const c=COUNTRIES.find(x=>x.id===e.target.value); if(c){ inp.value=c.name; soon.hidden=true; syncClear(); } });
 }
 cpickInit(document.getElementById('countries'),'c-',true);
-cpickInit(document.getElementById('readyCountries'),'rc-');
-/* ---------- чтение, копирование, печать ---------- */
-const ckKey = (t,cid)=>'ar_ck_'+t+'_'+cid;
-function ckDone(t,cid){ try{ return JSON.parse(localStorage.getItem(ckKey(t,cid))||'[]'); }catch(e){ return []; } }
-function ckText(t,cid){
-  const r=READY.find(x=>x.id===t), c=COUNTRIES.find(x=>x.id===cid), done=ckDone(t,cid);
-  return `${r.title} — ${c.name}\nЧек-лист проекта «Африка рядом»\n\n${CK[t].intro}\n\n`+
-    ckItems(t,cid).map((x,i)=>`${done.includes(i)?'[x]':'[ ]'} ${x}`).join('\n')+
-    `\n\nЕщё больше — на сайте: https://lazanya27.github.io/afrika-ryadom/shop.html`;
-}
-function ckSave(name, text){
-  try{
-    const blob=new Blob([text],{type:'text/plain;charset=utf-8'}), a=document.createElement('a');
-    a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(()=>URL.revokeObjectURL(a.href),2000); return true;
-  }catch(e){ return false; }
-}
-function ckMsg(t){ const m=document.getElementById('ckmMsg'); if(m) m.textContent=t; }
-let ckOpen=null;
-function renderCk(){
-  const {t,cid}=ckOpen, items=ckItems(t,cid), done=ckDone(t,cid);
-  document.getElementById('ckmList').innerHTML=items.map((x,i)=>`<li><label><input type="checkbox" data-i="${i}"${done.includes(i)?' checked':''}><span>${x}</span></label></li>`).join('');
-  const n=done.filter(i=>i<items.length).length;
-  document.getElementById('ckmCount').textContent=`Отмечено ${n} из ${items.length}`;
-  document.getElementById('ckmBarFill').style.width=(n/items.length*100)+'%';
-}
-function openCk(t){ hideToast();
-  const r=READY.find(x=>x.id===t), c=COUNTRIES.find(x=>x.id===readyCountry); if(!c) return;
-  ckOpen={t,cid:c.id};
-  document.getElementById('ckmTag').textContent=r.tag;
-  document.getElementById('ckmTitle').textContent=r.title;
-  document.getElementById('ckmCountry').textContent=c.name;
-  document.getElementById('ckmIntro').textContent=CK[t].intro;
-  ckMsg(''); renderCk();
-  const m=document.getElementById('ckm'); m.hidden=false; document.body.classList.add('lock');
-  setTimeout(()=>m.querySelector('.x').focus(),30);
-}
-function closeCk(){ document.getElementById('ckm').hidden=true; document.body.classList.remove('lock'); }
-document.getElementById('ckm').addEventListener('click', e=>{ if(e.target.closest('[data-ck-close]')) closeCk(); });
-document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !document.getElementById('ckm').hidden) closeCk(); });
-document.getElementById('ckmList').addEventListener('change', e=>{
-  const i=+e.target.dataset.i, {t,cid}=ckOpen; let d=ckDone(t,cid);
-  d = e.target.checked ? [...new Set([...d,i])] : d.filter(x=>x!==i);
-  try{ localStorage.setItem(ckKey(t,cid), JSON.stringify(d)); }catch(err){}
-  renderCk();
-});
-/* Копирование текста: сначала современный способ, если браузер не дал — запасной */
-function copyText(text, ok, fail){
-  const old=()=>{ try{ const ta=document.createElement('textarea'); ta.value=text; ta.setAttribute('readonly',''); ta.style.cssText='position:fixed;top:0;left:0;opacity:0';
-    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0,text.length); const r=document.execCommand('copy'); ta.remove(); r?ok():fail(); }catch(e){ fail(); } };
-  try{ navigator.clipboard.writeText(text).then(ok,old); }catch(e){ old(); }
-}
-/* Скопировать сам чек-лист (с отметками [x]) */
-document.getElementById('ckmCopyList').addEventListener('click', ()=>{
-  const {t,cid}=ckOpen;
-  copyText(ckText(t,cid), ()=>ckMsg('Чек-лист скопирован — вставь его в заметки или отправь в мессенджер.'), ()=>ckMsg('Скопировать не вышло — попробуй ещё раз.'));
-});
-/* Распечатать: собираем чистую страницу только с чек-листом и открываем окно печати (там же можно сохранить в PDF) */
-document.getElementById('ckmPrint').addEventListener('click', ()=>{
-  const {t,cid}=ckOpen, r=READY.find(x=>x.id===t), c=COUNTRIES.find(x=>x.id===cid), done=ckDone(t,cid);
-  let box=document.getElementById('ckPrint');
-  if(!box){ box=document.createElement('div'); box.id='ckPrint'; document.body.appendChild(box); }
-  const esc=x=>String(x).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
-  box.innerHTML=`<h1>${esc(r.title)}</h1><p class="p-country">${esc(c.name)} · чек-лист проекта «Африка рядом»</p>`+
-    `<p class="p-intro">${esc(CK[t].intro)}</p><ul>`+
-    ckItems(t,cid).map((x,i)=>`<li><b>${done.includes(i)?'✓':''}</b><span>${esc(x)}</span></li>`).join('')+
-    `</ul><p class="p-foot">Ещё чек-листы и гайды: lazanya27.github.io/afrika-ryadom</p>`;
-  document.body.classList.add('ck-printing');
-  const done2=()=>{ document.body.classList.remove('ck-printing'); window.removeEventListener('afterprint',done2); };
-  window.addEventListener('afterprint',done2);
-  window.print();
-});
-/* Поделиться: ссылка ведёт прямо на этот чек-лист для этой страны.
-   На телефоне откроется системное меню «Поделиться», на компьютере ссылка скопируется */
-function ckLink(t,cid){ return location.href.split('#')[0]+'#ck-'+t+'--'+cid; }
-document.getElementById('ckmShare').addEventListener('click', ()=>{
-  const {t,cid}=ckOpen, r=READY.find(x=>x.id===t), c=COUNTRIES.find(x=>x.id===cid), url=ckLink(t,cid);
-  const title=`${r.title} — ${c.name}`, text=`Чек-лист «${r.title}» для поездки: ${c.name}. Бесплатно на «Африка рядом»`;
-  const copyLink=()=>copyText(url, ()=>ckMsg('Ссылка на чек-лист скопирована — отправь её в мессенджер.'), ()=>ckMsg('Скопировать не вышло. Ссылка: '+url));
-  if(navigator.share){ navigator.share({title, text, url}).then(()=>ckMsg('Готово!'), err=>{ if(err && err.name!=='AbortError') copyLink(); }); }
-  else copyLink();
-});
-document.getElementById('cards').addEventListener('click', e=>{
-  const b=e.target.closest('[data-read]'); if(!b) return;
-  const c=COUNTRIES.find(x=>x.id===readyCountry); if(!c) return;
-  openCk(b.dataset.read);
-});
-function syncCardButtons(){}
-renderCards();
-
 /* ================= ПОДРОБНЕЕ: окно с описанием товара ================= */
 (function(){
   const box=document.getElementById('itm'); if(!box) return;
@@ -1284,17 +973,9 @@ document.addEventListener('click', e=>{ const a=e.target.closest('[data-cart-lin
 function route(){
   const h = location.hash;
   if(h==='#cart'){ openCart(); return; }
-  /* ссылка «Поделиться» из чек-листа: #ck-<чек-лист>--<страна> */
-  if(h.indexOf('#ck-')===0){
-    const [t,cid]=h.slice(4).split('--');
-    if(READY.find(x=>x.id===t) && COUNTRIES.find(x=>x.id===cid)){
-      setReadyCountry(cid); document.getElementById('ready').scrollIntoView(); openCk(t);
-    }
-    return;
-  }
   if(h.indexOf('#guide-')===0){
     const r = document.getElementById('c-'+h.slice(7));
-    if(r){ r.checked = true; renderSummary(); setReadyCountry(h.slice(7)); document.getElementById('builder').scrollIntoView({behavior:'smooth'}); }
+    if(r){ r.checked = true; renderSummary(); document.getElementById('builder').scrollIntoView({behavior:'smooth'}); }
   }
 }
 window.addEventListener('hashchange', route);
@@ -1304,11 +985,11 @@ route();
   </script>
   <script src="js/main.js?v=202612092200"></script>
   <script>
-  /* Фильтр разделов магазина: можно включить несколько; «Всё» — показать всё.
-     Ссылка с якорем (#builder, #ready, #art, #books) всегда показывает свой раздел. */
+  /* Фильтр разделов магазина: кнопки взаимоисключающие — «Всё» или один раздел.
+     Ссылка с якорем (#builder, #art, #books) всегда показывает свой раздел. */
   (function(){
     var chips=[].slice.call(document.querySelectorAll('.sfilter__chip')), secs=[].slice.call(document.querySelectorAll('[data-sec]'));
-    var ANCH={builder:'guides',gift:'guides',ready:'checklists',art:'art',books:'books'};
+    var ANCH={builder:'guides',gift:'guides',art:'art',books:'books'};
     var on=[];
     function apply(){
       chips.forEach(function(c){ var k=c.dataset.show; c.setAttribute('aria-pressed', (k==='all' ? !on.length : on.indexOf(k)>-1) ? 'true':'false'); });
@@ -1316,7 +997,7 @@ route();
     }
     chips.forEach(function(c){ c.addEventListener('click', function(){
       var k=c.dataset.show;
-      if(k==='all') on=[]; else { var i=on.indexOf(k); if(i>-1) on.splice(i,1); else on.push(k); }
+      on = k==='all' ? [] : [k];
       apply();
       /* после переключения показываем начало списка, сразу под полосой фильтров.
          Считаем от шапки страницы магазина: сама полоса «прилипает», и её положение обманчиво */
@@ -1325,7 +1006,7 @@ route();
     }); });
     function fromHash(){
       var id=location.hash.slice(1), k=ANCH[id]; if(!k) return;
-      if(on.length && on.indexOf(k)<0){ on.push(k); apply(); }
+      if(on.length && on[0]!==k){ on=[k]; apply(); }
       var el=document.getElementById(id); if(el) setTimeout(function(){ el.scrollIntoView({behavior:'smooth'}); },30);
     }
     window.addEventListener('hashchange', fromHash);

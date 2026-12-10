@@ -141,9 +141,9 @@
 .footer { background: var(--black); color: var(--pebble); padding: 56px var(--gutter) 32px; font-size: 15px; border-top: 1px solid rgba(226, 185, 119, .25); }
 .footer__in { max-width: var(--wide); margin: 0 auto; display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 36px; }
 .footer .logo { color: var(--bg); font-size: 20px; display: inline-block; margin-bottom: 14px; }
-.footer__claim { max-width: 34ch; }
+.footer__claim { max-width: 40ch; }
 .footer__nav { display: flex; flex-direction: column; gap: 10px; }
-.footer__social-title { font: 600 15px/1.35 var(--font-head); color: var(--bg); max-width: 18ch; }
+.footer__social-title { font: 600 15px/1.35 var(--font-head); color: var(--bg); max-width: none; }
 .footer__icons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
 .social {
   display: inline-flex; align-items: center; justify-content: center;
@@ -378,5 +378,7 @@ body { overflow-wrap: break-word; }
 p, li, dd, blockquote, figcaption, legend, td, th { -webkit-hyphens: auto; hyphens: auto; }
 /* Заголовки на компьютере — целыми словами; на узком телефоне очень длинное слово тоже делится по слогам */
 @media (max-width: 599px) { h1, h2, h3, h4 { -webkit-hyphens: auto; hyphens: auto; } }
+/* В подвале короткие фразы и подзаголовки — без переносов по слогам («соци-альных», «культу-рами») */
+.footer p, .footer__social-title, .footer__claim { -webkit-hyphens: manual; hyphens: manual; }
 /* Страховка на случай ошибки в вёрстке: страница не прокручивается вбок и не уменьшается на iPhone */
 html { overflow-x: clip; }

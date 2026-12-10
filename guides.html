@@ -6,9 +6,9 @@
   <title>Магазин — Африка рядом</title>
   <meta name="robots" content="noindex">
   <link rel="canonical" href="shop.html">
-  <!-- Гайды и чек-листы переехали в общий магазин. Старые ссылки (в том числе с якорями #ready, #builder, #cart) ведут туда же -->
-  <script>location.replace('shop.html' + (location.hash || '#builder'));</script>
+  <!-- Гайды переехали в магазин, чек-листы — на отдельную страницу. Старые ссылки (#builder, #cart → магазин; #ready, #ck-… → чек-листы) -->
+  <script>var h=location.hash; location.replace((h==='#ready'||h.indexOf('#ck-')===0) ? 'checklists.html'+(h==='#ready'?'':h) : 'shop.html'+(h||'#builder'));</script>
   <meta http-equiv="refresh" content="0; url=shop.html#builder">
 </head>
-<body><p style="font-family:sans-serif;padding:24px">Гайды и чек-листы теперь в <a href="shop.html#builder">магазине</a>.</p></body>
+<body><p style="font-family:sans-serif;padding:24px">Гайды теперь в <a href="shop.html#builder">магазине</a>, чек-листы — на <a href="checklists.html">отдельной странице</a>.</p></body>
 </html>

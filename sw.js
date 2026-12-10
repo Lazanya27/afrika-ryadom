@@ -2,7 +2,7 @@
    Сначала всегда берём свежую версию из интернета, а сохранённую копию показываем только без сети.
    Поэтому после загрузки новых файлов на GitHub менять здесь ничего не нужно. */
 var CACHE = 'afrika-ryadom-v1';
-var CORE = ['./', 'index.html', 'art.html', 'shop.html', 'about.html', 'contacts.html',
+var CORE = ['./', 'index.html', 'art.html', 'shop.html', 'checklists.html', 'about.html', 'contacts.html',
   'css/layout.css', 'css/style.css', 'js/main.js', 'img/logo.webp'];
 
 self.addEventListener('install', function (e) {
