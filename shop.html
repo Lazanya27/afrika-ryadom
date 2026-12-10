@@ -350,8 +350,8 @@ button,input{font:inherit;color:inherit}
         <div class="nav__drop" data-section="travel">
           <a class="nav__drop-link" href="checklists.html">Путешествия</a><button class="nav__drop-btn" type="button" aria-expanded="false" aria-label="Открыть разделы «Путешествий»">▾</button>
           <div class="nav__drop-list">
-            <a href="checklists.html">Чек-листы</a>
-            <a href="index.html#map">Карта по темам</a>
+            <a href="checklists.html#articles">Статьи о странах</a>
+            <a href="checklists.html#ready">Чек-листы</a>
           </div>
         </div>
         <div class="nav__drop" data-section="art">
@@ -366,9 +366,10 @@ button,input{font:inherit;color:inherit}
         <div class="nav__drop is-current" data-section="shop">
           <a class="nav__drop-link" href="shop.html">Магазин</a><button class="nav__drop-btn" type="button" aria-expanded="false" aria-label="Открыть разделы магазина">▾</button>
           <div class="nav__drop-list">
-            <a href="shop.html#builder">Гайды</a>
+            <a href="shop.html#builder">Гайды для путешественников</a>
             <a href="shop.html#art">Арт-объекты</a>
             <a href="shop.html#books">Книги</a>
+            <a href="shop.html#culture">Гайды для знакомства с культурой</a>
           </div>
         </div>
         <a href="about.html">О проекте</a>
@@ -401,9 +402,10 @@ button,input{font:inherit;color:inherit}
     <div class="wrap">
       <div class="sfilter__row" role="group" aria-label="Что показать">
         <button type="button" class="sfilter__chip" data-show="all" aria-pressed="true">Всё</button>
-        <button type="button" class="sfilter__chip" data-show="guides" aria-pressed="false">Гайды</button>
+        <button type="button" class="sfilter__chip" data-show="guides" aria-pressed="false">Гайды для путешественников</button>
         <button type="button" class="sfilter__chip" data-show="art" aria-pressed="false">Арт-объекты</button>
         <button type="button" class="sfilter__chip" data-show="books" aria-pressed="false">Книги</button>
+        <button type="button" class="sfilter__chip" data-show="culture" aria-pressed="false">Гайды для знакомства с&nbsp;культурой</button>
       </div>
     </div>
   </div>
@@ -542,6 +544,15 @@ button,input{font:inherit;color:inherit}
             </div>
           </article>
       </div>
+    </div>
+  </section>
+
+  <!-- ===== ГАЙДЫ ДЛЯ ЗНАКОМСТВА С КУЛЬТУРОЙ ===== -->
+  <section class="section" id="culture" data-sec="culture">
+    <div class="wrap">
+      <span class="kicker reveal">Гайды для знакомства с&nbsp;культурой</span>
+      <h2 class="reveal">Скоро в&nbsp;магазине</h2>
+      <p class="section__lead reveal" style="max-width:none">Гайды о&nbsp;традициях, искусстве и&nbsp;повседневной жизни африканских стран — чтобы лучше понимать то, что видишь. Подпишись на&nbsp;рассылку внизу страницы, и&nbsp;мы напишем, когда они появятся.</p>
     </div>
   </section>
 </main>
@@ -989,7 +1000,7 @@ route();
      Ссылка с якорем (#builder, #art, #books) всегда показывает свой раздел. */
   (function(){
     var chips=[].slice.call(document.querySelectorAll('.sfilter__chip')), secs=[].slice.call(document.querySelectorAll('[data-sec]'));
-    var ANCH={builder:'guides',gift:'guides',art:'art',books:'books'};
+    var ANCH={builder:'guides',gift:'guides',art:'art',books:'books',culture:'culture'};
     var on=[];
     function apply(){
       chips.forEach(function(c){ var k=c.dataset.show; c.setAttribute('aria-pressed', (k==='all' ? !on.length : on.indexOf(k)>-1) ? 'true':'false'); });

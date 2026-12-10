@@ -327,6 +327,7 @@ button,input{font:inherit;color:inherit}
 @media (min-width: 600px){ #itm .ckm__foot .gbtn{ flex: 0 1 auto; min-width: 260px; } }
 .shero p{max-width:none}
 .shero h1{max-width:none}
+#ready,#articles{scroll-margin-top:calc(var(--bar-h,68px) + 12px)}
 </style>
   <script>document.documentElement.classList.add('js')</script>
   <link rel="manifest" href="manifest.webmanifest">
@@ -345,8 +346,8 @@ button,input{font:inherit;color:inherit}
         <div class="nav__drop is-current" data-section="travel">
           <a class="nav__drop-link" href="checklists.html">Путешествия</a><button class="nav__drop-btn" type="button" aria-expanded="false" aria-label="Открыть разделы «Путешествий»">▾</button>
           <div class="nav__drop-list">
-            <a href="checklists.html">Чек-листы</a>
-            <a href="index.html#map">Карта по темам</a>
+            <a href="checklists.html#articles">Статьи о странах</a>
+            <a href="checklists.html#ready">Чек-листы</a>
           </div>
         </div>
         <div class="nav__drop" data-section="art">
@@ -361,9 +362,10 @@ button,input{font:inherit;color:inherit}
         <div class="nav__drop" data-section="shop">
           <a class="nav__drop-link" href="shop.html">Магазин</a><button class="nav__drop-btn" type="button" aria-expanded="false" aria-label="Открыть разделы магазина">▾</button>
           <div class="nav__drop-list">
-            <a href="shop.html#builder">Гайды</a>
+            <a href="shop.html#builder">Гайды для путешественников</a>
             <a href="shop.html#art">Арт-объекты</a>
             <a href="shop.html#books">Книги</a>
+            <a href="shop.html#culture">Гайды для знакомства с культурой</a>
           </div>
         </div>
         <a href="about.html">О проекте</a>
@@ -400,6 +402,15 @@ button,input{font:inherit;color:inherit}
         <div class="chips chips--light" id="readyCountries"></div>
       </fieldset>
       <div class="gcards" id="cards"></div>
+    </div>
+  </section>
+
+  <!-- ===== СТАТЬИ О СТРАНАХ ===== -->
+  <section class="section" id="articles">
+    <div class="wrap">
+      <span class="kicker reveal">Статьи о странах</span>
+      <h2 class="reveal">Скоро здесь появятся статьи</h2>
+      <p class="section__lead reveal" style="max-width:none">Рассказы о странах, их культуре и людях — чтобы ехать подготовленным. Подпишись на рассылку внизу страницы, и мы напишем, когда выйдут первые статьи.</p>
     </div>
   </section>
 
