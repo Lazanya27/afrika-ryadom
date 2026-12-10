@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Unbounded:wght@400;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/layout.css?v=202612092200">
+  <link rel="stylesheet" href="css/layout.css?v=202612101400">
   <link rel="stylesheet" href="css/style.css?v=202612092210">
   <style>
 /* Страница «Гайды и чек-листы»: стили только этой страницы (общие — в css/style.css) */
@@ -190,6 +190,20 @@ button,input{font:inherit;color:inherit}
 .gcard__acts .mini:disabled{opacity:.4;cursor:not-allowed}
 .ckm{position:fixed;inset:0;z-index:110;display:grid;place-items:center;padding:16px}
 .ckm[hidden]{display:none}
+/* «Подробнее» в карточке товара и окно с описанием */
+.item__more-btn{display:inline-block;margin-top:8px;padding:6px 2px;background:none;border:0;font:600 14px/1.2 var(--g-display);color:var(--g-black);text-decoration:underline;text-decoration-color:var(--g-fuchsia);text-underline-offset:4px;cursor:pointer}
+.item__more-btn:hover,.item__more-btn:focus-visible{color:var(--g-fuchsia);outline:none}
+.itm__top{display:grid;grid-template-columns:140px minmax(0,1fr);gap:18px;align-items:start;margin-bottom:18px}
+.itm__ph{aspect-ratio:1/1;border-radius:14px;background:#EFE5D3;overflow:hidden}
+.itm__ph img{width:100%;height:100%;object-fit:contain;display:block}
+.itm__origin{font-weight:700;color:var(--g-fuchsia);margin-top:2px}
+.itm__unique{font-size:14px;color:#6f6262;margin-top:6px}
+.itm__price{font:800 24px/1.1 var(--g-display);margin-top:10px}
+.itm__text{font-size:16px;line-height:1.6;color:#2A221D}
+.itm__text p{margin:0 0 14px}
+.itm__text h3{font-size:19px;margin:22px 0 10px}
+.itm__text img{max-width:100%;height:auto;border-radius:12px;margin:6px 0 14px}
+@media (max-width:480px){.itm__top{grid-template-columns:110px minmax(0,1fr);gap:14px}.itm__price{font-size:20px}}
 .ckm__veil{position:absolute;inset:0;background:rgba(19,18,17,.55)}
 .ckm__box{position:relative;width:min(640px,100%);max-height:calc(100dvh - 32px);display:flex;flex-direction:column;background:var(--g-latte);border-radius:var(--g-r);overflow:hidden;box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
 .ckm__head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:22px 22px 14px;border-bottom:1px solid rgba(19,18,17,.1)}
@@ -460,11 +474,15 @@ button,input{font:inherit;color:inherit}
             <div class="item__body">
               <p class="item__tag">Традиционное</p>
               <h2 class="item__name">Фигура предка</h2>
-              <p class="item__origin">Центральная Африка</p>
+              <p class="item__origin">Мастер из&nbsp;Центральной Африки</p>
               <p class="item__unique">Единственный экземпляр</p>
               <p class="item__price">45&nbsp;000&nbsp;₽</p>
               <div class="item__acts">
                 <button type="button" class="btn btn--accent" data-add-to-cart data-id="art-figure-ancestor" data-img="img/shop/figure-ancestor.webp" data-title="Фигура предка" data-price="45000" data-type="art">В корзину</button>
+                <button type="button" class="item__more-btn" data-more>Подробнее</button>
+                <!-- Текст для окна «Подробнее»: сюда можно писать целый лонгрид — абзацы <p>, подзаголовки <h3>, картинки <img> -->
+                <template class="item__more"><p>Фигуры предков у&nbsp;многих народов Центральной Африки хранили память о&nbsp;роде. Их держали в&nbsp;святилищах или рядом с&nbsp;семейными реликвиями и&nbsp;обращались к&nbsp;ним за&nbsp;защитой и&nbsp;советом.</p>
+<p>Высокий гребень-причёска&nbsp;— знак статуса и&nbsp;достоинства: так изображали уважаемых старейшин и&nbsp;основателей рода.</p></template>
               </div>
             </div>
           </article>
@@ -474,11 +492,15 @@ button,input{font:inherit;color:inherit}
             <div class="item__body">
               <p class="item__tag">Традиционное</p>
               <h2 class="item__name">Маска нгиль</h2>
-              <p class="item__origin">Фанг · Габон</p>
+              <p class="item__origin">Мастер фанг · Габон</p>
               <p class="item__unique">Единственный экземпляр</p>
               <p class="item__price">39&nbsp;000&nbsp;₽</p>
               <div class="item__acts">
                 <button type="button" class="btn btn--accent" data-add-to-cart data-id="art-mask-fang-ngil" data-img="img/shop/mask-fang-ngil.webp" data-title="Маска нгиль, Фанг" data-price="39000" data-type="art">В корзину</button>
+                <button type="button" class="item__more-btn" data-more>Подробнее</button>
+                <!-- Текст для окна «Подробнее»: сюда можно писать целый лонгрид — абзацы <p>, подзаголовки <h3>, картинки <img> -->
+                <template class="item__more"><p>Маски нгиль делали фанг&nbsp;— народ, который живёт в&nbsp;Габоне, Камеруне и&nbsp;Экваториальной Гвинее. Ими пользовалось мужское общество нгиль: оно искало колдунов и&nbsp;следило за&nbsp;порядком в&nbsp;деревне.</p>
+<p>Вытянутое белое лицо покрыто каолином&nbsp;— белой глиной, цветом духов и&nbsp;предков. В&nbsp;начале XX века маски фанг попали в&nbsp;Европу и&nbsp;вдохновляли художников-модернистов.</p></template>
               </div>
             </div>
           </article>
@@ -488,11 +510,15 @@ button,input{font:inherit;color:inherit}
             <div class="item__body">
               <p class="item__tag">Традиционное</p>
               <h2 class="item__name">Маска окуйи</h2>
-              <p class="item__origin">Пуну · Габон</p>
+              <p class="item__origin">Мастер пуну · Габон</p>
               <p class="item__unique">Единственный экземпляр</p>
               <p class="item__price">32&nbsp;000&nbsp;₽</p>
               <div class="item__acts">
                 <button type="button" class="btn btn--accent" data-add-to-cart data-id="art-mask-punu-okuyi" data-img="img/shop/mask-punu-okuyi.webp" data-title="Маска окуйи, Пуну" data-price="32000" data-type="art">В корзину</button>
+                <button type="button" class="item__more-btn" data-more>Подробнее</button>
+                <!-- Текст для окна «Подробнее»: сюда можно писать целый лонгрид — абзацы <p>, подзаголовки <h3>, картинки <img> -->
+                <template class="item__more"><p>Пуну живут на&nbsp;юге Габона и&nbsp;в&nbsp;Республике Конго. В&nbsp;белолицых масках окуйи танцоры выступают на&nbsp;высоких ходулях во&nbsp;время праздников и&nbsp;похорон.</p>
+<p>Белый каолин и&nbsp;спокойные черты&nbsp;— образ идеальной женской красоты и&nbsp;духа предков. Ромб на&nbsp;лбу повторяет традиционные шрамы-украшения.</p></template>
               </div>
             </div>
           </article>
@@ -517,10 +543,9 @@ button,input{font:inherit;color:inherit}
               <p class="item__price">2&nbsp;500&nbsp;₽</p>
               <div class="item__acts">
                 <button type="button" class="btn btn--accent" data-add-to-cart data-id="book-mirimanov" data-img="img/shop/book-mirimanov.webp" data-title="Мириманов. Искусство тропической Африки" data-price="2500" data-type="book">В корзину</button>
-                <details class="item__about">
-                  <summary>О книге</summary>
-                  <p>Классический советский альбом-исследование: типология, систематика и эволюция традиционного искусства Африки южнее Сахары. Много иллюстраций масок и скульптуры, резюме на английском и французском.</p>
-                </details>
+                <button type="button" class="item__more-btn" data-more>Подробнее</button>
+                <!-- Текст для окна «Подробнее»: сюда можно писать целый лонгрид — абзацы <p>, подзаголовки <h3>, картинки <img> -->
+                <template class="item__more"><p>Классический советский альбом-исследование: типология, систематика и эволюция традиционного искусства Африки южнее Сахары. Много иллюстраций масок и скульптуры, резюме на английском и французском.</p></template>
               </div>
             </div>
           </article>
@@ -529,16 +554,15 @@ button,input{font:inherit;color:inherit}
             <div class="item__ph"><img src="img/shop/book-matisse.webp" alt="Обложка книги Джеффа Кёлера «Матисс в Марокко»" width="720" height="960" loading="lazy"></div>
             <div class="item__body">
               <p class="item__tag">Книга</p>
-              <h2 class="item__name">Матисс в&nbsp;Марокко. Путь света и&nbsp;цвета</h2>
+              <h2 class="item__name">Матисс в&nbsp;Марокко. Путь&nbsp;света и&nbsp;цвета</h2>
               <p class="item__origin">Джефф Кёлер · «КоЛибри», 2026</p>
               <p class="item__unique">Новая</p>
               <p class="item__price">1&nbsp;200&nbsp;₽</p>
               <div class="item__acts">
                 <button type="button" class="btn btn--accent" data-add-to-cart data-id="book-matisse-morocco" data-img="img/shop/book-matisse.webp" data-title="Кёлер. Матисс в Марокко" data-price="1200" data-type="book">В корзину</button>
-                <details class="item__about">
-                  <summary>О книге</summary>
-                  <p>История двух зим 1912–1913 годов, которые Анри Матисс провёл в&nbsp;Танжере. Как свет и&nbsp;цвет Марокко изменили его живопись&nbsp;— и&nbsp;что из&nbsp;этого увидит путешественник сегодня.</p>
-                </details>
+                <button type="button" class="item__more-btn" data-more>Подробнее</button>
+                <!-- Текст для окна «Подробнее»: сюда можно писать целый лонгрид — абзацы <p>, подзаголовки <h3>, картинки <img> -->
+                <template class="item__more"><p>История двух зим 1912–1913 годов, которые Анри Матисс провёл в&nbsp;Танжере. Как свет и&nbsp;цвет Марокко изменили его живопись&nbsp;— и&nbsp;что из&nbsp;этого увидит путешественник сегодня.</p></template>
               </div>
             </div>
           </article>
@@ -582,6 +606,27 @@ button,input{font:inherit;color:inherit}
     </div>
   </div>
 </div>
+<!-- Окно «Подробнее» для арт-объектов и книг -->
+<div class="ckm" id="itm" role="dialog" aria-modal="true" aria-labelledby="itmTitle" hidden>
+  <div class="ckm__veil" data-itm-close></div>
+  <div class="ckm__box">
+    <div class="ckm__head">
+      <div><span class="ckm__tag" id="itmTag"></span><h2 id="itmTitle"></h2></div>
+      <button class="x" type="button" data-itm-close aria-label="Закрыть">×</button>
+    </div>
+    <div class="ckm__body">
+      <div class="itm__top">
+        <div class="itm__ph"><img id="itmImg" src="" alt=""></div>
+        <div><p class="itm__origin" id="itmOrigin"></p><p class="itm__unique" id="itmUnique"></p><p class="itm__price" id="itmPrice"></p></div>
+      </div>
+      <div class="itm__text" id="itmText"></div>
+    </div>
+    <div class="ckm__foot">
+      <button class="gbtn gbtn--accent ckm__alt" type="button" id="itmCart">В корзину</button>
+      <button class="gbtn gbtn--ghost ckm__alt" type="button" data-itm-close>Закрыть</button>
+    </div>
+  </div>
+</div>
 <div class="toast" id="toast" role="status"><span id="toastText"></span><button type="button" data-cart-open>В корзину</button></div>
 
 
@@ -604,7 +649,7 @@ button,input{font:inherit;color:inherit}
 
       <div class="news__text">
         <p class="news__kicker">Рассылка</p>
-        <h2 class="news__title" id="newsTitle">Африка рядом&nbsp;— в&nbsp;твоём почтовом ящике</h2>
+        <h2 class="news__title" id="newsTitle">Африка&nbsp;рядом&nbsp;— в&nbsp;твоём почтовом&nbsp;ящике</h2>
         <p class="news__lead">Раз в&nbsp;месяц — новые гайды, истории масок и&nbsp;выставки, на&nbsp;которые стоит сходить. Без спама: только то, что хочется прочитать за&nbsp;чашкой кофе.</p>
       </div>
 
@@ -1081,7 +1126,7 @@ function cpickInit(chipsWrap, radioPrefix, below){
     } else {
       inp.value=d.soon;
       const inList=(window.arWishList?window.arWishList():[]).includes(d.soon);
-      soon.innerHTML=`Материалов по стране «${d.soon}» пока нет. Добавь её в подписку — напишем, когда гайд выйдет.<br><button class="gbtn gbtn--accent" type="button">${inList?'✓ Уже в подписке':'Хочу гайд: '+d.soon}</button>`;
+      soon.innerHTML=`Гайда по стране «${d.soon}» пока нет. Добавь её в подписку — напишем, когда гайд выйдет.<br><button class="gbtn gbtn--accent" type="button">${inList?'✓ Уже в подписке':'Хочу гайд: '+d.soon}</button>`;
       soon.hidden=false;
       soon.querySelector('button').onclick=e=>{
         document.dispatchEvent(new CustomEvent('ar:wish',{detail:{name:d.soon}}));
@@ -1199,6 +1244,35 @@ document.getElementById('cards').addEventListener('click', e=>{
 });
 function syncCardButtons(){}
 renderCards();
+
+/* ================= ПОДРОБНЕЕ: окно с описанием товара ================= */
+(function(){
+  const box=document.getElementById('itm'); if(!box) return;
+  const $=id=>document.getElementById(id);
+  let card=null, back=null;
+  const txt=(el,sel)=>{ const x=el.querySelector(sel); return x?x.textContent:''; };
+  function open(art, btn){
+    card=art; back=btn;
+    const img=art.querySelector('.item__ph img');
+    $('itmImg').src=img?img.getAttribute('src'):''; $('itmImg').alt=img?img.alt:'';
+    $('itmTag').textContent=txt(art,'.item__tag'); $('itmTitle').textContent=txt(art,'.item__name');
+    $('itmOrigin').textContent=txt(art,'.item__origin'); $('itmUnique').textContent=txt(art,'.item__unique');
+    $('itmPrice').textContent=txt(art,'.item__price');
+    const t=art.querySelector('template.item__more'); $('itmText').innerHTML=''; if(t) $('itmText').appendChild(t.content.cloneNode(true));
+    syncCart();
+    box.hidden=false; document.body.classList.add('lock');
+    box.querySelector('.ckm__body').scrollTop=0; box.querySelector('.x').focus();
+  }
+  function close(){ box.hidden=true; document.body.classList.remove('lock'); if(back) back.focus(); card=null; }
+  /* кнопка корзины в окне повторяет кнопку на карточке */
+  function syncCart(){ const b=card&&card.querySelector('[data-add-to-cart]'); if(b){ $('itmCart').textContent=b.textContent; $('itmCart').disabled=b.disabled; } }
+  $('itmCart').addEventListener('click',()=>{ const b=card&&card.querySelector('[data-add-to-cart]'); if(!b) return; b.click(); setTimeout(syncCart,50); });
+  document.addEventListener('click',e=>{
+    const m=e.target.closest('[data-more]'); if(m){ open(m.closest('.item'), m); return; }
+    if(e.target.closest('[data-itm-close]')) close();
+  });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape' && !box.hidden) close(); });
+})();
 
 /* ================= СТАРТ ================= */
 window.addEventListener('storage', e=>{ if(e.key===CART_KEY){ renderCount(true); renderCart(); renderSummary(); } });

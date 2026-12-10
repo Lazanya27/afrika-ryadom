@@ -58,9 +58,20 @@
 .logo span { color: var(--accent); }
 .logo__text { font-weight: inherit; }
 .logo__img { height: 32px; width: auto; flex: none; }
-/* Название в шапке — в две строки, «Африка» над «рядом»: по высоте вровень с логотипом и заметнее */
-.bar .logo__text { display: flex; flex-direction: column; justify-content: center; height: 32px; font-size: 17px; line-height: 1; letter-spacing: .03em; }
-.bar .logo__text span { display: block; }
+/* Название в шапке — одной строкой «АФРИКА РЯДОМ», заглавные буквы чуть ниже логотипа */
+.bar .logo__text { display: inline-flex; align-items: center; gap: .3em; height: 32px; font-size: 24px; line-height: 1; letter-spacing: .02em; white-space: nowrap; }
+.bar .logo__text span { display: inline; }
+/* Ноутбук с узким экраном: меню и название в одну строку, поэтому название и отступы чуть меньше */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .bar .logo__text { font-size: 17px; }
+  .bar__in { gap: 12px; }
+  .nav { gap: 14px; }
+}
+/* Телефоны и планшеты (всё, где меню под кнопкой): «Африка» над «рядом», по высоте вровень с логотипом */
+@media (max-width: 1023px) {
+  .bar .logo__text { flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; font-size: 17px; letter-spacing: .03em; }
+  .bar .logo__text span { display: block; }
+}
 
 
 .nav { display: flex; align-items: center; gap: clamp(14px, 2vw, 28px); }
