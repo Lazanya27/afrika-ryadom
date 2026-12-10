@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Африка рядом — сайт (прототип)</title>
+  <meta name="claude:search" content="Главная страница сайта о путешествиях, искусстве и культуре Африки. На первом экране — карта материка, собранная из маленьких картинок, с всплывающими плитками и розовыми точками столиц, дальше три карточки-раздела и интерактивная карта стран по темам. Лендинг, прототип туристическо-культурной платформы.">
   <meta name="description" content="Сайт о путешествиях и знакомстве с культурой и искусством африканских стран — без клише и колониальной оптики.">
   <meta property="og:title" content="Африка рядом">
   <meta property="og:description" content="Сайт о&nbsp;путешествиях и&nbsp;знакомстве с&nbsp;культурой и&nbsp;искусством. Об&nbsp;африканских странах без&nbsp;клише и&nbsp;колониальной оптики.">
@@ -21,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Unbounded:wght@400;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/layout.css?v=202612092200">
+  <link rel="stylesheet" href="css/layout.css?v=202612101000">
   <link rel="stylesheet" href="css/style.css?v=202612092210">
   <script>document.documentElement.classList.add('js')</script>
   <style>
@@ -78,7 +79,32 @@
   @media (hover: hover) and (pointer: fine) {
     .map-sec #africa .country { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg stroke='%23FFF8E7' stroke-width='1.3' stroke-linejoin='round'%3E%3Ccircle cx='3.8' cy='16.5' r='2.8' fill='%23C80B83'/%3E%3Cpath d='M5.5 21.5V14.2q0-1.2 1.2-1.2H9.6l1.6-6.2h9.4l3.2 6.2h3.5q1.4 0 1.4 1.4v7.1h-2.3a3.6 3.6 0 0 0-7.1 0h-6.4a3.6 3.6 0 0 0-7.1 0z' fill='%23C80B83'/%3E%3Cpath d='M12.4 8.4h3.4v4.6h-4.6zM17.6 8.4h2.4l2.4 4.6h-4.8z' fill='%23FFF8E7' stroke-width='.9'/%3E%3Ccircle cx='10.6' cy='22' r='3' fill='%23C80B83'/%3E%3Ccircle cx='23.2' cy='22' r='3' fill='%23C80B83'/%3E%3C/g%3E%3Ccircle cx='10.6' cy='22' r='1' fill='%23100D0B'/%3E%3Ccircle cx='23.2' cy='22' r='1' fill='%23100D0B'/%3E%3C/svg%3E") 16 16, crosshair; }
   }
+  /* Подсказка над картой: длинное название с темами переносится, а не вылезает за край экрана */
+  .map-sec .map-tip { white-space: normal; width: max-content; max-width: min(280px, 90%); text-align: center; line-height: 1.3; border-radius: 14px; }
+  /* На телефоне (без мыши) подсказка всегда вверху карты по центру, чтобы не уезжала за край */
+  @media (hover: none) { .map-sec .map-tip { left: 50% !important; top: 8px !important; transform: translateX(-50%); } }
   .map-themes__lbl { flex-basis: 100%; margin-bottom: 2px; font: 600 13px/1.3 var(--font-head); color: var(--ochre); }
+
+  /* Розовые точки-столицы на коллаже: одна гаснет, следующая загорается (js/collage.js) */
+  /* Точка горит ~5 секунд. Навёл курсор или нажал пальцем — рядом название столицы, точка замирает */
+  #collageDots { pointer-events: none; }
+  .cap-dot circle { transform-box: fill-box; transform-origin: center; }
+  .cap-dot__core { fill: var(--accent, #C80B83); stroke: #FFF8E7; stroke-width: 3; animation: capCore 5s ease-in-out forwards; }
+  .cap-dot__ring { fill: none; stroke: var(--accent, #C80B83); stroke-width: 2.5; opacity: 0; animation: capRing 5s ease-out forwards; }
+  .cap-dot__hit { fill: transparent; pointer-events: all; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .cap-dot.is-on .cap-dot__core, .cap-dot.is-on .cap-dot__ring { animation-play-state: paused; }
+  .cap-dot__lbl { opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .cap-dot.is-on .cap-dot__lbl { opacity: 1; }
+  .cap-dot__lbl rect { fill: #100D0B; }
+  .cap-dot__lbl text { fill: #FFF8E7; font: 600 22px/1 var(--font-head, "Unbounded", sans-serif); }
+  @keyframes capCore { 0% { opacity: 0; transform: scale(.2); } 8% { opacity: 1; transform: scale(1.15); } 13% { transform: scale(1); } 82% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(.85); } }
+  @keyframes capRing { 0%, 5% { opacity: 0; transform: scale(1); } 10% { opacity: .9; } 40% { opacity: 0; transform: scale(2.6); } 100% { opacity: 0; } }
+  /* на телефоне карта мельче: точка крупнее, зона нажатия шире пальца, подпись читаемая */
+  @media (max-width: 600px) {
+    .cap-dot__core { r: 11px; stroke-width: 4; } .cap-dot__ring { r: 11px; stroke-width: 3.5; }
+    .cap-dot__hit { r: 46px; }
+    .cap-dot__lbl text { font-size: 34px; }
+  }
 
   .hero__cta { margin-top: clamp(24px, 3vw, 36px); }
   .hero__cta .btn { min-height: 56px; padding: 0 30px; font-size: 17px; }
@@ -187,7 +213,7 @@
         <h1 class="hero__manifest"><span class="ml"><i class="dot" aria-hidden="true"></i>Живой разговор</span> <span class="ml"><i class="dot" aria-hidden="true"></i>Тактильный опыт</span> <span class="ml"><i class="dot" aria-hidden="true"></i>Личное присутствие</span></h1>
         <p class="hero__lead2">Мы исследуем другие культуры через непосредственное общение и&nbsp;аналоговые впечатления, которые делают мир шире, а&nbsp;жизнь&nbsp;— полнее.</p>
 
-        <div class="hero__cta"><a class="btn btn--accent" href="#start">С&nbsp;чего начнём знакомство? <i aria-hidden="true">↓</i></a></div>
+        <div class="hero__cta"><a class="btn btn--accent" href="#start">С&nbsp;чего начнём знакомство?&nbsp;<i aria-hidden="true">↓</i></a></div>
       </div>
 
       <!-- Африка из картинок -->
@@ -198,6 +224,7 @@
           <g clip-path="url(#africaClip)" id="collageTiles"></g>
           <use href="#africaShape" class="collage-outline"/>
           <g id="collagePops"></g>
+          <g id="collageDots"></g>
         </svg>
       </figure>
       </div>
@@ -287,7 +314,7 @@
 
       <div class="news__text">
         <p class="news__kicker">Рассылка</p>
-        <h2 class="news__title" id="newsTitle">Африка рядом&nbsp;— в&nbsp;твоём почтовом ящике</h2>
+        <h2 class="news__title" id="newsTitle">Африка&nbsp;рядом&nbsp;— в&nbsp;твоём почтовом&nbsp;ящике</h2>
         <p class="news__lead">Раз в&nbsp;месяц — новые гайды, истории масок и&nbsp;выставки, на&nbsp;которые стоит сходить. Без спама: только то, что хочется прочитать за&nbsp;чашкой кофе.</p>
       </div>
 
@@ -362,12 +389,27 @@
   </footer>
 
   <!-- Библиотеки для карты (только на главной) -->
-  <script src="https://cdn.jsdelivr.net/npm/d3-array@3"></script>
-  <script src="https://cdn.jsdelivr.net/npm/d3-geo@3"></script>
-  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
-  <script src="js/main.js?v=202612092200"></script>
-  <script src="js/collage.js?v=202612082300"></script>
-  <script src="js/cursor.js?v=202612092230"></script>
-  <script src="js/map.js?v=202612092205"></script>
+  <script>
+  /* Манифест «Живой разговор…» на первом экране: если самая длинная строка не влезает в экран телефона, шрифт чуть уменьшается */
+  (function () {
+    var h = document.querySelector('.hero__manifest'); if (!h) return;
+    function fit() {
+      h.style.fontSize = '';
+      var box = h.parentNode.clientWidth, w = h.scrollWidth;
+      if (w > box) h.style.fontSize = Math.floor(parseFloat(getComputedStyle(h).fontSize) * box / w * 0.98) + 'px';
+    }
+    fit();
+    window.addEventListener('resize', fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  })();
+  </script>
+  <!-- defer: страница показывается сразу, скрипты догружаются параллельно и выполняются по порядку -->
+  <script defer src="https://cdn.jsdelivr.net/npm/d3-array@3"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/d3-geo@3"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+  <script defer src="js/main.js?v=202612101000"></script>
+  <script defer src="js/collage.js?v=202612092340"></script>
+  <script defer src="js/cursor.js?v=202612092230"></script>
+  <script defer src="js/map.js?v=202612092205"></script>
 </body>
 </html>

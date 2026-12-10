@@ -356,3 +356,16 @@ body.cart-open .to-top { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .cart__count { animation: none !important; }
 }
+
+/* Без «висящих» слов: заголовки делятся на ровные строки, в абзацах не остаётся одно слово на последней строке */
+h1, h2, h3, h4 { text-wrap: balance; }
+p, li, legend, figcaption { text-wrap: pretty; }
+
+/* Перенос строк: текст всегда переходит на новую строку и не выходит за край экрана.
+   Длинное слово делится по слогам с дефисом, длинная ссылка или адрес почты переносится на следующую строку */
+body { overflow-wrap: break-word; }
+p, li, dd, blockquote, figcaption, legend, td, th { -webkit-hyphens: auto; hyphens: auto; }
+/* Заголовки на компьютере — целыми словами; на узком телефоне очень длинное слово тоже делится по слогам */
+@media (max-width: 599px) { h1, h2, h3, h4 { -webkit-hyphens: auto; hyphens: auto; } }
+/* Страховка на случай ошибки в вёрстке: страница не прокручивается вбок и не уменьшается на iPhone */
+html { overflow-x: clip; }

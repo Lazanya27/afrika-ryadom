@@ -221,6 +221,8 @@ window.ArCart = (function () {
   wish = wish.map(fixName).filter(function (n, i, a) { return a.indexOf(n) === i; });
   var topicsSet = form.querySelector('.news__topics');
   topicsSet.parentNode.insertBefore(cset, topicsSet.nextSibling);
+  /* в сообщении — не больше трёх стран, остальные — «и другие» */
+  function few(list) { return list.slice(0, 3).join(', ') + (list.length > 3 ? ' и другие' : ''); }
   function saveWish() { try { localStorage.setItem(WKEY, JSON.stringify(wish)); } catch (err) {} }
   function drawWish() {
     chipsBox.innerHTML = '';
@@ -262,7 +264,7 @@ window.ArCart = (function () {
     }
     wish = e.target.checked ? (wish.indexOf(n) < 0 ? wish.concat(n) : wish) : wish.filter(function (x) { return x !== n; });
     saveWish(); drawWish();
-    if (!form.hidden && wish.length) { msg.classList.remove('is-ok'); msg.textContent = 'Ждём гайды: ' + wish.join(', ') + '.'; }
+    if (!form.hidden && wish.length) { msg.classList.remove('is-ok'); msg.textContent = 'Ждём гайды: ' + few(wish) + '.'; }
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !listBox.hidden) { toggleList(false); addBtn.focus(); } });
   document.addEventListener('click', function (e) { if (!listBox.hidden && !e.target.closest('.wish-add')) toggleList(false); });
@@ -272,7 +274,7 @@ window.ArCart = (function () {
   document.addEventListener('ar:wish', function (e) {
     var n = e.detail && e.detail.name; if (!n) return; n = fixName(n);
     if (wish.indexOf(n) < 0) { wish.push(n); saveWish(); drawWish(); }
-    if (!form.hidden) { bump(); msg.classList.remove('is-ok'); msg.textContent = 'Добавили: ' + wish.join(', ') + '. Осталось вписать адрес.'; }
+    if (!form.hidden) { bump(); msg.classList.remove('is-ok'); msg.textContent = 'Добавили: ' + few(wish) + '. Осталось вписать адрес.'; }
     else {
       try { var sv = JSON.parse(localStorage.getItem(KEY) || 'null'); if (sv) { sv.countries = wish.slice(); localStorage.setItem(KEY, JSON.stringify(sv)); showDone(sv.topics, sv.email, sv.countries); } } catch (err) {}
     }
@@ -285,9 +287,12 @@ window.ArCart = (function () {
   function bump() { box.classList.remove('is-bump'); void box.offsetWidth; box.classList.add('is-bump'); }
   function showDone(list, email, cs) {
     form.hidden = true; done.hidden = false;
-    doneText.textContent = 'Будем писать ' + (list && list.length ? 'про ' + list.join(', ') : 'обо всём понемногу') +
-      (email ? ' на ' + email : '') + '.' + (cs && cs.length ? ' Отдельно сообщим о материалах: ' + cs.slice(0, 3).join(', ') + (cs.length > 3 ? ' и другие' : '') + '.' : '') +
-      ' Первое письмо прилетит, как только выйдет подходящий материал.';
+    var about = list && list.length ? 'про ' + list.join(', ') : 'обо всём понемногу';
+    var to = email ? ' на ' + email : '';
+    /* выбраны страны — пишем про гайды по ним; иначе — просто про темы рассылки */
+    doneText.textContent = cs && cs.length
+      ? 'Напишем' + to + ', когда выйдут гайды: ' + few(cs) + '. А пока будем рассказывать ' + about + '.'
+      : 'Будем писать ' + about + to + '. Первое письмо прилетит, как только выйдет новый гайд.';
   }
 
   input.addEventListener('focus', function () { box.classList.add('is-open'); });
@@ -442,8 +447,8 @@ window.ArCart = (function () {
   box.className = 'ck';
   box.setAttribute('role', 'region');
   box.setAttribute('aria-label', 'Уведомление о cookie');
-  box.innerHTML = '<p class="ck__text">Сайт использует cookie и хранит данные в браузере, чтобы работали корзина и подписка. ' +
-    'Оставаясь на сайте, ты соглашаешься с этим. Подробнее — в <a href="privacy.html#cookies">политике конфиденциальности</a>.</p>' +
+  box.innerHTML = '<p class="ck__text">Сайт использует cookie и хранит данные в браузере, чтобы работали корзина и подписка. ' +
+    'Оставаясь на сайте, ты соглашаешься с этим. Подробнее — в <a href="privacy.html#cookies">политике конфиденциальности</a>.</p>' +
     '<button type="button" class="ck__ok">Понятно</button>';
   document.body.appendChild(box);
   requestAnimationFrame(function () { requestAnimationFrame(function () { box.classList.add('is-on'); }); });
