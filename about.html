@@ -19,7 +19,7 @@
   <script>document.documentElement.classList.add('js')</script>
   <style>
   /* «О проекте»: фото слева от текста (стили только этой страницы) */
-  .about { align-items: flex-start; min-height: 0; }
+  .about { align-items: flex-start; min-height: 0; padding-top: clamp(20px, 3vw, 40px); } /* текст и фото сразу под шапкой */
   .about h1 { margin-top: 0; }
   .about__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .about__photo { margin: 0; max-width: 420px; }
@@ -47,6 +47,7 @@
           <div class="nav__drop-list">
             <a href="checklists.html#articles">Статьи о странах</a>
             <a href="checklists.html#ready">Чек-листы</a>
+            <a href="checklists.html#where">Африка вне Африки</a>
           </div>
         </div>
         <div class="nav__drop" data-section="art">
@@ -55,7 +56,6 @@
             <a href="art.html#traditional">Традиции</a>
             <a href="art.html#modern">Современность</a>
             <a href="art.html#gallery">Виртуальная галерея</a>
-            <a href="art.html#where">Куда сходить</a>
           </div>
         </div>
         <div class="nav__drop" data-section="shop">

@@ -74,6 +74,13 @@ button,input{font:inherit;color:inherit}
 #art .item__ph,#books .item__ph{aspect-ratio:1/1;background:#EFE5D3}
 #art .item__ph img,#books .item__ph img{object-fit:contain}
 #art .item__body,#books .item__body{padding:14px 14px 16px;gap:4px}
+/* Цена и «В корзину» — сразу под картинкой и названием, описание ниже: целевое действие не уходит вниз карточки */
+#art .item__tag,#books .item__tag{order:0}
+#art .item__name,#books .item__name{order:1}
+#art .item__price,#books .item__price{order:2;margin-top:2px}
+#art .item__acts,#books .item__acts{order:3;margin-top:6px;margin-bottom:8px}
+#art .item__origin,#books .item__origin{order:4}
+#art .item__unique,#books .item__unique{order:5}
 #art .item__price,#books .item__price{font-size:18px;padding-top:6px}
 #art .item__acts .btn,#books .item__acts .btn{min-height:42px;font-size:14px}
 #art .item__origin,#books .item__origin{font-size:14px}
@@ -118,7 +125,7 @@ button,input{font:inherit;color:inherit}
 .section__lead{max-width:900px;font-size:18px;margin-bottom:28px}
 
 /* ---------- Constructor ---------- */
-.builder{background:var(--g-black);color:var(--g-latte);border-radius:28px;margin:0 12px;padding:72px 0}
+.builder{background:var(--g-black);color:var(--g-latte);border-radius:28px;margin:0 12px;padding:44px 0 56px}
 .builder .kicker{color:var(--g-gold)}
 .builder__grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:start}
 .q{margin-bottom:36px;border:0}
@@ -157,9 +164,17 @@ button,input{font:inherit;color:inherit}
 .summary__note{font-size:13px;color:#6f6262;margin-bottom:18px;min-height:1.4em}
 .summary .gbtn{width:100%}
 
+/* ---------- Выпадающий список стран в конструкторе ---------- */
+.csel{position:relative;max-width:520px}
+.csel__sel{appearance:none;-webkit-appearance:none;display:block;width:100%;min-height:56px;padding:0 52px 0 20px;border-radius:999px;border:2px solid var(--g-latte);background:transparent;color:var(--g-latte);font:600 17px/1.2 var(--font-head);cursor:pointer}
+.csel__sel:focus-visible{outline:3px solid var(--g-gold);outline-offset:3px}
+.csel__sel option,.csel__sel optgroup{color:#100D0B;background:#FFF8E7}
+.csel__arr{position:absolute;right:22px;top:28px;transform:translateY(-50%);pointer-events:none;color:var(--g-latte);font-size:14px}
+.csel .cpick__soon{margin-top:14px}
 /* ---------- Гайд по стране: карточка с обложкой ---------- */
+.gcard-guide[hidden]{display:none}
 .gcard-guide{background:var(--g-latte);color:var(--g-black);border-radius:var(--g-r);overflow:hidden}
-.gcover{position:relative;aspect-ratio:4/3;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:24px;background:var(--g-fuchsia);color:#FFF8E7;transition:background .25s}
+.gcover{position:relative;aspect-ratio:16/9;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:24px;background:var(--g-fuchsia);color:#FFF8E7;transition:background .25s}
 .gcover.is-empty{background:#E9E1D2;color:var(--g-taupe)}
 .gcover__kicker{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
 .gcover__name{font-family:var(--g-display);font-weight:800;font-size:clamp(24px,1.2vw + 16px,34px);line-height:1.1;text-transform:uppercase;letter-spacing:.01em}
@@ -313,7 +328,7 @@ button,input{font:inherit;color:inherit}
   .ghero p{color:var(--text);font-size:17px}
   .ghero__cta .gbtn{width:100%}
   .section{padding:40px 0}
-  .builder{margin:0 8px;padding:48px 0;border-radius:22px}
+  .builder{margin:0 8px;padding:28px 0 40px;border-radius:22px}
   .builder .wrap{padding:0 16px}
   .gcards{grid-template-columns:1fr}
   .mod label{padding:14px;gap:12px}
@@ -375,6 +390,7 @@ button,input{font:inherit;color:inherit}
           <div class="nav__drop-list">
             <a href="checklists.html#articles">Статьи о странах</a>
             <a href="checklists.html#ready">Чек-листы</a>
+            <a href="checklists.html#where">Африка вне Африки</a>
           </div>
         </div>
         <div class="nav__drop" data-section="art">
@@ -383,7 +399,6 @@ button,input{font:inherit;color:inherit}
             <a href="art.html#traditional">Традиции</a>
             <a href="art.html#modern">Современность</a>
             <a href="art.html#gallery">Виртуальная галерея</a>
-            <a href="art.html#where">Куда сходить</a>
           </div>
         </div>
         <div class="nav__drop is-current" data-section="shop">
@@ -437,17 +452,17 @@ button,input{font:inherit;color:inherit}
   <section class="builder" id="builder" data-sec="guides">
     <div class="wrap">
       <span class="kicker reveal">Гайды для путешественников</span>
-      <h2 class="reveal" style="font-size:clamp(26px, 1.6vw + 18px, 40px);line-height:1.12;max-width:none;margin-bottom:36px">Гайд по&nbsp;стране</h2>
+      <h2 class="reveal" style="font-size:clamp(26px, 1.6vw + 18px, 40px);line-height:1.12;max-width:none;margin-bottom:20px">Гайд по&nbsp;стране</h2>
       <div class="builder__grid">
         <form id="builderForm" class="reveal" onsubmit="return false">
           <fieldset class="q">
-            <legend>Выбери страну<small>Популярные направления или любая из&nbsp;54 стран Африки</small></legend>
+            <legend>Выбери страну<small>Гайды есть по&nbsp;Танзании, Марокко и&nbsp;Египту. По&nbsp;другим странам можно оставить запрос</small></legend>
             <div class="chips" id="countries"></div>
           </fieldset>
         </form>
 
         <!-- Гайд по выбранной стране: обложка, цена и «Что внутри» -->
-        <aside class="gcard-guide" id="guideCard" aria-live="polite">
+        <aside class="gcard-guide" id="guideCard" aria-live="polite" hidden>
           <div class="gcover" id="gCover">
             <span class="gcover__kicker">Гайд</span>
             <span class="gcover__name" id="gName">Выбери страну</span>
@@ -458,13 +473,6 @@ button,input{font:inherit;color:inherit}
               <strong class="gcard-guide__price" id="gPrice">—</strong>
               <button class="gbtn gbtn--accent" id="addGuide" type="button" disabled>В корзину</button>
             </div>
-            <button class="gmore" id="gMore" type="button" aria-expanded="false" aria-controls="gInside">Что внутри <i aria-hidden="true">▾</i></button>
-            <ul class="ginside" id="gInside" hidden>
-              <li><b>Маршруты по&nbsp;дням</b><span>Логистика и&nbsp;все точки на&nbsp;карте</span></li>
-              <li><b>Где жить и&nbsp;где поесть</b><span>Отели, кафе и&nbsp;рынки на&nbsp;разный бюджет</span></li>
-              <li><b>Организация поездки</b><span>Визы, связь, деньги, транспорт</span></li>
-              <li><b>Места не&nbsp;из&nbsp;туристических топов</b><span>То, что обычно пропускают</span></li>
-            </ul>
           </div>
         </aside>
       </div>
@@ -844,6 +852,7 @@ function renderSummary(){
   const {country} = readBuilder();
   document.getElementById('gName').textContent = country ? country.name : 'Выбери страну';
   document.getElementById('gCover').classList.toggle('is-empty', !country);
+  document.getElementById('guideCard').hidden = !country; /* карточка появляется, только когда страна выбрана */
   document.getElementById('gPrice').textContent = country ? rub(GUIDE_PRICE) : '—';
   const btn = document.getElementById('addGuide');
   btn.disabled = !country;
@@ -857,11 +866,6 @@ document.getElementById('addGuide').addEventListener('click', ()=>{
   Cart.add({id, title:'Гайд: '+country.name, sub:'Маршруты · где жить и поесть · организация поездки', price:GUIDE_PRICE});
   showToast('Гайд добавлен в корзину',true);
   renderSummary();
-});
-/* «Что внутри» — раскрывается и сворачивается */
-document.getElementById('gMore').addEventListener('click', e=>{
-  const b=e.currentTarget, list=document.getElementById('gInside'), open=list.hidden;
-  list.hidden=!open; b.setAttribute('aria-expanded', open?'true':'false');
 });
 
 /* ---------- Поиск страны: 54 страны Африки, подсказки по мере ввода ----------
@@ -969,7 +973,42 @@ function cpickInit(chipsWrap, radioPrefix, below){
   /* выбор чипом — показываем страну и в поле */
   chipsWrap.addEventListener('change',e=>{ const c=COUNTRIES.find(x=>x.id===e.target.value); if(c){ inp.value=c.name; soon.hidden=true; syncClear(); } });
 }
-cpickInit(document.getElementById('countries'),'c-',true);
+/* Конструктор гайда: одна строка «Выбери страну» с выпадающим списком.
+   Сверху — страны, по которым гайд уже есть, ниже — остальные по регионам (для них — «Запрос гайда»).
+   Скрытые радиокнопки #c-… остаются: по ним работают карточка гайда и ссылки вида shop.html#guide-ma */
+(function(){
+  const wrap=document.getElementById('countries');
+  wrap.hidden=true;
+  const box=document.createElement('div'); box.className='csel';
+  const opt=(v,t)=>`<option value="${v}">${t}</option>`;
+  let html='<option value="" disabled selected>Выбери страну</option><optgroup label="Есть гайд">'+COUNTRIES.map(c=>opt(c.id,c.name)).join('')+'</optgroup>';
+  AFRICA.forEach(([reg,list])=>{
+    const cs=list.map(n=>n.split('|')[0]).filter(n=>!AVAILABLE[n]).sort((a,b)=>a.localeCompare(b,'ru'));
+    if(cs.length) html+=`<optgroup label="${reg} — гайда пока нет">`+cs.map(n=>opt('soon:'+n,n)).join('')+'</optgroup>';
+  });
+  box.innerHTML=`<select class="csel__sel" aria-label="Выбери страну">${html}</select><span class="csel__arr" aria-hidden="true">▾</span><div class="cpick__soon" hidden></div>`;
+  wrap.parentNode.insertBefore(box, wrap);
+  const sel=box.querySelector('select'), soon=box.querySelector('.cpick__soon');
+  sel.addEventListener('change',()=>{
+    const v=sel.value;
+    if(v.indexOf('soon:')===0){
+      const name=v.slice(5);
+      wrap.querySelectorAll('input:checked').forEach(r=>r.checked=false);
+      wrap.dispatchEvent(new Event('change',{bubbles:true}));
+      const asked=window.arRequest && window.arRequest.has(name);
+      soon.innerHTML=`Гайда по стране «${name}» пока нет. Оставь запрос — напишем, когда он выйдет, и учтём твои пожелания.<br><button class="gbtn gbtn--accent" type="button">${asked?'✓ Запрос отправлен — дополнить':'Хочу гайд: '+name}</button>`;
+      soon.hidden=false;
+      const btn=soon.querySelector('button');
+      btn.onclick=()=>{ if(window.arRequest) window.arRequest.open({countries:[name], kind:'travel'}); };
+      document.addEventListener('ar:requested', e=>{ if(btn.isConnected && e.detail.countries.includes(name)) btn.textContent='✓ Запрос отправлен — дополнить'; });
+    } else {
+      soon.hidden=true;
+      const r=document.getElementById('c-'+v); if(r && !r.checked){ r.checked=true; wrap.dispatchEvent(new Event('change',{bubbles:true})); }
+    }
+  });
+  /* страну выбрали иначе (ссылка #guide-…) — показываем её и в списке */
+  wrap.addEventListener('change',e=>{ if(e.target.name==='country' && e.target.checked){ sel.value=e.target.value; soon.hidden=true; } });
+})();
 /* ================= ПОДРОБНЕЕ: окно с описанием товара ================= */
 (function(){
   const box=document.getElementById('itm'); if(!box) return;
@@ -1011,7 +1050,7 @@ function route(){
   if(h==='#cart'){ location.replace('cart.html'); return; }
   if(h.indexOf('#guide-')===0){
     const r = document.getElementById('c-'+h.slice(7));
-    if(r){ r.checked = true; renderSummary(); document.getElementById('builder').scrollIntoView({behavior:'smooth'}); }
+    if(r){ r.click(); renderSummary(); document.getElementById('builder').scrollIntoView({behavior:'smooth'}); }
   }
 }
 window.addEventListener('hashchange', route);
