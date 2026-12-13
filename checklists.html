@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Unbounded:wght@400;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/layout.css?v=202612101430">
+  <link rel="stylesheet" href="css/layout.css?v=202612131900">
   <link rel="stylesheet" href="css/style.css?v=202612092210">
   <style>
 /* Страница «Чек-листы»: стили только этой страницы (общие — в css/style.css) */
@@ -413,7 +413,8 @@ main section h2.reveal{font-size:clamp(26px, 1.6vw + 18px, 40px);line-height:1.1
     <div class="wrap">
       <span class="kicker reveal">Статьи о странах</span>
       <h2 class="reveal">Скоро здесь появятся статьи</h2>
-      <p class="section__lead reveal" style="max-width:none">Рассказы о странах, их культуре и людях — чтобы ехать подготовленным. Подпишись на рассылку внизу страницы, и мы напишем, когда выйдут первые статьи.</p>
+      <p class="section__lead reveal" style="max-width:none">Рассказы о странах, их культуре и людях — чтобы ехать подготовленным. Напиши, о&nbsp;какой стране или теме тебе интересно прочитать, — пришлём, когда статья выйдет.</p>
+      <button class="gbtn gbtn--accent reveal" type="button" onclick="window.arRequest&&window.arRequest.open({kind:'articles'})">Предложить тему</button>
     </div>
   </section>
 
@@ -510,7 +511,7 @@ main section h2.reveal{font-size:clamp(26px, 1.6vw + 18px, 40px);line-height:1.1
         <p class="footer__claim" style="margin-top:10px;font-weight:700">Об&nbsp;Африке&nbsp;— без клише и&nbsp;стереотипов.</p>
       </div>
       <nav class="footer__nav" aria-label="Меню в подвале">
-        <a href="shop.html#builder">Собрать гайд</a>
+        <a href="shop.html#builder">Гайды по странам</a>
         <a href="checklists.html">Чек-листы</a>
         <a href="index.html#map">Карта по темам</a>
         <a href="art.html">Искусство и культура</a>
@@ -560,11 +561,6 @@ const COUNTRIES = [
   {id:'tz-zanz', name:'Танзания (только Занзибар)'},
   {id:'ma',      name:'Марокко'},
   {id:'eg',      name:'Египет'}
-];
-const MODULES = [
-  {id:'routes',  name:'Туристические маршруты', hint:'Дни, логистика, точки на карте', price:490},
-  {id:'culture', name:'Культурный досуг: галереи и музеи', hint:'Адреса, часы, что смотреть', price:490},
-  {id:'food',    name:'Знакомство с локальной кухней', hint:'Блюда, рынки, где попробовать', price:490}
 ];
 const BUNDLE_PRICE = 1190; // все три темы
 const READY = [
@@ -741,7 +737,7 @@ function renderCart(){
   const body = document.getElementById('cartBody'), foot = document.getElementById('cartFoot');
   const items = Cart.get();
   if(!items.length){
-    body.innerHTML = '<div class="c-empty">Корзина пока пуста.<br><br><a href="#builder" class="gbtn gbtn--accent" data-cart-close>Собрать гайд</a></div>';
+    body.innerHTML = '<div class="c-empty">Корзина пока пуста.<br><br><a href="shop.html#builder" class="gbtn gbtn--accent">Выбрать гайд</a></div>';
     foot.innerHTML = ''; return;
   }
   /* Культурологическое описание (+199 ₽) — дополнительная опция к маскам, выбирается прямо в корзине */
@@ -832,7 +828,7 @@ function setReadyCountry(id){
 rcWrap.addEventListener('change', e=>{ setReadyCountry(e.target.value); });
 /* ---------- Поиск страны: 54 страны Африки, подсказки по мере ввода ----------
    AVAILABLE — какие страны уже есть в магазине (id из COUNTRIES). Добавишь гайд по новой стране —
-   добавь её в COUNTRIES и сюда. Остальные страны показываются с пометкой «скоро» и ведут в подписку. */
+   добавь её в COUNTRIES и сюда. Остальные страны показываются с пометкой «скоро» и открывают «Запрос гайда». */
 const AFRICA = [
   ['Северная Африка',['Алжир','Египет','Ливия','Марокко','Судан','Тунис']],
   ['Западная Африка',['Бенин','Буркина-Фасо','Кабо-Верде|Острова Зелёного Мыса','Кот-д\'Ивуар|Берег Слоновой Кости','Гамбия','Гана','Гвинея','Гвинея-Бисау','Либерия','Мали','Мавритания','Нигер','Нигерия','Сенегал|Дакар','Сьерра-Леоне','Того']],
@@ -904,13 +900,15 @@ function cpickInit(chipsWrap, radioPrefix, below){
       const r=document.getElementById(radioPrefix+d.id); if(r && !r.checked) r.click();
     } else {
       inp.value=d.soon;
-      const inList=(window.arWishList?window.arWishList():[]).includes(d.soon);
-      soon.innerHTML=`Гайда по стране «${d.soon}» пока нет. Добавь её в подписку — напишем, когда гайд выйдет.<br><button class="gbtn gbtn--accent" type="button">${inList?'✓ Уже в подписке':'Хочу гайд: '+d.soon}</button>`;
+      /* страна без гайда: снимаем прежний выбор, чтобы ниже не висел гайд по другой стране */
+      chipsWrap.querySelectorAll('input[type=radio]:checked').forEach(r=>{ r.checked=false; });
+      chipsWrap.dispatchEvent(new Event('change',{bubbles:true}));
+      const asked=window.arRequest && window.arRequest.has(d.soon);
+      soon.innerHTML=`Гайда по стране «${d.soon}» пока нет. Оставь запрос — напишем, когда он выйдет, и учтём твои пожелания.<br><button class="gbtn gbtn--accent" type="button">${asked?'✓ Запрос отправлен — дополнить':'Хочу гайд: '+d.soon}</button>`;
       soon.hidden=false;
-      soon.querySelector('button').onclick=e=>{
-        document.dispatchEvent(new CustomEvent('ar:wish',{detail:{name:d.soon}}));
-        e.target.textContent='✓ В подписке — она внизу страницы';
-      };
+      const btn=soon.querySelector('button');
+      btn.onclick=()=>{ if(window.arRequest) window.arRequest.open({countries:[d.soon], kind:'travel'}); };
+      document.addEventListener('ar:requested', e=>{ if(btn.isConnected && e.detail.countries.includes(d.soon)) btn.textContent='✓ Запрос отправлен — дополнить'; });
     }
   }
   function move(dlt){
@@ -1049,6 +1047,6 @@ route();
 
 }
   </script>
-  <script src="js/main.js?v=202612092200"></script>
+  <script src="js/main.js?v=202612131900"></script>
 </body>
 </html>

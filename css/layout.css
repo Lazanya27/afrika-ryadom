@@ -263,21 +263,9 @@ body.cart-open .to-top { display: none; }
 .news__topics input:checked + span { background: var(--black); color: var(--bg); }
 .news__topics input:checked + span::before { content: "✓"; }
 .news__topics input:focus-visible + span { outline: 3px solid var(--gold); outline-offset: 2px; }
-/* Подписка на гайды по странам: «Добавить ещё» раскрывает список с галочками */
-.news__countries .wish-chips { display: contents; }
-.wish-add { flex: 1 1 100%; }
-.wish-add__btn { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 4px; background: none; border: 0; font: 700 14px/1 var(--font-head); color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
-.wish-add__btn::before { content: "+"; font-weight: 800; text-decoration: none; }
-.wish-add__btn i { display: inline-block; font-style: normal; font-size: 11px; transition: transform .2s; }
-.wish-add__btn[aria-expanded="true"] i { transform: rotate(180deg); }
-.wish-list { margin-top: 8px; max-height: 260px; overflow-y: auto; overscroll-behavior: contain; padding: 6px; background: #fff; border: 2px solid var(--black); border-radius: 14px; display: grid; grid-template-columns: 1fr; }
-.wish-list[hidden] { display: none; }
-@media (min-width: 520px) { .wish-list { grid-template-columns: 1fr 1fr; } }
-.news__topics .wish-opt { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 4px 10px; border-radius: 8px; }
-.news__topics .wish-opt:hover { background: rgba(200, 11, 131, .08); }
-.news__topics .wish-opt input { position: static; opacity: 1; pointer-events: auto; flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
-.news__topics .wish-opt b { font: 500 15px/1.25 var(--font-body, inherit); }
-
+/* Под текстом рассылки: ссылка на «Запрос гайда» */
+.news__ask { margin-top: 14px; font-size: 14px; line-height: 1.45; color: var(--taupe); }
+.news__ask-btn { padding: 0; background: none; border: 0; font: inherit; font-weight: 700; color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 
 .news__row { display: flex; gap: 8px; margin-top: 16px; padding: 5px; background: #fff; border: 2px solid var(--black); border-radius: 99px; }
 .news__row input { flex: 1; min-width: 0; min-height: 46px; padding: 0 16px; border: 0; background: transparent; font: 500 16px var(--font-text); color: var(--black); outline: none; }
@@ -382,3 +370,38 @@ p, li, dd, blockquote, figcaption, legend, td, th { -webkit-hyphens: auto; hyphe
 .footer p, .footer__social-title, .footer__claim { -webkit-hyphens: manual; hyphens: manual; }
 /* Страховка на случай ошибки в вёрстке: страница не прокручивается вбок и не уменьшается на iPhone */
 html { overflow-x: clip; }
+
+/* ================= Окно «Запрос гайда» (js/main.js → window.arRequest) ================= */
+html.rq-open { overflow: hidden; }
+html.rq-open .ck { display: none; } /* плашка cookie не перекрывает окно запроса */
+.rq { position: fixed; inset: 0; z-index: 300; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.rq[hidden] { display: none; }
+.rq__back { position: absolute; inset: 0; background: rgba(16, 13, 11, .55); }
+.rq__box { position: relative; width: min(560px, 100%); max-height: calc(100dvh - 32px); overflow-y: auto; overscroll-behavior: contain;
+  background: var(--bg); color: var(--text); border-radius: 22px; padding: clamp(22px, 4vw, 34px); box-shadow: 0 24px 60px rgba(0, 0, 0, .25); }
+.rq__x { position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--black); background: transparent; font-size: 24px; line-height: 1; color: var(--black); cursor: pointer; }
+.rq__kicker { font: 700 12px/1.2 var(--font-head); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0 52px 8px 0; }
+.rq__title { font: 800 clamp(22px, 1.2vw + 16px, 28px)/1.15 var(--font-head); color: var(--black); margin: 0 52px 8px 0; }
+.rq__lead { font-size: 15px; line-height: 1.45; margin: 0 0 18px; }
+.rq__field { display: block; margin-bottom: 16px; }
+.rq__label { display: block; font: 700 14px/1.3 var(--font-head); color: var(--black); margin-bottom: 8px; }
+.rq__label small { font-weight: 500; color: var(--taupe); }
+.rq__chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.rq__chip { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 14px; border-radius: 999px; border: 0; background: var(--black); color: var(--bg); font: 600 14px/1 var(--font-head); cursor: pointer; }
+.rq__chip span { font-size: 17px; opacity: .8; }
+.rq__none { font-size: 14px; color: var(--taupe); line-height: 38px; }
+.rq__add, .rq__form textarea, .rq__form input[type=email] { display: block; width: 100%; min-height: 48px; padding: 12px 16px; border: 1.5px solid var(--pebble); border-radius: 14px; background: #fff; font: 16px/1.4 var(--font-text); color: var(--text); }
+.rq__form textarea { resize: vertical; min-height: 92px; }
+.rq__add:focus, .rq__form textarea:focus, .rq__form input[type=email]:focus { outline: none; border-color: var(--black); }
+.rq__form .is-bad, .rq__add.is-bad { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(200, 11, 131, .15); }
+.rq__consent { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.4; margin: 4px 0 10px; }
+.rq__consent input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
+.rq__consent input.is-bad { outline: 2px solid var(--accent); outline-offset: 2px; }
+.rq__consent a { color: inherit; }
+.rq__err { min-height: 1.3em; margin: 0 0 10px; font-size: 14px; font-weight: 600; color: var(--accent); }
+.rq__send { width: 100%; min-height: 52px; border: 0; border-radius: 999px; background: var(--accent); color: #FFF8E7; font: 700 16px/1 var(--font-head); cursor: pointer; }
+.rq__send:focus-visible, .rq__x:focus-visible, .rq__chip:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+@media (max-width: 599px) {
+  .rq { align-items: flex-end; padding: 0; }
+  .rq__box { border-radius: 22px 22px 0 0; max-height: 92dvh; }
+}

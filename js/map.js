@@ -66,14 +66,18 @@
   var FLIGHTS_UPD = 'декабрь 2026';
 
   var SOON = {
-    text: 'Гайда по этой стране пока нет. Нажми кнопку — страна добавится в подписку, и мы напишем, когда гайд выйдет. Можно отметить несколько стран.',
+    text: 'Гайда по этой стране пока нет. Оставь запрос — напишем, когда он выйдет, и учтём твои пожелания. В запрос можно добавить несколько стран.',
     link: '#news', cta: 'Хочу гайд'
   };
-  /* Страны без гайда → в список подписки (его показывает блок рассылки, js/main.js) */
-  linkEl.addEventListener('click', function () {
+  /* Страны без гайда → окно «Запрос гайда» (js/main.js, window.arRequest) */
+  linkEl.addEventListener('click', function (e) {
     var w = linkEl.dataset.wish; if (!w) return;
-    document.dispatchEvent(new CustomEvent('ar:wish', { detail: { name: w } }));
-    linkEl.textContent = '✓ ' + w + ' — в подписке';
+    e.preventDefault();
+    if (window.arRequest) window.arRequest.open({ countries: [w], kind: 'travel' });
+  });
+  document.addEventListener('ar:requested', function (e) {
+    var w = linkEl.dataset.wish;
+    if (w && e.detail.countries.indexOf(w) > -1) linkEl.textContent = '✓ Запрос отправлен: ' + w;
   });
 
   var chips = document.getElementById('mapChips');
@@ -135,8 +139,8 @@
     if (INFO[id]) { delete linkEl.dataset.wish; linkEl.textContent = info.cta; }
     else {
       linkEl.dataset.wish = name;
-      var inList = (window.arWishList ? window.arWishList() : []).indexOf(name) > -1;
-      linkEl.textContent = inList ? '✓ ' + name + ' — в подписке' : 'Хочу гайд: ' + name;
+      var asked = window.arRequest && window.arRequest.has(name);
+      linkEl.textContent = asked ? '✓ Запрос отправлен: ' + name : 'Хочу гайд: ' + name;
     }
     var box = document.getElementById('mapThemes');
     if (!box) { box = document.createElement('div'); box.id = 'mapThemes'; box.className = 'map-themes'; nameEl.parentNode.insertBefore(box, textEl); }
