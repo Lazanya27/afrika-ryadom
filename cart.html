@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Корзина — Африка рядом</title>
+  <meta name="description" content="Корзина: гайды, арт-объекты и книги «Африки рядом».">
+  <meta name="robots" content="noindex">
+  <meta property="og:title" content="Магазин — Африка рядом">
+  <meta property="og:description" content="Гайды для поездки в Африку, арт-объекты и книги — всё в одном магазине.">
+  <meta property="og:image" content="https://lazanya27.github.io/afrika-ryadom/img/hero_og.jpg">
+  <meta property="og:url" content="https://lazanya27.github.io/afrika-ryadom/shop.html">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23C80B83%22/%3E%3Ctext x=%2232%22 y=%2246%22 text-anchor=%22middle%22 font-family=%22Arial,Helvetica,sans-serif%22 font-size=%2242%22 font-weight=%22700%22 fill=%22%23FFF8E7%22%3E%D0%90%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Unbounded:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/layout.css?v=202612131910">
+  <link rel="stylesheet" href="css/style.css?v=202612092210">
+  <style>
+/* Страница «Гайды и чек-листы»: стили только этой страницы (общие — в css/style.css) */
+
+:root{
+  --g-latte:#FFF8E7; --g-black:#100D0B; --g-fuchsia:#C80B83; --g-gold:#C5AF0A;
+  --g-ochre:#BB8757; --g-taupe:#A58D8D; --g-ochre-soft:#EFE0C8;
+  --g-text:var(--font-text); --g-display:var(--font-head);
+  --g-wrap:1180px; --g-r:16px;
+}
+body.lock{overflow:hidden}
+button,input{font:inherit;color:inherit}
+.gp h1,.gp h2,.gp h3{font-family:var(--g-display);font-weight:800;line-height:1.1;letter-spacing:-.01em;color:inherit}
+.wrap{max-width:var(--g-wrap);margin:0 auto;padding:0 20px}
+.kicker{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--g-fuchsia);margin-bottom:14px}
+.gbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:999px;border:2px solid var(--g-black);background:var(--g-black);color:var(--g-latte);font-weight:700;cursor:pointer;text-decoration:none;transition:transform .2s,background .2s,border-color .2s}
+.gbtn:hover{transform:translateY(-2px)}
+.gbtn--accent{background:var(--g-fuchsia);border-color:var(--g-fuchsia);color:#FFF8E7}
+.gbtn--ghost{background:transparent;color:var(--g-black)}
+.gbtn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+:focus-visible{outline:3px solid var(--g-gold);outline-offset:3px}
+
+/* ---------- Hero ---------- */
+.ghero{padding:72px 0 56px}
+.ghero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.ghero h1{font-size:clamp(34px,6vw,72px);margin-bottom:22px}
+.ghero h1 em{font-style:normal;color:var(--g-fuchsia)}
+.ghero p{color:var(--text);font-size:19px;max-width:520px;margin-bottom:30px}
+.ghero__cta{display:flex;flex-wrap:wrap;gap:12px}
+
+.gph{position:relative;border-radius:var(--g-r);overflow:hidden;display:flex;align-items:flex-end;min-height:220px;color:var(--g-latte)}
+.gph figcaption{position:relative;z-index:1;margin:14px;padding:6px 12px;border-radius:999px;background:rgba(19,18,17,.75);font-size:13px}
+.gph--hero{min-height:420px;background:radial-gradient(circle at 70% 30%,var(--g-fuchsia) 0 18%,transparent 19%),linear-gradient(160deg,var(--g-ochre),var(--g-taupe) 55%,var(--g-black))}
+.gph--hero::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 22px,rgba(255,252,234,.06) 22px 24px)}
+
+
+
+/* ---------- Магазин: шапка страницы и фильтр разделов ---------- */
+.shero{padding:56px 0 20px}
+.shero h1{font-size:clamp(32px,5.4vw,64px);max-width:16ch;margin-bottom:16px}
+.shero p{font-size:18px;max-width:560px;color:var(--text)}
+.sfilter{position:sticky;top:var(--bar-h,68px);z-index:40;background:rgba(255,248,231,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid rgba(185,169,154,.35);margin-bottom:24px}
+.sfilter__row{display:flex;gap:8px;padding:12px 0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.sfilter__row::-webkit-scrollbar{display:none}
+.sfilter__chip{flex:none;min-height:42px;padding:0 18px;border-radius:999px;border:1.5px solid var(--pebble);background:transparent;font:600 14px/1 var(--font-head);color:var(--g-black);cursor:pointer;white-space:nowrap;transition:background .2s,border-color .2s,color .2s}
+.sfilter__chip:hover{border-color:var(--g-black)}
+.sfilter__chip[aria-pressed="true"]{background:var(--g-black);border-color:var(--g-black);color:var(--g-latte)}
+[data-sec][hidden]{display:none!important}
+/* названия товаров в карточках: размер карточки, а не заголовка раздела */
+.c-opt{display:flex;gap:8px;align-items:flex-start;margin:8px 0 2px;padding:8px 10px;border-radius:10px;background:var(--g-ochre-soft);font-size:13px;line-height:1.35;cursor:pointer}
+.c-opt input{flex:none;width:16px;height:16px;margin-top:1px;accent-color:var(--g-fuchsia)}
+.c-opt b{white-space:nowrap;display:inline}
+/* карточки товаров: квадратное фото, 4 в ряд на компьютере, 2 на телефоне */
+#art .shop__grid,#books .shop__grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media (max-width:1023px){#art .shop__grid,#books .shop__grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){#art .shop__grid,#books .shop__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+#art .item__ph,#books .item__ph{aspect-ratio:1/1;background:#EFE5D3}
+#art .item__ph img,#books .item__ph img{object-fit:contain}
+#art .item__body,#books .item__body{padding:14px 14px 16px;gap:4px}
+#art .item__price,#books .item__price{font-size:18px;padding-top:6px}
+#art .item__acts .btn,#books .item__acts .btn{min-height:42px;font-size:14px}
+#art .item__origin,#books .item__origin{font-size:14px}
+#books .item__about p{aspect-ratio:1/1;font-size:14px}
+@media (max-width:760px){#art .item__origin,#books .item__origin{font-size:13px}#art .item__body,#books .item__body{padding:12px}}
+.section .item__name{font-size:clamp(15px,.4vw + 12px,17px);line-height:1.25;margin-bottom:0;letter-spacing:0}
+.section .item__body h2{margin-bottom:0}
+[data-sec]{scroll-margin-top:calc(var(--bar-h,68px) + 76px)}
+.nw{white-space:nowrap}
+@media (max-width:600px){.shero{padding:36px 0 12px}.sfilter__row{gap:6px;padding:8px 0}.sfilter__chip{padding:0 14px;min-height:38px}
+  /* на телефоне фильтр — одна строка с прокруткой вбок, чтобы не занимал полэкрана */
+  .sfilter .wrap{padding-right:0}.sfilter__row{padding-right:20px}}
+
+/* ---------- Подарок за подписку ---------- */
+.gift{padding:8px 0 40px}
+.gift__card{position:relative;display:grid;grid-template-columns:auto minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center;background:#fff;border:2px solid var(--g-black);border-radius:var(--g-r);padding:28px 32px;box-shadow:8px 8px 0 var(--g-fuchsia)}
+.gift__badge{width:96px;height:96px;border-radius:50%;background:var(--g-fuchsia);display:grid;place-items:center;transform:rotate(-12deg); color:#FFF8E7}
+/* В блоке два веса: 800 — заголовок и значок, 700 — надзаголовок, подзаголовок, кнопка; текст — обычный 400 */
+.gift__badge span{font-family:var(--g-display);font-weight:800;font-size:24px;color:#FFF8E7}
+.gift h2{font-size:clamp(24px,3vw,34px);margin-bottom:10px}
+.gift__sub{font-size:18px;line-height:1.35;font-weight:700;color:var(--g-black);margin-bottom:8px}
+.gift__lead{font-size:16px;font-weight:400;color:#4a4443}
+.gift__form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.gift__form input{min-height:50px;padding:0 18px;border:2px solid var(--g-black);border-radius:999px;background:var(--g-latte);font-size:16px;min-width:0}
+.gift__form input:focus{outline:none;border-color:var(--g-fuchsia)}
+.gift__form button{min-height:50px;padding:0 22px;border:0;border-radius:999px;background:var(--g-black);color:var(--g-latte);font-weight:700;cursor:pointer;white-space:nowrap}
+.gift__form button:hover{background:var(--g-fuchsia);color:#FFF8E7}
+/* Под формой — только тихая юридическая строка; сообщение появляется лишь после отправки */
+.gift__legal{grid-column:1/-1;font-size:12px;line-height:1.45;font-weight:400;color:#8a7d7d;margin-top:2px}
+.gift__legal a{color:inherit}
+.gift__msg{grid-column:1/-1;font-size:14px;font-weight:400}
+.gift__msg:empty{display:none}
+.gift__msg.ok{color:var(--g-black);font-weight:700}
+.gift__msg.err{color:var(--g-fuchsia);font-weight:700}
+.gift.done .gift__form input,.gift.done .gift__form button{display:none}
+@media (max-width:1024px){.gift__card{grid-template-columns:auto minmax(0,1fr)}.gift__form{grid-column:1/-1}}
+@media (max-width:600px){.gift__card{grid-template-columns:1fr;padding:24px 20px;box-shadow:6px 6px 0 var(--g-fuchsia)}.gift__badge{width:72px;height:72px}.gift__badge span{font-size:19px}.gift__form{grid-template-columns:1fr}}
+
+/* ---------- Steps ---------- */
+.section{padding:44px 0}
+.section h2{font-size:clamp(28px,4.2vw,48px);margin-bottom:16px}
+.section__lead{max-width:900px;font-size:18px;margin-bottom:28px}
+
+/* ---------- Constructor ---------- */
+.builder{background:var(--g-black);color:var(--g-latte);border-radius:28px;margin:0 12px;padding:72px 0}
+.builder .kicker{color:var(--g-gold)}
+.builder__grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:start}
+.q{margin-bottom:36px;border:0}
+.q legend{font-family:var(--g-display);font-size:20px;margin-bottom:16px}
+.q legend small{display:block;font-family:var(--g-text);font-size:14px;color:var(--g-taupe);font-weight:400;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip,.mod{position:relative}
+.chip input,.mod input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none} /* скрытое поле стоит на месте кнопки — при выборе страница не прыгает */
+.chip label{display:inline-flex;align-items:center;min-height:46px;padding:10px 18px;border-radius:999px;border:2px solid rgba(255,252,234,.25);cursor:pointer;transition:.2s;font-weight:500}
+.chip label:hover{border-color:var(--g-taupe)}
+.chip input:checked+label{background:var(--g-fuchsia);border-color:var(--g-fuchsia);color:#FFF8E7}
+.chip input:focus-visible+label,.mod input:focus-visible+label{outline:3px solid var(--g-gold);outline-offset:3px}
+.mods{display:grid;gap:12px}
+.mod label{display:flex;gap:16px;align-items:center;padding:18px;border-radius:var(--g-r);border:2px solid rgba(255,252,234,.18);cursor:pointer;transition:.2s}
+.mod label:hover{border-color:var(--g-taupe)}
+.mod .box{flex:0 0 26px;height:26px;border-radius:8px;border:2px solid var(--g-taupe);display:flex;align-items:center;justify-content:center;transition:.2s}
+.mod .box::after{content:"";width:12px;height:7px;border-left:3px solid var(--g-black);border-bottom:3px solid var(--g-black);transform:rotate(-45deg) translate(1px,-2px);opacity:0}
+.mod input:checked+label{border-color:var(--g-gold);background:rgba(200,175,11,.08)}
+.mod input:checked+label .box{background:var(--g-gold);border-color:var(--g-gold)}
+.mod input:checked+label .box::after{opacity:1}
+.mod b{display:block;font-size:17px}
+.mod small{color:var(--g-taupe);font-size:14px}
+.mod .price{margin-left:auto;white-space:nowrap;font-weight:700}
+
+.summary{position:static;background:var(--g-latte);color:var(--g-black);border-radius:var(--g-r);padding:28px}
+.summary h3{font-size:20px;margin-bottom:6px}
+.summary__country{color:var(--g-fuchsia);font-weight:700;min-height:3em;margin-bottom:10px}
+.summary ul{list-style:none;border-top:1px solid rgba(19,18,17,.12);margin-bottom:16px}
+.summary li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(19,18,17,.12);font-size:15px}
+.summary li.empty{color:var(--g-taupe)}
+.summary li.off{color:var(--g-taupe)}
+.summary li span:first-child{min-width:0}
+.summary li span:last-child{flex:none;font-variant-numeric:tabular-nums}
+.summary__total{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.summary__total strong{font-family:var(--g-display);font-size:28px;font-variant-numeric:tabular-nums}
+.summary__note{font-size:13px;color:#6f6262;margin-bottom:18px;min-height:1.4em}
+.summary .gbtn{width:100%}
+
+/* ---------- Гайд по стране: карточка с обложкой ---------- */
+.gcard-guide{background:var(--g-latte);color:var(--g-black);border-radius:var(--g-r);overflow:hidden}
+.gcover{position:relative;aspect-ratio:4/3;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:24px;background:var(--g-fuchsia);color:#FFF8E7;transition:background .25s}
+.gcover.is-empty{background:#E9E1D2;color:var(--g-taupe)}
+.gcover__kicker{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.gcover__name{font-family:var(--g-display);font-weight:800;font-size:clamp(24px,1.2vw + 16px,34px);line-height:1.1;text-transform:uppercase;letter-spacing:.01em}
+.gcover__dots{position:absolute;top:22px;right:22px;display:flex;gap:6px}
+.gcover__dots i{width:12px;height:12px;border-radius:50%;background:currentColor;opacity:.9}
+.gcard-guide__body{padding:22px 24px 24px}
+.gcard-guide__row{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.gcard-guide__price{font-family:var(--g-display);font-size:28px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gcard-guide__row .gbtn{flex:none}
+.gmore{margin-top:16px;padding:8px 0;background:none;border:0;font:inherit;font-weight:700;color:var(--g-black);cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:underline;text-underline-offset:4px}
+.gmore i{font-style:normal;font-size:12px;display:inline-block;transition:transform .2s}
+.gmore[aria-expanded="true"] i{transform:rotate(180deg)}
+.ginside{list-style:none;margin:8px 0 0;padding:0;border-top:1px solid rgba(19,18,17,.12)}
+.ginside li{padding:12px 0 12px 22px;border-bottom:1px solid rgba(19,18,17,.12);position:relative}
+.ginside li::before{content:"";position:absolute;left:2px;top:19px;width:9px;height:9px;border-radius:50%;background:var(--g-fuchsia)}
+.ginside b{display:block;font-size:16px}
+.ginside span{display:block;font-size:14px;color:#6f6262;margin-top:2px}
+
+/* ---------- Ready checklists ---------- */
+.gcards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ready-pick{border:0;margin:0 0 32px}
+.ready-pick legend{font-family:var(--g-display);font-size:20px;margin-bottom:14px}
+.chips--light .chip label{border-color:rgba(19,18,17,.25)}
+.chips--light .chip label:hover{border-color:var(--g-black)}
+.gcard__for{font-size:14px;font-weight:700;color:var(--g-fuchsia)}
+.gcard__for.none{color:var(--g-taupe);font-weight:500}
+.gcard{display:flex;flex-direction:column;background:#fff;border-radius:var(--g-r);overflow:hidden;border:1px solid rgba(19,18,17,.08);transition:transform .25s,box-shadow .25s}
+.gcard:hover{transform:translateY(-4px);box-shadow:0 16px 40px -20px rgba(19,18,17,.35)}
+.gcard .gph{min-height:170px;border-radius:0}
+.gph--photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.gcard__body{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.gcard__tag{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--g-ochre)}
+.gcard h3{font-size:18px}
+.gcard p{font-size:15px;color:#4a4443;flex:1}
+.gcard__foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px}
+.gcard__foot strong{font-size:18px}
+.gcard .gbtn{min-height:42px;padding:8px 16px;font-size:14px}
+.gbtn.added{background:var(--g-latte);color:var(--g-black);border-color:var(--g-ochre)}
+
+
+/* ---------- Чек-листы: бесплатно, окно чтения ---------- */
+.gcard__free{font-family:var(--g-display);font-size:16px;color:var(--g-black)}
+.gcard__acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.gcard__acts .gbtn{flex:1 1 100%}
+.gcard__acts .mini{flex:1 1 100%;min-height:40px;padding:6px 10px;border-radius:999px;border:2px solid rgba(19,18,17,.2);background:none;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.gcard__acts .mini:hover{border-color:var(--g-black)}
+.gcard__acts .mini:disabled{opacity:.4;cursor:not-allowed}
+.ckm{position:fixed;inset:0;z-index:110;display:grid;place-items:center;padding:16px}
+.ckm[hidden]{display:none}
+/* «Подробнее» в карточке товара и окно с описанием */
+.item__more-btn{display:inline-block;margin-top:8px;padding:6px 2px;background:none;border:0;font:600 14px/1.2 var(--g-display);color:var(--g-black);text-decoration:underline;text-decoration-color:var(--g-fuchsia);text-underline-offset:4px;cursor:pointer}
+.item__more-btn:hover,.item__more-btn:focus-visible{color:var(--g-fuchsia);outline:none}
+.itm__top{display:grid;grid-template-columns:140px minmax(0,1fr);gap:18px;align-items:start;margin-bottom:18px}
+.itm__ph{aspect-ratio:1/1;border-radius:14px;background:#EFE5D3;overflow:hidden}
+.itm__ph img{width:100%;height:100%;object-fit:contain;display:block}
+.itm__origin{font-weight:700;color:var(--g-fuchsia);margin-top:2px}
+.itm__unique{font-size:14px;color:#6f6262;margin-top:6px}
+.itm__price{font:800 24px/1.1 var(--g-display);margin-top:10px}
+.itm__text{font-size:16px;line-height:1.6;color:#2A221D}
+.itm__text p{margin:0 0 14px}
+.itm__text h3{font-size:19px;margin:22px 0 10px}
+.itm__text img{max-width:100%;height:auto;border-radius:12px;margin:6px 0 14px}
+@media (max-width:480px){.itm__top{grid-template-columns:110px minmax(0,1fr);gap:14px}.itm__price{font-size:20px}}
+.ckm__veil{position:absolute;inset:0;background:rgba(19,18,17,.55)}
+.ckm__box{position:relative;width:min(640px,100%);max-height:calc(100dvh - 32px);display:flex;flex-direction:column;background:var(--g-latte);border-radius:var(--g-r);overflow:hidden;box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+.ckm__head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:22px 22px 14px;border-bottom:1px solid rgba(19,18,17,.1)}
+.ckm__tag{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--g-ochre)}
+.ckm__head h2{font-size:clamp(22px,3vw,28px);margin-top:6px}
+.ckm__country{color:var(--g-fuchsia);font-weight:700;margin-top:4px}
+.ckm__body{flex:1;overflow-y:auto;padding:16px 22px;-webkit-overflow-scrolling:touch}
+.ckm__intro{font-size:15px;color:#4a4443;margin-bottom:14px}
+.ckm__bar{height:8px;border-radius:99px;background:rgba(19,18,17,.08);overflow:hidden}
+.ckm__bar span{display:block;height:100%;width:0;background:var(--g-fuchsia);transition:width .3s}
+.ckm__count{font-size:13px;font-weight:700;margin:8px 0 6px}
+.ckm__list{list-style:none}
+.ckm__list label{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid rgba(19,18,17,.08);cursor:pointer;font-size:15px;line-height:1.45}
+.ckm__list input{flex:none;width:22px;height:22px;margin-top:1px;accent-color:var(--g-fuchsia)}
+.ckm__list input:checked+span{text-decoration:line-through;color:#8a7f7a}
+.ckm__foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:14px 22px 18px;border-top:1px solid rgba(19,18,17,.1);background:#fff}
+.ckm__foot .gbtn{min-height:44px;padding:8px 18px;font-size:14px}
+.ckm__msg{flex-basis:100%;font-size:13px;color:#4a4443;min-height:1.2em}
+@media (max-width:480px){.ckm{padding:0;align-items:end}.ckm__box{max-height:92dvh;border-radius:18px 18px 0 0}.ckm__foot .gbtn{flex:1 1 100%}}
+/* Чек-лист: «Скопировать», «Распечатать», «Поделиться» — одной строкой, на телефоне короткие подписи */
+.ckm__s{display:none}
+.ckm__foot .ckm__alt{flex:1 1 0;min-width:0;padding-inline:12px}
+@media (max-width:480px){.ckm__foot .ckm__alt{flex:1 1 0;min-width:0;padding:8px 6px;font-size:13px}.ckm__l{display:none}.ckm__s{display:inline}}
+/* Печать чек-листа: на бумагу идёт только он */
+#ckPrint{display:none}
+@media print{
+  body.ck-printing > *:not(#ckPrint){display:none !important}
+  body.ck-printing #ckPrint{display:block;color:#000;font:12pt/1.45 Arial,sans-serif}
+  #ckPrint h1{font-size:18pt;margin:0 0 2pt} #ckPrint .p-country{font-size:12pt;margin:0 0 10pt;color:#444}
+  #ckPrint .p-intro{margin:0 0 12pt} #ckPrint ul{list-style:none;padding:0;margin:0}
+  #ckPrint li{display:flex;gap:8pt;padding:5pt 0;border-bottom:1px solid #ddd;break-inside:avoid}
+  #ckPrint li b{flex:none;width:12pt;height:12pt;border:1.5px solid #000;border-radius:2pt;font-size:10pt;line-height:12pt;text-align:center}
+  #ckPrint .p-foot{margin-top:14pt;font-size:10pt;color:#444}
+}
+
+/* ---------- Cart drawer ---------- */
+.overlay{position:fixed;inset:0;background:rgba(19,18,17,.5);opacity:0;visibility:hidden;transition:.3s;z-index:90}
+.drawer{position:fixed;top:0;right:0;height:100%;height:100dvh;width:min(440px,100%);background:var(--g-latte);z-index:100;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.cart-open .overlay{opacity:1;visibility:visible}
+.cart-open .drawer{transform:none}
+.drawer__head{display:flex;justify-content:space-between;align-items:center;padding:20px;border-bottom:1px solid rgba(19,18,17,.1)}
+.drawer__head h2{font-size:22px}
+.x{width:44px;height:44px;border-radius:50%;border:2px solid var(--g-black);background:none;font-size:22px;cursor:pointer;line-height:1}
+.drawer__body{flex:1;overflow-y:auto;padding:20px;-webkit-overflow-scrolling:touch}
+.c-item{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid rgba(19,18,17,.1)}
+.c-item__dot{flex:0 0 40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--g-fuchsia),var(--g-ochre))}
+.c-item__thumb{flex:0 0 48px;height:64px;border-radius:8px;overflow:hidden;background:#EFE5D3}
+.c-item__thumb img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.3)}
+.c-item__info{flex:1;font-size:15px}
+.c-item__info b{display:block}
+.c-item__info small{color:#6f6262}
+.c-item__price{font-weight:700;white-space:nowrap}
+.c-item__rm{border:0;background:none;color:var(--g-fuchsia);font-size:13px;text-decoration:underline;cursor:pointer;padding:4px 0}
+.c-empty{text-align:center;padding:40px 0;color:#6f6262}
+.drawer__foot{padding:20px;border-top:1px solid rgba(19,18,17,.1);background:#fff}
+.c-total{display:flex;justify-content:space-between;font-weight:700;font-size:18px;margin-bottom:14px}
+.form{display:grid;gap:10px}
+.c-ship{margin:-4px 0 14px;padding:12px 14px;border-radius:12px;background:var(--g-ochre-soft);font-size:13px;line-height:1.45;color:#3d3533}
+.c-ship b{display:block;font-size:14px;margin-bottom:2px;color:var(--g-black)}
+.form input[type=text],.form input[type=email],.form input[type=tel]{width:100%;min-height:48px;padding:10px 16px;border-radius:12px;border:2px solid var(--g-taupe);background:var(--g-latte);font-size:16px}
+.form input:focus{border-color:var(--g-fuchsia);outline:none}
+.consent{display:flex;gap:10px;font-size:13px;align-items:flex-start;color:#4a4443}
+.consent input{flex:none;margin-top:3px;width:18px;height:18px;accent-color:var(--g-fuchsia)}
+.consent a{color:inherit}
+.form .gbtn{width:100%}
+.form__hint{font-size:12px;color:#6f6262;text-align:center}
+.done{text-align:center;padding:30px 0}
+.done h3{font-size:22px;margin-bottom:10px;color:var(--g-fuchsia)}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,calc(100% + 48px));visibility:hidden;background:var(--g-black);color:var(--g-latte);padding:14px 20px;border-radius:999px;font-size:15px;z-index:120;transition:transform .35s,visibility .35s;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px);width:max-content}
+@media (max-width:480px){.toast{width:calc(100% - 32px);border-radius:16px;justify-content:center;text-align:center}}
+.toast.show{transform:translate(-50%,0);visibility:visible}
+.toast button{background:none;border:0;color:var(--g-gold);font-weight:700;cursor:pointer;text-decoration:underline;white-space:nowrap}
+
+/* ---------- Adaptive ---------- */
+@media (max-width:1024px){
+  .gcards{grid-template-columns:repeat(2,1fr)}
+  .builder__grid{grid-template-columns:1fr}
+  .summary{position:static}
+}
+@media (max-width:820px){
+  .ghero .wrap{grid-template-columns:1fr;gap:32px}
+  .gph--hero{min-height:280px}
+}
+@media (max-width:480px){
+  body{font-size:16px}
+  .ghero{padding:40px 0 32px}
+  .ghero p{color:var(--text);font-size:17px}
+  .ghero__cta .gbtn{width:100%}
+  .section{padding:40px 0}
+  .builder{margin:0 8px;padding:48px 0;border-radius:22px}
+  .builder .wrap{padding:0 16px}
+  .gcards{grid-template-columns:1fr}
+  .mod label{padding:14px;gap:12px}
+  .mod .price{font-size:14px}
+}
+
+/* Поиск страны: «Начни вводить страну» + подсказки; работает и на тёмном, и на светлом фоне */
+.cpick{position:relative;max-width:520px;margin-bottom:14px}
+.cpick__in{width:100%;min-height:50px;padding:12px 44px 12px 18px;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;font:500 16px/1.2 var(--g-text);outline:none}
+.cpick__in::placeholder{color:inherit;opacity:.55}
+.cpick__in:focus{border-color:var(--g-fuchsia)}
+.cpick__ico{position:absolute;right:18px;top:15px;width:20px;height:20px;opacity:.6;pointer-events:none}
+.cpick__list{position:absolute;z-index:30;left:0;right:0;top:calc(100% + 6px);max-height:min(340px,55vh);overflow:auto;margin:0;padding:6px;list-style:none;background:#fff;color:var(--g-black);border-radius:16px;box-shadow:0 12px 32px rgba(16,13,11,.18)}
+.cpick__list[hidden]{display:none}
+.cpick__grp{padding:10px 12px 4px;font:700 11px/1.2 var(--g-display);letter-spacing:.08em;text-transform:uppercase;color:var(--g-taupe)}
+.cpick__opt{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:8px 12px;border-radius:10px;cursor:pointer;font-size:15px}
+.cpick__opt[aria-selected="true"],.cpick__opt:hover{background:var(--g-latte)}
+.cpick__opt mark{background:none;color:inherit;font-weight:700}
+.cpick__badge{flex:none;padding:3px 9px;border-radius:99px;font:600 11px/1.3 var(--g-display);background:var(--g-ochre-soft);color:var(--g-black)}
+.cpick__badge--yes{background:var(--g-fuchsia); color:#FFF8E7}
+.cpick__none{padding:12px;font-size:14px;color:var(--g-taupe)}
+.cpick__soon{margin-top:10px;padding:14px 16px;border-radius:14px;border:1.5px dashed currentColor;font-size:15px;line-height:1.45}
+.cpick__soon[hidden]{display:none}
+/* Крестик «Стереть»: появляется, когда в поле есть текст, вместо лупы */
+.cpick__clear{position:absolute;right:4px;top:3px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer}
+.cpick__clear[hidden]{display:none}
+.cpick__clear svg{width:20px;height:20px}
+.cpick__clear:hover,.cpick__clear:focus-visible{color:var(--g-fuchsia);outline:none}
+.cpick.has-text .cpick__ico{display:none}
+.cpick__soon button{margin-top:10px}
+.cpick__pop{margin:4px 0 10px;font:600 13px/1.3 var(--g-display);opacity:.7}
+.cpick__pop--other{margin-top:22px}
+  /* Карточка товара: закрывается крестиком сверху (и кликом по фону, и Esc), внизу одна кнопка «В корзину» */
+@media (min-width: 600px){ #itm .ckm__foot .gbtn{ flex: 0 1 auto; min-width: 260px; } }
+/* Шапка магазина: подводка на всю ширину (на телефоне переносится обычным образом) */
+/* «Магазин» уже подсвечен в меню — на странице заголовок только для экранных дикторов */
+.shero h1.shero__title{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.shero{padding-top:36px}
+.shero p{max-width:none}
+
+/* ---------- Корзина и оформление ---------- */
+.cp{padding:clamp(28px,4vw,48px) 0 clamp(48px,6vw,80px)}
+.cp h1{font-size:clamp(26px, 1.6vw + 18px, 40px);line-height:1.12;max-width:none;margin-bottom:8px}
+.cp__lead{color:#6f6262;margin-bottom:28px}
+.cp__grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;align-items:start}
+@media (max-width:860px){.cp__grid{grid-template-columns:1fr;gap:20px}}
+.cp-item{display:flex;gap:16px;align-items:flex-start;padding:18px 0;border-bottom:1px solid rgba(19,18,17,.12)}
+.cp-item:first-child{border-top:1px solid rgba(19,18,17,.12)}
+.cp-item__ph{flex:0 0 72px;height:90px;border-radius:12px;overflow:hidden;background:#EFE5D3;display:flex;align-items:flex-end;padding:8px}
+.cp-item__ph img{width:100%;height:100%;object-fit:cover;display:block}
+.cp-item__ph.is-img{padding:0}
+.cp-item__ph--guide{background:var(--g-fuchsia);color:#FFF8E7;font:800 11px/1.1 var(--g-display);text-transform:uppercase;letter-spacing:.04em}
+.cp-item__ph--service{background:var(--g-ochre)}
+.cp-item__info{flex:1;min-width:0}
+.cp-item__info b{display:block;font-size:17px;line-height:1.3}
+.cp-item__info small{display:block;color:#6f6262;font-size:14px;margin-top:2px}
+.cp-item__tag{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--g-taupe)}
+.cp-item__opt{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:14px;cursor:pointer}
+.cp-item__opt input{flex:none;width:18px;height:18px;accent-color:var(--g-fuchsia)}
+.cp-item__opt b{white-space:nowrap}
+@media (max-width:600px){.cp-item{flex-wrap:wrap}.cp-item__info{flex:1 1 calc(100% - 88px)}.cp-item__side{flex:1 1 100%;flex-direction:row;justify-content:space-between;align-items:center;padding-left:88px}}
+.cp-item__side{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.cp-item__price{font-weight:700;white-space:nowrap;font-size:17px}
+.cp-item__rm{border:0;background:none;color:var(--g-fuchsia);font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:4px 0}
+.cp-sum{background:#fff;border-radius:var(--g-r);padding:24px;box-shadow:0 6px 24px rgba(19,18,17,.06)}
+@media (min-width:861px){.cp-sum{position:sticky;top:calc(var(--bar-h,68px) + 20px)}}
+.cp-sum h2{font-size:20px;margin-bottom:14px}
+.cp-sum__row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:15px}
+.cp-sum__row--total{border-top:1px solid rgba(19,18,17,.12);margin-top:8px;padding-top:14px;font-size:20px;font-weight:800}
+.cp-sum__note{font-size:13px;line-height:1.45;color:#6f6262;margin:10px 0 18px}
+.cp-sum .gbtn{width:100%;justify-content:center}
+.cp-sum__back{display:block;text-align:center;margin-top:12px;font-size:14px;color:var(--g-black)}
+.cp-empty{padding:40px 0;text-align:left}
+.cp-empty p{font-size:18px;margin-bottom:18px}
+.cp-empty .gbtn{margin:0 10px 10px 0}
+.cp-up{margin-top:clamp(36px,5vw,56px)}
+.cp-up h2{font-size:clamp(22px,1vw + 16px,28px);margin-bottom:6px;max-width:none}
+.cp-up__lead{color:#6f6262;margin-bottom:18px}
+.cp-up__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:860px){.cp-up__grid{grid-template-columns:1fr}}
+.cp-card{display:flex;gap:14px;align-items:center;background:#fff;border-radius:var(--g-r);padding:14px}
+.cp-card__ph{flex:0 0 64px;height:80px;border-radius:10px;overflow:hidden;background:#EFE5D3}
+.cp-card__ph img{width:100%;height:100%;object-fit:cover;display:block}
+.cp-card__ph--soon{background:var(--g-black);display:flex;align-items:center;justify-content:center;gap:4px}
+.cp-card__ph--soon i{width:8px;height:8px;border-radius:50%;background:var(--g-fuchsia)}
+.cp-card__info{flex:1;min-width:0}
+.cp-card__info b{display:block;font-size:15px;line-height:1.3}
+.cp-card__info small{display:block;color:#6f6262;font-size:13px;margin:2px 0 8px}
+.cp-card__btn{border:1.5px solid var(--g-black);background:transparent;border-radius:999px;min-height:36px;padding:0 14px;font:600 13px/1 var(--font-head);cursor:pointer;color:var(--g-black)}
+.cp-card__btn:hover{background:var(--g-black);color:var(--g-latte)}
+/* форма оформления */
+.co-form .fld{display:block;margin-bottom:16px}
+.co-form .fld span{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.co-form .fld input{display:block;width:100%;min-height:50px;padding:12px 16px;border:1.5px solid var(--pebble);border-radius:14px;background:#fff;font:16px/1.4 inherit;color:var(--g-black)}
+.co-form .fld input:focus{outline:none;border-color:var(--g-black)}
+.co-form .fld.is-bad input{border-color:var(--g-fuchsia);box-shadow:0 0 0 3px rgba(200,11,131,.15)}
+.co-form .fld em{display:none;font-style:normal;font-size:13px;font-weight:600;color:var(--g-fuchsia);margin-top:6px}
+.co-form .fld.is-bad em{display:block}
+.co-form .chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;margin-bottom:12px;cursor:pointer}
+.co-form .chk input{flex:none;width:20px;height:20px;margin-top:1px;accent-color:var(--g-fuchsia)}
+.co-form .chk.is-bad{color:var(--g-fuchsia)}
+.co-form .chk a{color:inherit}
+.co-form h2{font-size:20px;margin:6px 0 16px}
+.co-err{min-height:1.4em;margin:6px 0 12px;font-weight:600;color:var(--g-fuchsia)}
+.co-form .gbtn{min-width:260px;justify-content:center}
+@media (max-width:600px){.co-form .gbtn{width:100%}}
+.co-ship{background:rgba(226,185,119,.22);border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.5;margin-bottom:18px}
+.co-mini{list-style:none;margin:0 0 6px;padding:0}
+.co-mini li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;font-size:14px;border-bottom:1px solid rgba(19,18,17,.08)}
+.co-mini li span:first-child{min-width:0}
+.co-mini li span:last-child{white-space:nowrap;font-weight:700}
+.co-edit{font-size:14px;color:var(--g-black)}
+.co-done{max-width:720px}
+.co-done__num{display:inline-block;background:var(--g-fuchsia);color:#FFF8E7;border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;margin-bottom:14px}
+.co-done p{font-size:17px;line-height:1.55;margin-bottom:12px}
+.co-done ol{margin:18px 0 24px 20px;line-height:1.6}
+.co-done .gbtn{margin:0 10px 10px 0}
+</style>
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#FFF8E7">
+  <link rel="apple-touch-icon" href="img/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Африка рядом">
+</head>
+<body>
+
+  <!-- ===== ХЕДЕР (общий для всех страниц) ===== -->
+  <header class="bar">
+    <div class="bar__in">
+      <a class="logo" href="index.html"><img class="logo__img" src="img/logo.webp" alt="" width="50" height="32"><b class="logo__text">Африка <span>рядом</span></b></a>
+
+      <nav class="nav" id="nav" aria-label="Разделы сайта">
+        <div class="nav__drop" data-section="travel">
+          <a class="nav__drop-link" href="checklists.html">Путешествия</a><button class="nav__drop-btn" type="button" aria-expanded="false" aria-label="Открыть разделы «Путешествий»">▾</button>
+          <div class="nav__drop-list">
+            <a href="checklists.html#articles">Статьи о странах</a>
+            <a href="checklists.html#ready">Чек-листы</a>
+          </div>
+        </div>
+        <div class="nav__drop" data-section="art">
+          <a class="nav__drop-link" href="art.html">Искусство и культура</a><button class="nav__drop-btn" type="button" aria-expanded="false" aria-label="Открыть разделы «Искусства и культуры»">▾</button>
+          <div class="nav__drop-list">
+            <a href="art.html#traditional">Традиции</a>
+            <a href="art.html#modern">Современность</a>
+            <a href="art.html#gallery">Виртуальная галерея</a>
+            <a href="art.html#where">Куда сходить</a>
+          </div>
+        </div>
+        <div class="nav__drop" data-section="shop">
+          <a class="nav__drop-link" href="shop.html">Магазин</a><button class="nav__drop-btn" type="button" aria-expanded="false" aria-label="Открыть разделы магазина">▾</button>
+          <div class="nav__drop-list">
+            <a href="shop.html#builder">Гайды для путешественников</a>
+            <a href="shop.html#art">Арт-объекты</a>
+            <a href="shop.html#books">Книги</a>
+            <a href="shop.html#culture">Гайды для знакомства с культурой</a>
+          </div>
+        </div>
+        <a href="about.html">О проекте</a>
+        <a href="contacts.html">Контакты</a>
+      </nav>
+
+
+
+      <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Меню"><i aria-hidden="true"></i><span class="burger__txt">Меню</span></button>
+
+      <!-- Корзина: всегда в правом верхнем углу -->
+      <a href="cart.html" class="cart" aria-label="Корзина: товаров нет" data-cart-link>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20.5" r="1.4" fill="currentColor"/><circle cx="17" cy="20.5" r="1.4" fill="currentColor"/></svg>
+        <span class="cart__count" data-cart-count hidden>0</span>
+      </a>
+    </div>
+  </header>
+
+<main class="gp">
+  <section class="cp">
+    <div class="wrap">
+      <h1>Корзина</h1>
+      <p class="cp__lead" id="cpLead">&nbsp;</p>
+      <div id="cpBox"></div>
+      <div class="cp-up" id="cpUp" hidden>
+        <h2>Добавить к&nbsp;заказу</h2>
+        <p class="cp-up__lead" id="cpUpLead">Что ещё может пригодиться</p>
+        <div class="cp-up__grid" id="cpUpGrid"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+
+<div class="toast" id="toast" role="status"><span id="toastText"></span><a href="cart.html">В корзину</a></div>
+
+
+  <!-- ===== ПОДВАЛ (общий для всех страниц) ===== -->
+  <footer class="footer">
+    <section class="news" id="news" aria-labelledby="newsTitle">
+      <div class="news__art" aria-hidden="true">
+        <svg class="env" viewBox="0 0 120 100">
+          <rect class="env__back" x="10" y="40" width="100" height="56" rx="5"/>
+          <g class="env__letter">
+            <rect x="20" y="22" width="80" height="58" rx="3" fill="#FFF8E7"/>
+            <path d="M30 38h34M30 49h52M30 60h40" stroke="#E2B977" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="86" cy="36" r="7" fill="#FFC81F"/>
+          </g>
+          <path class="env__front" d="M10 44 L60 72 L110 44 V91 a5 5 0 0 1 -5 5 H15 a5 5 0 0 1 -5 -5Z"/>
+          <path class="env__flap" d="M10 45 Q10 40 15 40 H105 Q110 40 110 45 L60 74Z"/>
+          <g class="env__seal"><circle cx="60" cy="70" r="11" fill="#100D0B"/><path d="M55 70l4 4 7-8" fill="none" stroke="#FFC81F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+        </svg>
+      </div>
+
+      <div class="news__text">
+        <p class="news__kicker">Рассылка</p>
+        <h2 class="news__title" id="newsTitle">Африка&nbsp;рядом&nbsp;— в&nbsp;твоём почтовом&nbsp;ящике</h2>
+        <p class="news__lead">Раз в&nbsp;месяц — новые гайды, истории масок и&nbsp;выставки, на&nbsp;которые стоит сходить. Без спама: только то, что хочется прочитать за&nbsp;чашкой кофе.</p>
+      </div>
+
+      <form class="news__form" id="newsForm" novalidate>
+        <fieldset class="news__topics">
+          <legend>О чём тебе писать?</legend>
+          <label><input type="checkbox" name="topic" value="travel" checked><span>Путешествия</span></label>
+          <label><input type="checkbox" name="topic" value="art" checked><span>Искусство</span></label>
+          <label><input type="checkbox" name="topic" value="exhibitions"><span>Выставки</span></label>
+        </fieldset>
+        <div class="news__row">
+          <label class="sr" for="newsEmail">Электронная почта</label>
+          <input id="newsEmail" name="email" type="email" placeholder="твоя@почта.ru" autocomplete="email" required>
+          <button type="submit">Подписаться</button>
+        </div>
+        <p class="news__msg" id="newsMsg" aria-live="polite">Конверт уже ждёт — осталось вписать адрес.</p>
+        <p class="news__legal">Нажимая «Подписаться», ты соглашаешься с&nbsp;<a href="privacy.html">политикой конфиденциальности</a> и&nbsp;даёшь <a href="consent.html">согласие на&nbsp;получение рассылки</a>.</p>
+      </form>
+
+      <div class="news__done" id="newsDone" hidden>
+        <p class="news__done-title">Письмо уже в пути!</p>
+        <p class="news__done-text" id="newsDoneText">Первое письмо прилетит, как только выйдет новый гайд.</p>
+        <button type="button" class="news__again" id="newsAgain">Подписать друга</button>
+      </div>
+    </section>
+
+    <div class="footer__in">
+      <div class="footer__brand">
+        <a class="logo" href="index.html">Африка <span>рядом</span></a>
+        <p class="footer__claim">Проект о знакомстве с другими культурами через искусство и&nbsp;путешествия.</p>
+        <p class="footer__claim" style="margin-top:10px;font-weight:700">Об&nbsp;Африке&nbsp;— без клише и&nbsp;стереотипов.</p>
+      </div>
+      <nav class="footer__nav" aria-label="Меню в подвале">
+        <a href="shop.html#builder">Гайды по странам</a>
+        <a href="checklists.html">Чек-листы</a>
+        <a href="index.html#map">Карта по темам</a>
+        <a href="art.html">Искусство и культура</a>
+        <a href="shop.html#art">Арт-объекты и книги</a>
+        <a href="about.html">О проекте</a>
+        <a href="contacts.html">Контакты</a>
+      </nav>
+      <div class="footer__social">
+        <p class="footer__social-title">Стать ближе в социальных сетях</p>
+        <div class="footer__icons">
+          <a class="social" href="https://t.me/africanearby" target="_blank" rel="noopener" aria-label="Telegram-канал «Африка рядом»">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 4.2 3.5 10.8c-1 .4-1 1.6 0 1.9l4.3 1.4 1.7 5.3c.2.7 1.1.9 1.6.4l2.4-2.3 4.4 3.3c.6.5 1.5.1 1.7-.6l2.8-13.1c.2-1-.8-1.9-1.8-1.5Zm-3.3 4.1-7.6 6.9-.3 3-1.3-4.2 8.7-5.9c.4-.3.8.1.5.2Z" fill="currentColor"/></svg>
+          </a>
+        </div>
+        <p class="footer__social-title footer__share-title">Поделиться страницей</p>
+        <div class="footer__icons" data-share>
+          <a class="share" data-net="tg" href="https://t.me/share/url" target="_blank" rel="noopener" aria-label="Поделиться в Telegram" title="Telegram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 4.2 3.5 10.8c-1 .4-1 1.6 0 1.9l4.3 1.4 1.7 5.3c.2.7 1.1.9 1.6.4l2.4-2.3 4.4 3.3c.6.5 1.5.1 1.7-.6l2.8-13.1c.2-1-.8-1.9-1.8-1.5Zm-3.3 4.1-7.6 6.9-.3 3-1.3-4.2 8.7-5.9c.4-.3.8.1.5.2Z" fill="currentColor"/></svg>
+          </a>
+          <a class="share" data-net="vk" href="https://vk.com/share.php" target="_blank" rel="noopener" aria-label="Поделиться во ВКонтакте" title="ВКонтакте"><b>VK</b></a>
+          <a class="share" data-net="pin" href="https://pinterest.com/pin/create/button/" target="_blank" rel="noopener" aria-label="Сохранить в Pinterest" title="Pinterest">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.3 2C6.8 2 4 5.9 4 9.2c0 2 .8 3.7 2.4 4.4.3.1.5 0 .6-.3l.2-.9c.1-.3 0-.4-.2-.7-.5-.6-.8-1.3-.8-2.4 0-3.1 2.3-5.8 6-5.8 3.3 0 5.1 2 5.1 4.7 0 3.5-1.6 6.5-3.9 6.5-1.3 0-2.2-1-1.9-2.3.4-1.5 1.1-3.2 1.1-4.3 0-1-.5-1.8-1.6-1.8-1.3 0-2.3 1.3-2.3 3.1 0 1.1.4 1.9.4 1.9l-1.5 6.5c-.4 1.9-.1 4.3 0 4.5 0 .1.2.2.3.1.1-.1 1.4-1.8 1.9-3.5l.7-2.9c.4.7 1.4 1.3 2.6 1.3 3.4 0 5.7-3.1 5.7-7.3C20.4 5.2 17.3 2 12.3 2Z" fill="currentColor"/></svg>
+          </a>
+          <button class="share" type="button" data-net="copy" aria-label="Скопировать ссылку" title="Скопировать ссылку">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <p class="footer__share-msg" data-share-msg aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="footer__legal">
+      <p class="footer__copy-text">Автор — Анна Блинова · Декабрь 2026</p>
+      <nav class="footer__docs" aria-label="Документы">
+        <a href="privacy.html">Политика конфиденциальности</a>
+        <a href="consent.html">Согласие на получение рассылок</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+
+const CART_KEY = 'ar_cart';
+const Cart = {
+  get(){ try{ return JSON.parse(localStorage.getItem(CART_KEY)) || []; }catch(e){ return []; } },
+  set(items){ try{ localStorage.setItem(CART_KEY, JSON.stringify(items)); }catch(e){} renderCount(true); render(); },
+  add(item){ const items = Cart.get(); if(items.some(i=>i.id===item.id)) return false; items.push(item); Cart.set(items); return true; },
+  remove(id){ Cart.set(Cart.get().filter(i=>i.id!==id && i.id!=='desc-'+id)); },
+  has(id){ return Cart.get().some(i=>i.id===id); },
+  total(){ return Cart.get().reduce((s,i)=>s+i.price*(i.qty||1),0); }
+};
+const rub = n => n.toLocaleString('ru-RU') + ' ₽';
+const esc = t => String(t==null?'':t).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const isPhys = i => i.type==='art' || i.type==='book';
+function renderCount(bump){
+  const n = Cart.get().reduce((s,i)=>s+(i.qty||1),0);
+  document.querySelectorAll('[data-cart-count]').forEach(el=>{
+    el.textContent = n>99 ? '99+' : n; el.hidden = n===0;
+    if(bump && n>0){ el.classList.remove('is-bump'); void el.offsetWidth; el.classList.add('is-bump'); }
+  });
+}
+let toastT;
+function showToast(t){ document.getElementById('toastText').textContent=t; const el=document.getElementById('toast'); const b=el.querySelector('a'); if(b) b.hidden=true; el.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),3000); }
+window.addEventListener('storage', e=>{ if(e.key===CART_KEY){ renderCount(false); render(); } });
+
+/* к каким предметам можно добавить культурологическое описание (+199 ₽) */
+const DESC_FOR = {'art-mask-fang-ngil':'Маска нгиль, Фанг','art-mask-punu-okuyi':'Маска окуйи, Пуну'};
+/* что предлагаем добавить: то, чего ещё нет в корзине */
+const CATALOG = [
+  {id:'book-matisse-morocco', title:'Кёлер. Матисс в Марокко', sub:'Книга · 1 200 ₽', price:1200, type:'book', img:'img/shop/book-matisse.webp', why:'guide-ma'},
+  {id:'book-mirimanov', title:'Мириманов. Искусство тропической Африки', sub:'Книга, букинистика · 2 500 ₽', price:2500, type:'book', img:'img/shop/book-mirimanov.webp'},
+  {id:'art-mask-punu-okuyi', title:'Маска окуйи, Пуну', sub:'Арт-объект · 32 000 ₽', price:32000, type:'art', img:'img/shop/mask-punu-okuyi.webp'},
+  {id:'art-mask-fang-ngil', title:'Маска нгиль, Фанг', sub:'Арт-объект · 39 000 ₽', price:39000, type:'art', img:'img/shop/mask-fang-ngil.webp'}
+];
+const word = n => { const a=n%10,b=n%100; return a===1&&b!==11?'товар':(a>=2&&a<=4&&(b<12||b>14)?'товара':'товаров'); };
+function ph(i){
+  if(i.img) return `<div class="cp-item__ph is-img"><img src="${esc(i.img)}" alt="" loading="lazy"></div>`;
+  if(i.id.indexOf('guide-')===0) return `<div class="cp-item__ph cp-item__ph--guide">Гайд</div>`;
+  return `<div class="cp-item__ph cp-item__ph--service"></div>`;
+}
+function tag(i){ return i.id.indexOf('guide-')===0 ? 'Гайд · файл на почту' : i.type==='book' ? 'Книга · доставка' : i.type==='art' ? 'Арт-объект · доставка' : i.type==='service' ? 'Дополнение' : ''; }
+function render(){
+  const items = Cart.get(), main = items.filter(i=>i.id.indexOf('desc-')!==0), box = document.getElementById('cpBox');
+  const n = items.reduce((s,i)=>s+(i.qty||1),0);
+  document.getElementById('cpLead').textContent = n ? `${n} ${word(n)} — проверь, всё ли на месте, и переходи к оформлению.` : '';
+  if(!items.length){
+    box.innerHTML = `<div class="cp-empty"><p>В корзине пока ничего нет.</p>
+      <a class="gbtn gbtn--accent" href="shop.html#builder">Гайды по странам</a><a class="gbtn" href="shop.html#art">Арт-объекты и книги</a></div>`;
+  } else {
+    const hasDesc = id => items.some(x=>x.id==='desc-'+id);
+    const phys = items.some(isPhys);
+    box.innerHTML = `<div class="cp__grid">
+      <div class="cp-list">${main.map(i=>`
+        <div class="cp-item">
+          ${ph(i)}
+          <div class="cp-item__info"><b>${esc(i.title)}</b>${i.sub?`<small>${esc(i.sub)}</small>`:''}<span class="cp-item__tag">${tag(i)}</span>
+            ${DESC_FOR[i.id] ? `<label class="cp-item__opt"><input type="checkbox" data-desc="${i.id}" ${hasDesc(i.id)?'checked':''}> Культурологическое описание <b>+199&nbsp;₽</b></label>` : ''}
+          </div>
+          <div class="cp-item__side"><span class="cp-item__price">${rub(i.price*(i.qty||1))}</span><button class="cp-item__rm" type="button" data-rm="${i.id}">Удалить</button></div>
+        </div>`).join('')}
+      </div>
+      <aside class="cp-sum">
+        <h2>Итого</h2>
+        ${main.map(i=>`<div class="cp-sum__row"><span>${esc(i.title)}</span><span>${rub(i.price*(i.qty||1))}</span></div>`).join('')}
+        ${items.filter(i=>i.id.indexOf('desc-')===0).map(i=>`<div class="cp-sum__row"><span>${esc(i.title)}</span><span>${rub(i.price)}</span></div>`).join('')}
+        <div class="cp-sum__row cp-sum__row--total"><span>${phys?'Без доставки':'К оплате'}</span><span>${rub(Cart.total())}</span></div>
+        <p class="cp-sum__note">${phys?'Доставку арт-объектов и книг согласует менеджер после оформления. ':''}${items.some(i=>!isPhys(i))?'Гайды придут файлом на почту.':''}</p>
+        <a class="gbtn gbtn--accent" href="checkout.html">Перейти к оформлению</a>
+        <a class="cp-sum__back" href="shop.html">Продолжить покупки</a>
+      </aside>
+    </div>`;
+    box.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{ Cart.remove(b.dataset.rm); showToast('Убрали из корзины'); });
+    box.querySelectorAll('[data-desc]').forEach(cb=>cb.onchange=()=>{
+      const id=cb.dataset.desc;
+      if(cb.checked) Cart.add({id:'desc-'+id, title:'Культурологическое описание: '+DESC_FOR[id], price:199, type:'service'});
+      else Cart.set(Cart.get().filter(x=>x.id!=='desc-'+id));
+    });
+  }
+  renderUp(items);
+}
+/* «Добавить к заказу»: в корзине гайд — сначала гайд о том, как смотреть искусство (скоро), и книга под страну */
+function renderUp(items){
+  const up=document.getElementById('cpUp'), grid=document.getElementById('cpUpGrid');
+  if(!items.length){ up.hidden=true; return; }
+  const ids=items.map(i=>i.id), hasGuide=ids.some(id=>id.indexOf('guide-')===0);
+  const cards=[];
+  if(hasGuide) cards.push(`<div class="cp-card"><div class="cp-card__ph cp-card__ph--soon"><i></i><i></i><i></i></div>
+    <div class="cp-card__info"><b>Гайд «Как смотреть непонятное искусство»</b><small>Скоро · для поездки и музеев</small>
+    <button class="cp-card__btn" type="button" data-soon>Хочу, когда выйдет</button></div></div>`);
+  const pool=CATALOG.filter(p=>!ids.includes(p.id)).sort((a,b)=>(b.why&&ids.includes(b.why))-(a.why&&ids.includes(a.why)));
+  pool.slice(0, 3-cards.length).forEach(p=>cards.push(`<div class="cp-card"><div class="cp-card__ph"><img src="${p.img}" alt="" loading="lazy"></div>
+    <div class="cp-card__info"><b>${esc(p.title)}</b><small>${esc(p.sub)}</small><button class="cp-card__btn" type="button" data-up="${p.id}">Добавить</button></div></div>`));
+  document.getElementById('cpUpLead').textContent = hasGuide ? 'К гайду для поездки — чтобы лучше понимать то, что увидишь' : 'Что ещё может пригодиться';
+  grid.innerHTML=cards.join(''); up.hidden=!cards.length;
+  grid.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{ const p=CATALOG.find(x=>x.id===b.dataset.up); Cart.add({id:p.id,title:p.title,price:p.price,type:p.type,img:p.img,qty:1}); showToast('Добавили в корзину'); });
+  const s=grid.querySelector('[data-soon]'); if(s) s.onclick=()=>{ if(window.arRequest) window.arRequest.open({kind:'culture', text:'Гайд «Как смотреть непонятное искусство»'}); };
+}
+renderCount(false); render();
+
+  </script>
+  <script src="js/main.js?v=202612131935"></script>
+</body>
+</html>

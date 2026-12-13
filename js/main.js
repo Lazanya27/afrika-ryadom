@@ -332,6 +332,7 @@ window.ArCart = (function () {
     [].forEach.call(form.querySelectorAll('.is-bad'), function (x) { x.classList.remove('is-bad'); });
     try { var n = JSON.parse(localStorage.getItem('ar_news') || 'null'); if (n && n.email) form.email.value = n.email; } catch (e) {}
     var last = load().slice(-1)[0]; if (last && last.email && !form.email.value) form.email.value = last.email;
+    if (opts.text) form.text.value = opts.text;
     drawChips();
     form.hidden = false; done.hidden = true;
     back = document.activeElement;

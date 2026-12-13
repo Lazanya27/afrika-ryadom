@@ -100,8 +100,24 @@
       function hide() { g.classList.remove('is-on'); }
       g.addEventListener('pointerenter', show);
       g.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hide(); else t = setTimeout(hide, 2200); });
-      g.addEventListener('click', function () { show(); t = setTimeout(hide, 2200); });
+      g.addEventListener('click', function () { show(); t = setTimeout(hide, 2200); tapped(); });
       g.querySelector('.cap-dot__core').addEventListener('animationend', function () { g.remove(); });
+    }
+    /* Нажали на точки три раза — человек ищет, куда поехать: показываем плашку с переходом к карте по темам */
+    var taps = 0, nudge = null;
+    function tapped() {
+      if (++taps < 3 || nudge) return;
+      var fig = svg.closest('figure') || svg.parentNode;
+      nudge = document.createElement('div');
+      nudge.className = 'cap-nudge'; nudge.setAttribute('role', 'dialog'); nudge.setAttribute('aria-label', 'Подсказка');
+      nudge.innerHTML = '<button class="cap-nudge__x" type="button" aria-label="Закрыть">×</button>' +
+        '<p>Не можешь определиться, куда поехать?</p>' +
+        '<a class="btn btn--accent" href="#map">К карте по темамПодобрать страну на карте&nbsp;↓nbsp;↓</a>';
+      fig.appendChild(nudge);
+      requestAnimationFrame(function () { nudge.classList.add('is-on'); });
+      nudge.querySelector('a').focus({ preventScroll: true });
+      nudge.querySelector('.cap-nudge__x').addEventListener('click', function () { nudge.classList.remove('is-on'); setTimeout(function () { nudge.hidden = true; }, 300); taps = 0; nudge = null; });
+      nudge.querySelector('a').addEventListener('click', function () { nudge.hidden = true; });
     }
     function nextCapital() { capital(); setTimeout(nextCapital, 3800 + Math.random() * 900); }
 
