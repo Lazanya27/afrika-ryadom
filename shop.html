@@ -456,7 +456,7 @@ button,input{font:inherit;color:inherit}
       <div class="builder__grid">
         <form id="builderForm" class="reveal" onsubmit="return false">
           <fieldset class="q">
-            <legend>Выбери страну<small>Гайды есть по&nbsp;Танзании, Марокко и&nbsp;Египту. По&nbsp;другим странам можно оставить запрос</small></legend>
+            <legend>Выбери страну</legend>
             <div class="chips" id="countries"></div>
           </fieldset>
         </form>
@@ -473,6 +473,13 @@ button,input{font:inherit;color:inherit}
               <strong class="gcard-guide__price" id="gPrice">—</strong>
               <button class="gbtn gbtn--accent" id="addGuide" type="button" disabled>В корзину</button>
             </div>
+            <button class="gmore" id="gMore" type="button" aria-expanded="false" aria-controls="gInside">Что внутри <i aria-hidden="true">▾</i></button>
+            <ul class="ginside" id="gInside" hidden>
+              <li><b>Маршруты по&nbsp;дням</b><span>Логистика и&nbsp;все точки на&nbsp;карте</span></li>
+              <li><b>Где жить и&nbsp;где поесть</b><span>Отели, кафе и&nbsp;рынки на&nbsp;разный бюджет</span></li>
+              <li><b>Организация поездки</b><span>Визы, связь, деньги, транспорт</span></li>
+              <li><b>Места не&nbsp;из&nbsp;туристических топов</b><span>То, что обычно пропускают</span></li>
+            </ul>
           </div>
         </aside>
       </div>
@@ -866,6 +873,12 @@ document.getElementById('addGuide').addEventListener('click', ()=>{
   Cart.add({id, title:'Гайд: '+country.name, sub:'Маршруты · где жить и поесть · организация поездки', price:GUIDE_PRICE});
   showToast('Гайд добавлен в корзину',true);
   renderSummary();
+});
+
+/* «Что внутри» — раскрывается и сворачивается */
+document.getElementById('gMore').addEventListener('click', e=>{
+  const b=e.currentTarget, list=document.getElementById('gInside'), open=list.hidden;
+  list.hidden=!open; b.setAttribute('aria-expanded', open?'true':'false');
 });
 
 /* ---------- Поиск страны: 54 страны Африки, подсказки по мере ввода ----------
