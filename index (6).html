@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Африка рядом — сайт (прототип)</title>
+  <meta name="claude:search" content="Главная страница сайта о путешествиях, искусстве и культуре Африки. На первом экране — карта материка, собранная из маленьких картинок, с всплывающими плитками и розовыми точками столиц, дальше три карточки-раздела и интерактивная карта стран по темам. Лендинг, прототип туристическо-культурной платформы.">
+  <meta name="description" content="Сайт о путешествиях и знакомстве с культурой и искусством африканских стран — без клише и колониальной оптики.">
+  <meta property="og:title" content="Африка рядом">
+  <meta property="og:description" content="Сайт о&nbsp;путешествиях и&nbsp;знакомстве с&nbsp;культурой и&nbsp;искусством. Об&nbsp;африканских странах без&nbsp;клише и&nbsp;колониальной оптики.">
+  <meta property="og:image" content="https://lazanya27.github.io/afrika-ryadom/img/og-home.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Главная страница «Африка рядом»: «Живой разговор. Тактильный опыт. Личное присутствие» и коллаж-карта Африки">
+  <meta property="og:site_name" content="Африка рядом">
+  <meta property="og:locale" content="ru_RU">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://lazanya27.github.io/afrika-ryadom/img/og-home.jpg">
+  <meta property="og:url" content="https://lazanya27.github.io/afrika-ryadom/">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23C80B83%22/%3E%3Ctext x=%2232%22 y=%2246%22 text-anchor=%22middle%22 font-family=%22Arial,Helvetica,sans-serif%22 font-size=%2242%22 font-weight=%22700%22 fill=%22%23FFF8E7%22%3E%D0%90%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Unbounded:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/layout.css?v=202612131900">
+  <link rel="stylesheet" href="css/style.css?v=202612092210">
+  <script>document.documentElement.classList.add('js')</script>
+  <style>
+  /* Первый экран: манифест вместо крупного названия */
+  /* Первый экран: два шрифта и два цвета — чёрный текст, розовый акцент */
+  .hero__pre { font: 500 clamp(17px, .6vw + 13px, 20px)/1.4 var(--font-text); color: var(--black); margin-bottom: 10px; }
+  .hero h1.hero__manifest { font-size: clamp(32px, 3vw + 14px, 56px); line-height: 1.05; text-transform: none; letter-spacing: -.02em; max-width: 14ch; margin-left: auto; margin-right: auto; }
+  /* Три строки манифеста, перед каждой — розовая точка, как три точки в логотипе */
+  .hero__text { container-type: inline-size; }
+  .hero h1.hero__manifest { max-width: none; width: fit-content; text-align: left; font-size: clamp(26px, 7vw, 48px); }
+  @supports (font-size: 1cqi) { .hero h1.hero__manifest { font-size: clamp(24px, 9cqi, 56px); } }
+  .hero h1.hero__manifest .ml { display: block; white-space: nowrap; color: var(--black); }
+  .dot { display: inline-block; width: .34em; height: .34em; border-radius: 50%; background: var(--accent); margin-right: .32em; vertical-align: .14em; }
+  /* Точка в заголовке карточки — статичная */
+  .card__dot { width: .38em; height: .38em; vertical-align: .12em; }
+  @media (min-width: 860px) { .hero h1.hero__manifest { margin-left: 0; } }
+  .hero__lead2 { margin: clamp(18px, 2.2vw, 28px) auto 0; max-width: 42ch; font: 400 clamp(19px, .8vw + 14px, 24px)/1.5 var(--font-text); color: var(--black); }
+  /* Заголовок выше: на телефоне меньше отступ сверху, на широком экране текст прижат к верху, а не по центру карты */
+  @media (max-width: 859px) { .hero { padding-top: clamp(20px, 5vw, 40px); } }
+  @media (min-width: 860px) { .hero__text { align-self: start; padding-top: clamp(8px, 2.4vw, 40px); } }
+  .hero__key { display: inline-block; margin-top: clamp(18px, 2.4vw, 28px); padding: 10px 18px; border-radius: 99px; background: var(--black); color: var(--bg); font: 700 clamp(15px, .5vw + 12px, 18px)/1.3 var(--font-head); }
+  .hero__key::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 10px; border-radius: 50%; background: var(--accent); vertical-align: 1px; }
+  @media (min-width: 860px) { .hero__lead2 { margin-left: 0; } }
+  /* Блок карты: вопрос розовым на чёрном */
+  .map-sec h2.map-ask { color: var(--accent); }
+  /* Подводка к карте — на всю ширину строки, выравнивание по ширине */
+  .map-sec .sub { max-width: none; text-align: left; hyphens: manual; -webkit-hyphens: manual; }
+  /* По ширине — только на широком экране: на телефоне без переносов между словами были бы дыры */
+  @media (min-width: 860px) { .map-sec .sub { text-align: justify; } }
+  /* Темы-кнопки заполняют строку целиком, а не жмутся к левому краю */
+  .map-sec .map-chips .map-chip { flex: 1 1 auto; justify-content: center; }
+  /* Подсказка в карточке, пока ничего не выбрано, — спокойнее, чем название страны */
+  .map-card__name.is-hint { font-size: clamp(20px, 1.6vw + 8px, 26px); }
+  .map-count:empty, .map-card__text:empty { display: none; }
+  /* «Сбросить» — заметная кнопка с крестиком; пока темы не выбраны, её нет */
+  .map-reset { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px 0 14px; background: var(--accent); border-color: var(--accent); color:#FFF8E7; }
+  .map-reset span { font-size: 24px; line-height: 1; font-weight: 400; margin-top: -2px; }
+  .map-reset:hover:not(:disabled) { background: #F4F1EA; border-color: #F4F1EA; }
+  .map-reset:disabled { display: none; }
+  /* Список подходящих стран и карточка страны */
+  .map-list { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; max-height: 260px; overflow-y: auto; }
+  .map-list button { display: inline-flex; align-items: center; gap: 7px; min-height: 34px; padding: 6px 12px; border-radius: 99px; border: 1px solid rgba(244, 241, 234, .18); background: rgba(244, 241, 234, .06); color: #F4F1EA; font: 600 13px/1.2 var(--font-head); cursor: pointer; transition: background .2s, border-color .2s; }
+  .map-list button:hover, .map-list button:focus-visible { background: rgba(244, 241, 234, .14); border-color: var(--accent); outline: none; }
+  .map-list i { width: 9px; height: 9px; border-radius: 50%; background: var(--c); flex: none; }
+  .map-back { display: inline-block; margin-bottom: 12px; padding: 4px 0; background: none; border: 0; color: var(--ochre); font: 600 14px/1.2 var(--font-head); cursor: pointer; }
+  .map-back:hover { color: var(--accent); }
+  .map-back[hidden] { display: none; }
+  /* Прямые рейсы в карточке страны */
+  .map-flight { margin: 12px 0 0; padding: 10px 14px; border-radius: 14px; background: rgba(244, 241, 234, .06); border: 1px solid rgba(244, 241, 234, .14); font: 400 14px/1.45 var(--font-text); color: #F4F1EA; overflow-wrap: anywhere; }
+  .map-flight b { display: block; margin-bottom: 2px; font: 600 13px/1.3 var(--font-head); color: var(--pebble); }
+  .map-flight.is-direct b { color: #2EC4B6; }
+  .map-flight[hidden] { display: none; }
+  /* Курсор над картой: на чёрном фоне — самолётик (js/cursor.js), над самими странами — джип со светлой обводкой */
+  @media (hover: hover) and (pointer: fine) {
+    .map-sec #africa .country { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg stroke='%23FFF8E7' stroke-width='1.3' stroke-linejoin='round'%3E%3Ccircle cx='3.8' cy='16.5' r='2.8' fill='%23C80B83'/%3E%3Cpath d='M5.5 21.5V14.2q0-1.2 1.2-1.2H9.6l1.6-6.2h9.4l3.2 6.2h3.5q1.4 0 1.4 1.4v7.1h-2.3a3.6 3.6 0 0 0-7.1 0h-6.4a3.6 3.6 0 0 0-7.1 0z' fill='%23C80B83'/%3E%3Cpath d='M12.4 8.4h3.4v4.6h-4.6zM17.6 8.4h2.4l2.4 4.6h-4.8z' fill='%23FFF8E7' stroke-width='.9'/%3E%3Ccircle cx='10.6' cy='22' r='3' fill='%23C80B83'/%3E%3Ccircle cx='23.2' cy='22' r='3' fill='%23C80B83'/%3E%3C/g%3E%3Ccircle cx='10.6' cy='22' r='1' fill='%23100D0B'/%3E%3Ccircle cx='23.2' cy='22' r='1' fill='%23100D0B'/%3E%3C/svg%3E") 16 16, crosshair; }
+  }
+  /* Подсказка над картой: длинное название с темами переносится, а не вылезает за край экрана */
+  .map-sec .map-tip { white-space: normal; width: max-content; max-width: min(280px, 90%); text-align: center; line-height: 1.3; border-radius: 14px; }
+  /* На телефоне (без мыши) подсказка всегда вверху карты по центру, чтобы не уезжала за край */
+  @media (hover: none) { .map-sec .map-tip { left: 50% !important; top: 8px !important; transform: translateX(-50%); } }
+  .map-themes__lbl { flex-basis: 100%; margin-bottom: 2px; font: 600 13px/1.3 var(--font-head); color: var(--ochre); }
+
+  /* Розовые точки-столицы на коллаже: одна гаснет, следующая загорается (js/collage.js) */
+  /* Точка горит ~5 секунд. Навёл курсор или нажал пальцем — рядом название столицы, точка замирает */
+  #collageDots { pointer-events: none; }
+  .cap-dot circle { transform-box: fill-box; transform-origin: center; }
+  .cap-dot__core { fill: var(--accent, #C80B83); stroke: #FFF8E7; stroke-width: 3; animation: capCore 5s ease-in-out forwards; }
+  .cap-dot__ring { fill: none; stroke: var(--accent, #C80B83); stroke-width: 2.5; opacity: 0; animation: capRing 5s ease-out forwards; }
+  .cap-dot__hit { fill: transparent; pointer-events: all; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .cap-dot.is-on .cap-dot__core, .cap-dot.is-on .cap-dot__ring { animation-play-state: paused; }
+  .cap-dot__lbl { opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .cap-dot.is-on .cap-dot__lbl { opacity: 1; }
+  .cap-dot__lbl rect { fill: #100D0B; }
+  .cap-dot__lbl text { fill: #FFF8E7; font: 600 22px/1 var(--font-head, "Unbounded", sans-serif); }
+  @keyframes capCore { 0% { opacity: 0; transform: scale(.2); } 8% { opacity: 1; transform: scale(1.15); } 13% { transform: scale(1); } 82% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(.85); } }
+  @keyframes capRing { 0%, 5% { opacity: 0; transform: scale(1); } 10% { opacity: .9; } 40% { opacity: 0; transform: scale(2.6); } 100% { opacity: 0; } }
+  /* на телефоне карта мельче: точка крупнее, зона нажатия шире пальца, подпись читаемая */
+  @media (max-width: 600px) {
+    .cap-dot__core { r: 11px; stroke-width: 4; } .cap-dot__ring { r: 11px; stroke-width: 3.5; }
+    .cap-dot__hit { r: 46px; }
+    .cap-dot__lbl text { font-size: 34px; }
+  }
+
+  .hero__cta { margin-top: clamp(24px, 3vw, 36px); }
+  .hero__cta .btn { min-height: 56px; padding: 0 30px; font-size: 17px; }
+  .hero__cta .btn i { font-style: normal; transition: transform .25s; }
+  .hero__cta .btn:hover i { transform: translateY(3px); }
+  @media (max-width: 480px) { .hero__cta .btn { width: 100%; } }
+  #start { scroll-margin-top: 70px; }
+
+  /* Главная: картинки в карточках «С чего начнём знакомство?» (стили только этой страницы) */
+  .card__pic { position: relative; width: 100%; aspect-ratio: 4 / 3.4; }
+  .card__pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: transform .35s ease; }
+  .card:hover .card__pic img { transform: scale(1.03); }
+  @media (max-width: 859px) { .card__pic { aspect-ratio: auto; height: 260px; } }
+  /* Карточки-плашки: картинка, название, текст и кнопка внутри одной плашки */
+  .start { padding-top: clamp(8px, 2vw, 24px); }
+  /* Карточки и карта идут почти сплошным потоком: меньше пустоты между блоками */
+  .start { padding-bottom: clamp(32px, 4vw, 56px); }
+  .map-sec { padding-top: clamp(36px, 4.5vw, 64px); }
+  .start .cards { margin-top: 0; align-items: stretch; }
+  /* «Развилка» — обращение над тремя карточками */
+  .fork { margin: 0 auto clamp(20px, 3vw, 36px); text-align: center; container-type: inline-size; }
+  .fork__title { margin: 0; font: 800 26px/1.15 var(--font-head); letter-spacing: -.01em; text-transform: none; color: var(--black); }
+  .fork__s { display: block; }                       /* телефон: каждое предложение — своя строка */
+  .fork__ask { display: block; margin-top: .2em; color: var(--accent); }
+  @supports (font-size: 1cqi) { .fork__title { font-size: clamp(22px, 6.6cqi, 30px); } }
+  /* широкий экран: «Представь… Перед тобой три пути.» — одной строкой, «Какой выберешь?» — второй */
+  @media (min-width: 860px) {
+    .fork__title { font-size: clamp(20px, 2.2vw, 36px); }
+    @supports (font-size: 1cqi) { .fork__title { font-size: clamp(20px, 2.5cqi, 40px); } }
+    .fork__line { white-space: nowrap; }
+    .fork__s { display: inline; }
+  }
+  .start .card { background: #fff; border: 1px solid rgba(185, 169, 154, .45); border-radius: 18px; padding: clamp(18px, 2vw, 26px) clamp(16px, 2vw, 24px) clamp(20px, 2.4vw, 28px); transition: transform .25s, box-shadow .25s; }
+  .start .card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -24px rgba(16, 13, 11, .45); }
+  .card__title { margin-top: 18px; font: 800 clamp(20px, 1.6vw + 8px, 26px)/1.15 var(--font-head); color: var(--black); }
+  .start .card__text { margin: 10px 0 22px; }
+  @media (max-width: 859px) { .start .cards { gap: 20px; } }
+  /* Карточки «С чего начнём»: квадратные, название сверху — на телефоне видно сразу при прокрутке */
+  .start .card { aspect-ratio: 1 / 1; overflow: hidden; }
+  .start .card__title { order: -1; margin: 0 0 12px; }
+  .start .card__pic { flex: 1 1 auto; min-height: 0; aspect-ratio: auto; height: auto; }
+  .start .card__text { flex: none; margin: 12px 0 16px; }
+  @media (max-width: 1100px) and (min-width: 860px) { .start .card { aspect-ratio: auto; } .start .card__pic { flex: none; height: 200px; } }
+  @media (max-width: 859px) { .start .cards { grid-template-columns: minmax(0, 1fr); max-width: 460px; margin-inline: auto; } .start .card__pic { height: auto; } }
+  @media (prefers-reduced-motion: reduce) { .card__pic img { transition: none; } }
+  </style>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#FFF8E7">
+  <link rel="apple-touch-icon" href="img/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Африка рядом">
+</head>
+<body>
+
+  <!-- ===== ХЕДЕР (общий для всех страниц) ===== -->
+  <header class="bar">
+    <div class="bar__in">
+      <a class="logo" href="index.html"><img class="logo__img" src="img/logo.webp" alt="" width="50" height="32"><b class="logo__text">Африка <span>рядом</span></b></a>
+
+      <nav class="nav" id="nav" aria-label="Разделы сайта">
+        <div class="nav__drop" data-section="travel">
+          <a class="nav__drop-link" href="checklists.html">Путешествия</a><button class="nav__drop-btn" type="button" aria-expanded="false" aria-label="Открыть разделы «Путешествий»">▾</button>
+          <div class="nav__drop-list">
+            <a href="checklists.html#articles">Статьи о странах</a>
+            <a href="checklists.html#ready">Чек-листы</a>
+          </div>
+        </div>
+        <div class="nav__drop" data-section="art">
+          <a class="nav__drop-link" href="art.html">Искусство и культура</a><button class="nav__drop-btn" type="button" aria-expanded="false" aria-label="Открыть разделы «Искусства и культуры»">▾</button>
+          <div class="nav__drop-list">
+            <a href="art.html#traditional">Традиции</a>
+            <a href="art.html#modern">Современность</a>
+            <a href="art.html#gallery">Виртуальная галерея</a>
+            <a href="art.html#where">Куда сходить</a>
+          </div>
+        </div>
+        <div class="nav__drop" data-section="shop">
+          <a class="nav__drop-link" href="shop.html">Магазин</a><button class="nav__drop-btn" type="button" aria-expanded="false" aria-label="Открыть разделы магазина">▾</button>
+          <div class="nav__drop-list">
+            <a href="shop.html#builder">Гайды для путешественников</a>
+            <a href="shop.html#art">Арт-объекты</a>
+            <a href="shop.html#books">Книги</a>
+            <a href="shop.html#culture">Гайды для знакомства с культурой</a>
+          </div>
+        </div>
+        <a href="about.html">О проекте</a>
+        <a href="contacts.html">Контакты</a>
+      </nav>
+
+
+
+      <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Меню"><i aria-hidden="true"></i><span class="burger__txt">Меню</span></button>
+
+      <!-- Корзина: всегда в правом верхнем углу -->
+      <a href="shop.html#cart" class="cart" aria-label="Корзина: товаров нет" data-cart-link>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20.5" r="1.4" fill="currentColor"/><circle cx="17" cy="20.5" r="1.4" fill="currentColor"/></svg>
+        <span class="cart__count" data-cart-count hidden>0</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== БЛОК 1. Первый экран, обещание ===== -->
+    <section class="hero">
+      <div class="wide hero__grid">
+      <div class="hero__text reveal">
+        <h1 class="hero__manifest"><span class="ml"><i class="dot" aria-hidden="true"></i>Живой разговор</span> <span class="ml"><i class="dot" aria-hidden="true"></i>Тактильный опыт</span> <span class="ml"><i class="dot" aria-hidden="true"></i>Личное присутствие</span></h1>
+        <p class="hero__lead2">Мы исследуем другие культуры через непосредственное общение и&nbsp;аналоговые впечатления, которые делают мир шире, а&nbsp;жизнь&nbsp;— полнее.</p>
+
+        <div class="hero__cta"><a class="btn btn--accent" href="#start">С&nbsp;чего начнём знакомство?&nbsp;<i aria-hidden="true">↓</i></a></div>
+      </div>
+
+      <!-- Африка из картинок -->
+      <figure class="hero__collage" aria-hidden="true">
+        <svg id="collage" viewBox="0 0 800 820">
+          <defs><clipPath id="africaClip"><path id="africaShape"/></clipPath></defs>
+          <use href="#africaShape" class="collage-hit"/>
+          <g clip-path="url(#africaClip)" id="collageTiles"></g>
+          <use href="#africaShape" class="collage-outline"/>
+          <g id="collagePops"></g>
+          <g id="collageDots"></g>
+        </svg>
+      </figure>
+      </div>
+    </section>
+
+    <!-- ===== БЛОК 2. С чего начнём знакомство? ===== -->
+    <section class="start" id="start">
+      <div class="wide">
+        <div class="fork reveal">
+          <h2 class="fork__title"><span class="fork__line"><span class="fork__s">Представь, что ты на&nbsp;развилке.</span> <span class="fork__s">Перед тобой три пути.</span></span> <span class="fork__ask">Какой выберешь?</span></h2>
+        </div>
+
+        <div class="cards">
+          <article class="card reveal">
+            <div class="card__pic"><img src="img/home/travel-fan.webp" alt="Фото из поездок: Килиманджаро, зебры в саванне, улица Стоун-Тауна, закат на Занзибаре" width="614" height="296" loading="lazy"></div>
+            <h3 class="card__title"><i class="dot card__dot" aria-hidden="true"></i>Путешествия</h3>
+            <p class="card__text">Гайд по стране: маршруты, жильё, кафе и&nbsp;организация поездки</p>
+            <a href="shop.html#builder" class="btn btn--gold">Выбрать гайд</a>
+          </article>
+
+          <article class="card reveal">
+            <div class="card__pic"><img src="img/home/masks-talk.webp" alt="Маска пуну и студийный микрофон с надписью «Если бы африканские маски заговорили…»" width="383" height="296" loading="lazy"></div>
+            <h3 class="card__title"><i class="dot card__dot" aria-hidden="true"></i>Искусство и&nbsp;культура</h3>
+            <p class="card__text">Виртуальная выставка о&nbsp;традиционном и&nbsp;современном искусстве</p>
+            <a href="masks.html" class="btn btn--gold">К экспозиции</a>
+          </article>
+
+          <article class="card reveal">
+            <div class="card__pic"><img src="img/home/art-objects.webp" alt="Две статуэтки в бисере и альбом African Arts" width="372" height="435" loading="lazy"></div>
+            <h3 class="card__title"><i class="dot card__dot" aria-hidden="true"></i>Арт-объекты</h3>
+            <p class="card__text">Развиртуализируемся и выберем что-то для домашней коллекции</p>
+            <a href="shop.html" class="btn btn--gold">Смотреть арт-объекты</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== БЛОК 3. Карта Африки ===== -->
+    <section class="map-sec" id="map">
+      <div class="wide">
+        <h2 class="reveal map-ask" style="font-size:clamp(26px, 1.6vw + 18px, 40px);line-height:1.12;max-width:none">Всё ещё не&nbsp;можешь определиться, куда поехать?</h2>
+        <p class="sub reveal">Можно ориентироваться на&nbsp;известного блогера, а&nbsp;можно выбрать что-то по&nbsp;душе. Давай попробуем! Отметь, что тебе интересно,&nbsp;— страны подсветятся цветом темы. Можно выбрать несколько тем сразу. Нажми на&nbsp;страну, чтобы узнать, что в&nbsp;ней есть.</p>
+
+        <div class="map-filters reveal" role="group" aria-label="Темы путешествия">
+          <div class="map-chips" id="mapChips"></div>
+          <div class="map-filters__row">
+            <p class="map-count" id="mapCount" aria-live="polite"></p>
+            <button type="button" class="map-reset" id="mapReset" disabled aria-label="Сбросить выбранные темы"><span aria-hidden="true">×</span>Сбросить</button>
+          </div>
+        </div>
+
+        <div class="map-grid">
+          <div class="map-wrap reveal" id="mapWrap">
+            <svg id="africa" viewBox="0 0 600 640" role="group" aria-label="Карта Африки по странам"></svg>
+            <p class="map-status" id="mapStatus">Загружаем карту…</p>
+            <div class="map-tip" id="mapTip" hidden></div>
+          </div>
+
+          <div class="map-card reveal" id="mapCard" aria-live="polite">
+            <p class="map-card__name is-hint" id="mapName">Отметь темы над картой или нажми на страну</p>
+            <p class="map-card__text" id="mapText"></p>
+            <a class="btn btn--gold" id="mapLink" href="shop.html#builder" hidden>Собрать свой гайд</a>
+            <div class="map-legend" id="mapLegend"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== ПОДВАЛ (общий для всех страниц) ===== -->
+  <footer class="footer">
+    <section class="news" id="news" aria-labelledby="newsTitle">
+      <div class="news__art" aria-hidden="true">
+        <svg class="env" viewBox="0 0 120 100">
+          <rect class="env__back" x="10" y="40" width="100" height="56" rx="5"/>
+          <g class="env__letter">
+            <rect x="20" y="22" width="80" height="58" rx="3" fill="#FFF8E7"/>
+            <path d="M30 38h34M30 49h52M30 60h40" stroke="#E2B977" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="86" cy="36" r="7" fill="#FFC81F"/>
+          </g>
+          <path class="env__front" d="M10 44 L60 72 L110 44 V91 a5 5 0 0 1 -5 5 H15 a5 5 0 0 1 -5 -5Z"/>
+          <path class="env__flap" d="M10 45 Q10 40 15 40 H105 Q110 40 110 45 L60 74Z"/>
+          <g class="env__seal"><circle cx="60" cy="70" r="11" fill="#100D0B"/><path d="M55 70l4 4 7-8" fill="none" stroke="#FFC81F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+        </svg>
+      </div>
+
+      <div class="news__text">
+        <p class="news__kicker">Рассылка</p>
+        <h2 class="news__title" id="newsTitle">Африка&nbsp;рядом&nbsp;— в&nbsp;твоём почтовом&nbsp;ящике</h2>
+        <p class="news__lead">Раз в&nbsp;месяц — новые гайды, истории масок и&nbsp;выставки, на&nbsp;которые стоит сходить. Без спама: только то, что хочется прочитать за&nbsp;чашкой кофе.</p>
+      </div>
+
+      <form class="news__form" id="newsForm" novalidate>
+        <fieldset class="news__topics">
+          <legend>О чём тебе писать?</legend>
+          <label><input type="checkbox" name="topic" value="travel" checked><span>Путешествия</span></label>
+          <label><input type="checkbox" name="topic" value="art" checked><span>Искусство</span></label>
+          <label><input type="checkbox" name="topic" value="exhibitions"><span>Выставки</span></label>
+        </fieldset>
+        <div class="news__row">
+          <label class="sr" for="newsEmail">Электронная почта</label>
+          <input id="newsEmail" name="email" type="email" placeholder="твоя@почта.ru" autocomplete="email" required>
+          <button type="submit">Подписаться</button>
+        </div>
+        <p class="news__msg" id="newsMsg" aria-live="polite">Конверт уже ждёт — осталось вписать адрес.</p>
+        <p class="news__legal">Нажимая «Подписаться», ты соглашаешься с&nbsp;<a href="privacy.html">политикой конфиденциальности</a> и&nbsp;даёшь <a href="consent.html">согласие на&nbsp;получение рассылки</a>.</p>
+      </form>
+
+      <div class="news__done" id="newsDone" hidden>
+        <p class="news__done-title">Письмо уже в пути!</p>
+        <p class="news__done-text" id="newsDoneText">Первое письмо прилетит, как только выйдет новый гайд.</p>
+        <button type="button" class="news__again" id="newsAgain">Подписать друга</button>
+      </div>
+    </section>
+
+    <div class="footer__in">
+      <div class="footer__brand">
+        <a class="logo" href="index.html">Африка <span>рядом</span></a>
+        <p class="footer__claim">Проект о знакомстве с другими культурами через искусство и&nbsp;путешествия.</p>
+        <p class="footer__claim" style="margin-top:10px;font-weight:700">Об&nbsp;Африке&nbsp;— без клише и&nbsp;стереотипов.</p>
+      </div>
+      <nav class="footer__nav" aria-label="Меню в подвале">
+        <a href="shop.html#builder">Гайды по странам</a>
+        <a href="checklists.html">Чек-листы</a>
+        <a href="index.html#map">Карта по темам</a>
+        <a href="art.html">Искусство и культура</a>
+        <a href="shop.html#art">Арт-объекты и книги</a>
+        <a href="about.html">О проекте</a>
+        <a href="contacts.html">Контакты</a>
+      </nav>
+      <div class="footer__social">
+        <p class="footer__social-title">Стать ближе в социальных сетях</p>
+        <div class="footer__icons">
+          <a class="social" href="https://t.me/africanearby" target="_blank" rel="noopener" aria-label="Telegram-канал «Африка рядом»">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 4.2 3.5 10.8c-1 .4-1 1.6 0 1.9l4.3 1.4 1.7 5.3c.2.7 1.1.9 1.6.4l2.4-2.3 4.4 3.3c.6.5 1.5.1 1.7-.6l2.8-13.1c.2-1-.8-1.9-1.8-1.5Zm-3.3 4.1-7.6 6.9-.3 3-1.3-4.2 8.7-5.9c.4-.3.8.1.5.2Z" fill="currentColor"/></svg>
+          </a>
+        </div>
+        <p class="footer__social-title footer__share-title">Поделиться страницей</p>
+        <div class="footer__icons" data-share>
+          <a class="share" data-net="tg" href="https://t.me/share/url" target="_blank" rel="noopener" aria-label="Поделиться в Telegram" title="Telegram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 4.2 3.5 10.8c-1 .4-1 1.6 0 1.9l4.3 1.4 1.7 5.3c.2.7 1.1.9 1.6.4l2.4-2.3 4.4 3.3c.6.5 1.5.1 1.7-.6l2.8-13.1c.2-1-.8-1.9-1.8-1.5Zm-3.3 4.1-7.6 6.9-.3 3-1.3-4.2 8.7-5.9c.4-.3.8.1.5.2Z" fill="currentColor"/></svg>
+          </a>
+          <a class="share" data-net="vk" href="https://vk.com/share.php" target="_blank" rel="noopener" aria-label="Поделиться во ВКонтакте" title="ВКонтакте"><b>VK</b></a>
+          <a class="share" data-net="pin" href="https://pinterest.com/pin/create/button/" target="_blank" rel="noopener" aria-label="Сохранить в Pinterest" title="Pinterest">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.3 2C6.8 2 4 5.9 4 9.2c0 2 .8 3.7 2.4 4.4.3.1.5 0 .6-.3l.2-.9c.1-.3 0-.4-.2-.7-.5-.6-.8-1.3-.8-2.4 0-3.1 2.3-5.8 6-5.8 3.3 0 5.1 2 5.1 4.7 0 3.5-1.6 6.5-3.9 6.5-1.3 0-2.2-1-1.9-2.3.4-1.5 1.1-3.2 1.1-4.3 0-1-.5-1.8-1.6-1.8-1.3 0-2.3 1.3-2.3 3.1 0 1.1.4 1.9.4 1.9l-1.5 6.5c-.4 1.9-.1 4.3 0 4.5 0 .1.2.2.3.1.1-.1 1.4-1.8 1.9-3.5l.7-2.9c.4.7 1.4 1.3 2.6 1.3 3.4 0 5.7-3.1 5.7-7.3C20.4 5.2 17.3 2 12.3 2Z" fill="currentColor"/></svg>
+          </a>
+          <button class="share" type="button" data-net="copy" aria-label="Скопировать ссылку" title="Скопировать ссылку">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <p class="footer__share-msg" data-share-msg aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="footer__legal">
+      <p class="footer__copy-text">Автор — Анна Блинова · Декабрь 2026</p>
+      <nav class="footer__docs" aria-label="Документы">
+        <a href="privacy.html">Политика конфиденциальности</a>
+        <a href="consent.html">Согласие на получение рассылок</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Библиотеки для карты (только на главной) -->
+  <script>
+  /* Манифест «Живой разговор…» на первом экране: если самая длинная строка не влезает в экран телефона, шрифт чуть уменьшается */
+  (function () {
+    var h = document.querySelector('.hero__manifest'); if (!h) return;
+    function fit() {
+      h.style.fontSize = '';
+      var box = h.parentNode.clientWidth, w = h.scrollWidth;
+      if (w > box) h.style.fontSize = Math.floor(parseFloat(getComputedStyle(h).fontSize) * box / w * 0.98) + 'px';
+    }
+    fit();
+    window.addEventListener('resize', fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  })();
+  </script>
+  <!-- defer: страница показывается сразу, скрипты догружаются параллельно и выполняются по порядку -->
+  <script defer src="https://cdn.jsdelivr.net/npm/d3-array@3"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/d3-geo@3"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+  <script defer src="js/main.js?v=202612131900"></script>
+  <script defer src="js/collage.js?v=202612092340"></script>
+  <script defer src="js/cursor.js?v=202612092230"></script>
+  <script defer src="js/map.js?v=202612131900"></script>
+</body>
+</html>
