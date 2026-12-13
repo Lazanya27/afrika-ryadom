@@ -112,7 +112,7 @@
       nudge.className = 'cap-nudge'; nudge.setAttribute('role', 'dialog'); nudge.setAttribute('aria-label', 'Подсказка');
       nudge.innerHTML = '<button class="cap-nudge__x" type="button" aria-label="Закрыть">×</button>' +
         '<p>Не можешь определиться, куда поехать?</p>' +
-        '<a class="btn btn--accent" href="#map">К карте по темамПодобрать страну на карте&nbsp;↓nbsp;↓</a>';
+        '<a class="btn btn--accent" href="#map">К карте&nbsp;↓</a>';
       fig.appendChild(nudge);
       requestAnimationFrame(function () { nudge.classList.add('is-on'); });
       nudge.querySelector('a').focus({ preventScroll: true });
