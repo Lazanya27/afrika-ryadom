@@ -365,6 +365,10 @@ main section h2.reveal{font-size:clamp(26px, 1.6vw + 18px, 40px);line-height:1.1
   .evf__chips button { min-height: 40px; padding: 0 16px; border-radius: 99px; border: 1.5px solid var(--pebble); background: transparent; color: var(--black); font: 600 14px/1 var(--font-head); cursor: pointer; transition: background .2s, border-color .2s, color .2s; }
   .evf__chips button:hover { border-color: var(--black); }
   .evf__chips button[aria-pressed="true"] { background: var(--black); border-color: var(--black); color: var(--bg); }
+  .evf__location { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 640px; }
+  .evf__location label { display: grid; gap: 8px; min-width: 0; }
+  .evf__location select { width: 100%; min-width: 0; min-height: 44px; padding: 8px 12px; border: 1.5px solid var(--pebble); border-radius: 12px; background: var(--bg); color: var(--black); font: 600 16px/1.2 var(--font-head); }
+  .evf__location select:disabled { opacity: .5; }
   .ev[hidden] { display: none; }
   .ev__empty { margin-top: 24px; padding: 18px 20px; border-radius: 14px; border: 1.5px dashed var(--pebble); font-size: 15px; }
   .ev__empty a { color: var(--black); }
@@ -507,9 +511,11 @@ main section h2.reveal{font-size:clamp(26px, 1.6vw + 18px, 40px);line-height:1.1
         <h2 class="reveal">Африка вне Африки <span class="where__sub">(музеи, выставки, фестивали)</span></h2>
         <p class="sub reveal">Места и&nbsp;события, где можно увидеть африканское искусство вживую, а&nbsp;не&nbsp;на&nbsp;экране,&nbsp;— в&nbsp;России и&nbsp;за&nbsp;её пределами. Выбери страну и&nbsp;город. Подборку обновляем каждый месяц.</p>
         <div class="evf reveal" id="evFilter" aria-label="Фильтр по стране, городу и типу события">
-          <div class="evf__row"><span class="evf__lbl">Страна</span><div class="evf__chips" data-group="country"></div></div>
-          <div class="evf__row" id="evCityRow"><span class="evf__lbl">Город</span><div class="evf__chips" data-group="city"></div></div>
-          <div class="evf__row"><span class="evf__lbl">Когда</span><div class="evf__chips" data-group="month"></div></div>
+          <div class="evf__location">
+            <label><span class="evf__lbl">Страна</span><select id="evCountry"></select></label>
+            <label><span class="evf__lbl">Город</span><select id="evCity" disabled></select></label>
+          </div>
+          <div class="evf__row"><div class="evf__chips" data-group="month"></div></div>
         </div>
         <div id="evList">
         <!-- Выставка: data-country, data-city, data-start, data-end. Музей: data-type="museum", data-country, data-city — без дат, показывается в любой месяц -->
@@ -606,7 +612,7 @@ main section h2.reveal{font-size:clamp(26px, 1.6vw + 18px, 40px);line-height:1.1
             </div>
           </div>
         </article>
-          <p class="ev__empty" id="evEmpty" hidden>Под этот фильтр пока ничего нет. Выбери другую страну, город или месяц&nbsp;— или загляни позже.</p>
+          <p class="ev__empty" id="evEmpty" hidden>Под этот фильтр пока ничего нет. Выбери другую страну, город или тип события&nbsp;— или загляни позже.</p>
         </div>
         <p class="ev__note reveal">Подборка пополняется. <a href="#news">Подпишись</a>, чтобы узнавать о&nbsp;новых выставках.</p>
       </div>
@@ -1302,21 +1308,21 @@ route();
       b.setAttribute('aria-pressed', state[group] === value ? 'true' : 'false');
       bar.querySelector('[data-group="' + group + '"]').appendChild(b);
     }
-    chip('country', 'all', 'Все'); countries.forEach(function (c) { chip('country', c, c); });
-    /* города — только той страны, что выбрана */
-    var cityRow = document.getElementById('evCityRow');
+    var countrySelect = document.getElementById('evCountry'), citySelect = document.getElementById('evCity');
+    function option(select, value, label) { var o = document.createElement('option'); o.value = value; o.textContent = label; select.appendChild(o); }
+    option(countrySelect, 'all', 'Все страны');
+    countries.forEach(function(c) { option(countrySelect, c, c); });
     function drawCities() {
-      bar.querySelector('[data-group="city"]').innerHTML = '';
-      var cities = uniq(evs.filter(function (ev) { return state.country === 'all' || ev.dataset.country === state.country; })
-        .map(function (ev) { return ev.dataset.city; }));
-      chip('city', 'all', 'Все');
-      cities.forEach(function (c) { chip('city', c, c === 'Санкт-Петербург' ? 'Петербург' : c); });
-      cityRow.hidden = cities.length < 2 && state.country !== 'all';
+      citySelect.innerHTML = '';
+      option(citySelect, 'all', 'Все города');
+      citySelect.disabled = state.country === 'all';
+      if (!citySelect.disabled) uniq(evs.filter(function(ev){ return ev.dataset.country === state.country; }).map(function(ev){ return ev.dataset.city; })).sort(function(a,b){return a.localeCompare(b,'ru');}).forEach(function(c){ option(citySelect,c,c); });
     }
     drawCities();
-    /* «Когда»: две кнопки. Ничего не нажато — видно всё; нажатая кнопка отжимается повторным нажатием */
-    chip('month', 'now', 'Идут сейчас');
-    chip('month', 'perm', 'Постоянная экспозиция');
+    countrySelect.addEventListener('change', function(){ state.country = countrySelect.value; state.city = 'all'; drawCities(); apply(); });
+    citySelect.addEventListener('change', function(){ state.city = citySelect.value; apply(); });
+    chip('month', 'perm', 'Постоянные экспозиции');
+    chip('month', 'now', 'Текущие выставки');
     function apply() {
       var shown = 0;
       evs.forEach(function (ev) {
