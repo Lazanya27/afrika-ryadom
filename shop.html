@@ -737,13 +737,7 @@ button,input{font:inherit;color:inherit}
 {
 
 /* ================= ДАННЫЕ (цены — заглушки, поменяйте) ================= */
-const COUNTRIES = [
-  {id:'tz-full', name:'Танзания (материковая) и Занзибар'},
-  {id:'tz-main', name:'Танзания (только материк)'},
-  {id:'tz-zanz', name:'Танзания (только Занзибар)'},
-  {id:'ma',      name:'Марокко'},
-  {id:'eg',      name:'Египет'}
-];
+const COUNTRIES = [{id:'eg', name:'Египет'}];
 const GUIDE_PRICE = 1190; // гайд по одной стране
 
 /* ================= КОРЗИНА (общая для всех страниц сайта) ================= */
@@ -885,7 +879,7 @@ const AFRICA = [
   ['Восточная Африка',['Бурунди','Коморы','Джибути','Эритрея','Эфиопия','Кения','Мадагаскар','Малави','Маврикий','Мозамбик','Руанда','Сейшелы','Сомали','Южный Судан','Танзания|Занзибар|Килиманджаро','Уганда','Замбия','Зимбабве']],
   ['Южная Африка',['Ботсвана','Эсватини|Свазиленд','Лесото','Намибия','ЮАР|Южная Африка|Южно-Африканская Республика|Кейптаун']]
 ];
-const AVAILABLE = { 'Египет':['eg'], 'Марокко':['ma'], 'Танзания':['tz-full','tz-main','tz-zanz'] };
+const AVAILABLE = { 'Египет':['eg'] };
 const EN2RU = {q:'й',w:'ц',e:'у',r:'к',t:'е',y:'н',u:'г',i:'ш',o:'щ',p:'з','[':'х',']':'ъ',a:'ф',s:'ы',d:'в',f:'а',g:'п',h:'р',j:'о',k:'л',l:'д',';':'ж',"'":'э',z:'я',x:'ч',c:'с',v:'м',b:'и',n:'т',m:'ь',',':'б','.':'ю'};
 const norm = t=>t.toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9]+/g,' ').trim();
 const toRu = t=>t.toLowerCase().split('').map(ch=>EN2RU[ch]||ch).join('');
@@ -1060,7 +1054,7 @@ function route(){
   if(h==='#cart'){ location.replace('cart.html'); return; }
   if(h.indexOf('#guide-')===0){
     const r = document.getElementById('c-'+h.slice(7));
-    if(r){ r.click(); renderSummary(); document.getElementById('builder').scrollIntoView({behavior:'smooth'}); }
+    if(r){ r.click(); renderSummary(); document.getElementById('builder').scrollIntoView({behavior:'smooth'}); } else { const name=h.slice(7)==='ma'?'Марокко':h.slice(7).startsWith('tz-')?'Танзания':null; const sel=document.querySelector('#builder .csel__sel'); if(name&&sel){sel.value='soon:'+name;sel.dispatchEvent(new Event('change'));} }
   }
 }
 window.addEventListener('hashchange', route);
