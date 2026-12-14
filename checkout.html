@@ -630,12 +630,12 @@ function draw(){
   }
   const phys=items.some(isPhys), digital=items.some(i=>!isPhys(i));
   let saved={}; try{ saved=JSON.parse(localStorage.getItem('ar_news')||'{}')||{}; }catch(e){}
-  box.innerHTML=`<h1>Оформление заказа</h1><p class="cp__lead">Без регистрации и паролей — только контакты, чтобы отправить заказ.</p>
+  box.innerHTML=`<h1>Оформление заказа</h1><p class="cp__lead">Учебное оформление заказа без списания средств. Готовый гайд можно открыть сразу после подтверждения.</p>
   <div class="cp__grid">
     <form class="co-form" id="coForm" novalidate>
       <h2>Контакты</h2>
       <label class="fld" data-f="name"><span>Имя</span><input name="name" autocomplete="given-name"><em>Напиши, как к тебе обращаться.</em></label>
-      <label class="fld" data-f="email"><span>Почта${digital?' — сюда придут файлы':''}</span><input name="email" type="email" autocomplete="email" value="${esc(saved.email||'')}"><em>Кажется, в адресе опечатка — проверь, пожалуйста.</em></label>
+      <label class="fld" data-f="email"><span>Почта</span><input name="email" type="email" autocomplete="email" value="${esc(saved.email||'')}"><em>Кажется, в адресе опечатка — проверь, пожалуйста.</em></label>
       ${phys?`<label class="fld" data-f="phone"><span>Телефон или Telegram</span><input name="phone" type="tel" autocomplete="tel" placeholder="+7 … или @ник"><em>Оставь телефон или ник в Telegram — менеджер свяжется по доставке.</em></label>
       <div class="co-ship"><b>Доставка — по договорённости.</b> После оформления менеджер свяжется в течение рабочего дня и согласует способ, сроки и стоимость доставки.</div>`:''}
       <label class="chk" data-f="agree"><input type="checkbox" name="agree"> <span>Даю согласие на обработку персональных данных по <a href="privacy.html" target="_blank">политике конфиденциальности</a></span></label>
@@ -673,15 +673,17 @@ function draw(){
   });
 }
 function done(o){
-  const phys=o.items.some(isPhys), digital=o.items.some(i=>!isPhys(i));
+  const phys=o.items.some(isPhys), egypt=o.items.some(i=>i.id==='guide-eg'), pending=o.items.some(i=>!isPhys(i)&&i.id!=='guide-eg');
+  const pdf=encodeURIComponent('гайд_Африка_рядом_Египет.pdf');
   box.dataset.done='1';
   box.innerHTML=`<div class="co-done"><span class="co-done__num">Заказ ${esc(o.num)}</span>
     <h1>Спасибо, ${esc(o.name)}! Заказ принят</h1>
-    <p>Напишем на ${esc(o.email)}, если понадобится что-то уточнить.</p>
-    <ol>${digital?'<li>Гайды придут файлом на почту.</li>':''}${phys?'<li>Менеджер свяжется в течение рабочего дня и согласует доставку.</li>':''}<li>Если что-то пойдёт не так — напиши нам в <a href="contacts.html">«Контактах»</a>, номер заказа: ${esc(o.num)}.</li></ol>
+    <p>Учебный заказ оформлен. Оплата не списывалась.</p>
+    ${egypt?`<section style="padding:20px 0;margin:12px 0 20px;border-bottom:1px solid #ddd"><h2>Твой гайд по Египту готов!</h2><p>Африка рядом · PDF · 11,7 МБ</p><a class="gbtn gbtn--accent" href="${pdf}" target="_blank" rel="noopener">Открыть гайд →</a><a class="gbtn" href="${pdf}" download="гайд_Африка_рядом_Египет.pdf">Скачать PDF ↓</a></section>`:''}
+    <ol>${pending?'<li>Остальные цифровые материалы пока готовятся.</li>':''}${phys?'<li>Доставка физических товаров в учебной версии не осуществляется.</li>':''}<li>Если что-то пойдёт не так — напиши нам в <a href="contacts.html">«Контактах»</a>, номер заказа: ${esc(o.num)}.</li></ol>
     <ul class="co-mini">${o.items.map(i=>`<li><span>${esc(i.title)}</span><span>${rub(i.price*(i.qty||1))}</span></li>`).join('')}</ul>
     <div class="cp-sum__row cp-sum__row--total" style="margin-bottom:24px"><span>Итого</span><span>${rub(o.total)}</span></div>
-    <a class="gbtn gbtn--accent" href="checklists.html">Чек-листы к поездке</a><a class="gbtn" href="index.html">На главную</a></div>`;
+    <a class="gbtn" href="checklists.html">Чек-листы к поездке</a><a class="gbtn" href="index.html">На главную</a></div>`;
 }
 renderCount(false); draw();
 
