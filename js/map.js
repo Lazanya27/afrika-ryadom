@@ -14,6 +14,7 @@
   /* Темы путешествия: цвет и страны, где это есть (коды ISO). Добавлять страны — сюда */
   var THEMES = [
     { id: 'direct',   name: 'Прямой рейс из России',  c: '#2EC4B6', ids: ['818','504','834','231','788','690'] },
+    { id: 'visa-free', name: 'Без визы', c: '#A8D86E', ids: ['072','480','504','516','690','710','788'] },
     { id: 'safari',   name: 'Сафари',                 c: '#FFC81F', ids: ['834','404','710','072','516','894','716','800','646','454'] },
     { id: 'beach',    name: 'Пляжи и океан',          c: '#3FC1C9', ids: ['834','404','508','450','818','788','504','686'] },
     { id: 'desert',   name: 'Пустыня',                c: '#E8A86B', ids: ['504','818','516','788','012','478'] },
@@ -64,6 +65,7 @@
     '690': 'Москва — Маэ, «Аэрофлот»'
   };
   var FLIGHTS_UPD = 'декабрь 2026';
+  var VISA_FREE = {'072':'30 дней, максимум 90 за 180 дней','480':'60 дней, максимум 90 за 180 дней','504':'90 дней','516':'90 дней за 180 дней','690':'30 дней; требуется электронное разрешение на поездку','710':'90 дней','788':'90 дней'};
 
   var SOON = {
     text: 'Гайда по этой стране пока нет. Оставь запрос — напишем, когда он выйдет, и учтём твои пожелания. В запрос можно добавить несколько стран.',
@@ -158,6 +160,7 @@
     fl.appendChild(b1);
     fl.appendChild(document.createTextNode(FLIGHTS[id] ? FLIGHTS[id] + ' · данные на ' + FLIGHTS_UPD : 'Только с пересадкой, например через Стамбул, Дубай или Аддис-Абебу'));
     fl.classList.toggle('is-direct', !!FLIGHTS[id]);
+    if(VISA_FREE[id]) { fl.appendChild(document.createElement('br')); var visa=document.createElement('strong'); visa.textContent='Без визы для граждан РФ: '+VISA_FREE[id]; fl.appendChild(visa); fl.appendChild(document.createTextNode(' · МИД РФ, 13.11.2026. Проверь условия перед поездкой.')); }
     fl.hidden = false;
     var back = document.getElementById('mapBack');
     if (!back) {
