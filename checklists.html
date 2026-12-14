@@ -1134,13 +1134,14 @@ function cpickInit(chipsWrap, radioPrefix, below){
 (function(){
   const topic=document.getElementById('ckTopic'), ctry=document.getElementById('ckCountry'), go=document.getElementById('ckGo'), soon=document.getElementById('ckSoon');
   topic.innerHTML='<option value="" disabled selected>Выбери тему</option>'+READY.map(r=>`<option value="${r.id}">${r.title}</option>`).join('');
-  let html='<option value="" disabled selected>Выбери страну</option><optgroup label="Есть чек-листы">'+COUNTRIES.map(c=>`<option value="${c.id}">${c.name}</option>`).join('')+'</optgroup>';
+  let html='<option value="">Все страны — выбери страну</option><optgroup label="Есть чек-листы">'+COUNTRIES.map(c=>`<option value="${c.id}">${c.name}</option>`).join('')+'</optgroup>';
   AFRICA.forEach(([reg,list])=>{
     const cs=list.map(n=>n.split('|')[0]).filter(n=>!AVAILABLE[n]).sort((a,b)=>a.localeCompare(b,'ru'));
     if(cs.length) html+=`<optgroup label="${reg} — пока нет">`+cs.map(n=>`<option value="soon:${n}">${n}</option>`).join('')+'</optgroup>';
   });
   ctry.innerHTML=html;
   function sync(){
+    try{sessionStorage.setItem('ar_ck_selection',JSON.stringify({topic:topic.value,country:ctry.value}));}catch(e){}
     const v=ctry.value||'', isSoon=v.indexOf('soon:')===0;
     go.disabled=!(topic.value && v && !isSoon);
     if(isSoon){
@@ -1152,7 +1153,8 @@ function cpickInit(chipsWrap, radioPrefix, below){
       document.addEventListener('ar:requested', e=>{ if(b.isConnected && e.detail.countries.includes(name)) b.textContent='✓ Запрос отправлен — дополнить'; });
     } else soon.hidden=true;
   }
-  topic.addEventListener('change',sync); ctry.addEventListener('change',sync);
+  try{const saved=JSON.parse(sessionStorage.getItem('ar_ck_selection')||'null');if(saved){topic.value=saved.topic;ctry.value=saved.country;}else{const m=JSON.parse(sessionStorage.getItem('ar_map_state')||'{}');const ids={'818':'eg','504':'ma','834':'tz'};const v=ids[m.country];if(v&&Array.from(ctry.options).some(o=>o.value===v))ctry.value=v;}}catch(e){}
+  topic.addEventListener('change',sync); ctry.addEventListener('change',sync); sync();
   document.getElementById('ckCalc').addEventListener('submit',()=>{
     if(go.disabled) return;
     setReadyCountry(ctry.value); openCk(topic.value);
@@ -1316,12 +1318,15 @@ route();
       citySelect.disabled = state.country === 'all';
       if (!citySelect.disabled) uniq(evs.filter(function(ev){ return ev.dataset.country === state.country; }).map(function(ev){ return ev.dataset.city; })).sort(function(a,b){return a.localeCompare(b,'ru');}).forEach(function(c){ option(citySelect,c,c); });
     }
+    try{var saved=JSON.parse(sessionStorage.getItem('ar_exhibitions')||'{}');if(countries.indexOf(saved.country)>-1)state.country=saved.country;if(['all','perm','now'].includes(saved.month))state.month=saved.month;countrySelect.value=state.country;}catch(e){}
     drawCities();
+    if(saved&&Array.from(citySelect.options).some(function(o){return o.value===saved.city;})){state.city=saved.city;citySelect.value=state.city;}
     countrySelect.addEventListener('change', function(){ state.country = countrySelect.value; state.city = 'all'; drawCities(); apply(); });
     citySelect.addEventListener('change', function(){ state.city = citySelect.value; apply(); });
     chip('month', 'perm', 'Постоянные экспозиции');
     chip('month', 'now', 'Текущие выставки');
     function apply() {
+      try{sessionStorage.setItem('ar_exhibitions',JSON.stringify(state));}catch(e){}
       var shown = 0;
       evs.forEach(function (ev) {
         var ok = (state.country === 'all' || ev.dataset.country === state.country) &&
