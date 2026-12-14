@@ -25,7 +25,9 @@
     { id: 'music',    name: 'Музыкальный фестиваль',  c: '#F4F1EA', ids: ['504','834','454','686','710','566','288','404','508'] }
   ];
   var MULTI = '#C80B83';
-  var selected = [];
+  var selected = [], currentCountry = null;
+  try { var savedMap = JSON.parse(sessionStorage.getItem('ar_map_state') || '{}'); selected = (savedMap.themes || []).filter(function(id){return THEMES.some(function(t){return t.id===id;});}); currentCountry = savedMap.country || null; } catch(e) {}
+  function saveMap(){try{sessionStorage.setItem('ar_map_state',JSON.stringify({themes:selected,country:currentCountry}));}catch(e){}}
   function themesOf(id) { return THEMES.filter(function (t) { return t.ids.indexOf(id) > -1; }); }
 
   var linkEl = document.getElementById('mapLink');
@@ -127,7 +129,7 @@
   });
   /* Карточка страны: название, чем известна (темы), описание и кнопка */
   function showCountry(id, name, fromList) {
-    if (!fromList && selected.length) { selected = []; applyFilter(); } /* клик по карте сбрасывает фильтры */
+    currentCountry = id; saveMap();
     if (window.__mapMark) window.__mapMark(id);
     var info = INFO[id] || SOON;
     var th = themesOf(id);
@@ -167,20 +169,22 @@
     }
     var n = matchedIds().length;
     back.textContent = '← Ко всем ' + n + ' ' + (n % 10 === 1 && n % 100 !== 11 ? 'стране' : 'странам');
-    back.hidden = !(fromList && selected.length);
+    back.hidden = !selected.length;
   }
 
   function applyFilter() {
+    currentCountry = null; saveMap();
     chips.querySelectorAll('.map-chip').forEach(function (b) { b.setAttribute('aria-pressed', selected.indexOf(b.dataset.theme) > -1 ? 'true' : 'false'); });
     resetBtn.disabled = !selected.length;
-    var n = window.__mapApply ? window.__mapApply() : null;
+    if (window.__mapApply) window.__mapApply();
+    var n = matchedIds().filter(function(id){return RU[id];}).length;
     /* число стран считаем и без загруженной карты: страна подходит, если есть хотя бы в одной выбранной теме */
     if (n === null) {
       var seen = {};
       THEMES.forEach(function (t) { if (selected.indexOf(t.id) > -1) t.ids.forEach(function (id) { seen[id] = 1; }); });
       n = Object.keys(seen).length;
     }
-    countEl.textContent = selected.length ? 'Выбрано тем: ' + selected.length : '';
+    countEl.textContent = selected.length ? 'Выбрано тем: ' + selected.length : 'Выбери интересы';
     /* заголовок карточки справа: «Вам подходят N стран» вместо «54 страны» */
     if (window.__mapDeselect) window.__mapDeselect();
     nameEl.classList.toggle('is-hint', !selected.length);
@@ -209,7 +213,9 @@
     applyFilter();
   });
   resetBtn.addEventListener('click', function () { selected = []; applyFilter(); });
+  var restoreCountry = currentCountry;
   applyFilter();
+  if (restoreCountry && RU[restoreCountry]) showCountry(restoreCountry, RU[restoreCountry], true);
 
   function fail() { status.textContent = 'Карта не загрузилась. Обнови страницу.'; }
 
@@ -282,7 +288,9 @@
       });
       return n;
     };
+    var restore = currentCountry;
     applyFilter();
+    if (restore && RU[restore]) showCountry(restore, RU[restore], true);
   }
 
   function tipText(id, name) {
