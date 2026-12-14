@@ -679,7 +679,7 @@ function done(o){
   box.innerHTML=`<div class="co-done"><span class="co-done__num">Заказ ${esc(o.num)}</span>
     <h1>Спасибо, ${esc(o.name)}! Заказ принят</h1>
     <p>Учебный заказ оформлен. Оплата не списывалась.</p>
-    ${egypt?`<section style="padding:20px 0;margin:12px 0 20px;border-bottom:1px solid #ddd"><h2>Твой гайд по Египту готов!</h2><p>Африка рядом · PDF · 11,7 МБ</p><a class="gbtn gbtn--accent" href="${pdf}" target="_blank" rel="noopener">Открыть гайд →</a><a class="gbtn" href="${pdf}" download="гайд_Африка_рядом_Египет.pdf">Скачать PDF ↓</a></section>`:''}
+    ${egypt?`<section style="padding:20px 0;margin:12px 0 20px;border-bottom:1px solid #ddd"><h2>Твой гайд по Египту готов!</h2><p>Африка рядом · PDF · 11,7 МБ</p><a class="gbtn gbtn--accent" href="egypt-guide.html">Открыть гайд →</a><a class="gbtn" href="${pdf}" download="гайд_Африка_рядом_Египет.pdf">Скачать PDF ↓</a></section>`:''}
     <ol>${pending?'<li>Остальные цифровые материалы пока готовятся.</li>':''}${phys?'<li>Доставка физических товаров в учебной версии не осуществляется.</li>':''}<li>Если что-то пойдёт не так — напиши нам в <a href="contacts.html">«Контактах»</a>, номер заказа: ${esc(o.num)}.</li></ol>
     <ul class="co-mini">${o.items.map(i=>`<li><span>${esc(i.title)}</span><span>${rub(i.price*(i.qty||1))}</span></li>`).join('')}</ul>
     <div class="cp-sum__row cp-sum__row--total" style="margin-bottom:24px"><span>Итого</span><span>${rub(o.total)}</span></div>
