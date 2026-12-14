@@ -479,8 +479,8 @@ main section h2.reveal{font-size:clamp(26px, 1.6vw + 18px, 40px);line-height:1.1
   <section class="section" id="articles">
     <div class="wrap">
       <span class="kicker reveal">Статьи о странах</span>
-      <h2 class="reveal">Скоро здесь появятся статьи</h2>
-      <p class="section__lead reveal" style="max-width:none">Рассказы о странах, их культуре и людях — чтобы ехать подготовленным. Напиши, о&nbsp;какой стране или теме тебе интересно прочитать, — пришлём, когда статья выйдет.</p>
+      <h2 class="reveal">О какой стране тебе интересно узнать?</h2>
+      <p class="section__lead reveal" style="max-width:none">Предложи страну или тему для будущей статьи о культуре, людях и путешествиях.</p>
       <button class="gbtn gbtn--accent reveal" type="button" onclick="window.arRequest&&window.arRequest.open({kind:'articles'})">Предложить тему</button>
     </div>
   </section>
@@ -766,7 +766,7 @@ const READY = [
   {id:'docs', tag:'Чек-лист', title:'Документы и визы', text:'Виза, страховка, прививки и что проверить перед вылетом.', color:'linear-gradient(140deg,#C80B83,#131211)'},
   {id:'etiq', tag:'Чек-лист', title:'Этикет и уважение к культуре', text:'Как фотографировать людей, одеваться и торговаться на рынке.', color:'linear-gradient(140deg,#C8AF0B,#BB8757)'}
 ];
-/* Обложки чек-листов: ключ «чек-лист|страна». Нет обложки — показывается цветная заглушка */
+/* Обложки чек-листов: ключ «чек-лист|страна». Нет обложки — иллюстрация не выводится */
 const COVERS = {
   'pack|tz-main': {src:'img/checklists/tz-main-pack.webp', alt:'Сафари-джипы на стоянке у входа в национальный парк, Танзания', cap:'Фото автора · Танзания'}
 };
