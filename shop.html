@@ -988,7 +988,7 @@ function cpickInit(chipsWrap, radioPrefix, below){
   wrap.hidden=true;
   const box=document.createElement('div'); box.className='csel';
   const opt=(v,t)=>`<option value="${v}">${t}</option>`;
-  let html='<option value="" disabled selected>Выбери страну</option><optgroup label="Есть гайд">'+COUNTRIES.map(c=>opt(c.id,c.name)).join('')+'</optgroup>';
+  let html='<option value="">Все страны — выбери страну</option><optgroup label="Есть гайд">'+COUNTRIES.map(c=>opt(c.id,c.name)).join('')+'</optgroup>';
   AFRICA.forEach(([reg,list])=>{
     const cs=list.map(n=>n.split('|')[0]).filter(n=>!AVAILABLE[n]).sort((a,b)=>a.localeCompare(b,'ru'));
     if(cs.length) html+=`<optgroup label="${reg} — гайда пока нет">`+cs.map(n=>opt('soon:'+n,n)).join('')+'</optgroup>';
@@ -998,6 +998,8 @@ function cpickInit(chipsWrap, radioPrefix, below){
   const sel=box.querySelector('select'), soon=box.querySelector('.cpick__soon');
   sel.addEventListener('change',()=>{
     const v=sel.value;
+    try{sessionStorage.setItem('ar_shop_country',v);}catch(e){}
+    if(!v){wrap.querySelectorAll('input:checked').forEach(r=>r.checked=false);soon.hidden=true;renderSummary();if(location.hash.indexOf('#guide-')===0)history.replaceState(null,'','#builder');return;}
     if(v.indexOf('soon:')===0){
       const name=v.slice(5);
       wrap.querySelectorAll('input:checked').forEach(r=>r.checked=false);
@@ -1013,8 +1015,9 @@ function cpickInit(chipsWrap, radioPrefix, below){
       const r=document.getElementById('c-'+v); if(r && !r.checked){ r.checked=true; wrap.dispatchEvent(new Event('change',{bubbles:true})); }
     }
   });
+  try{const nav=performance.getEntriesByType('navigation')[0];if(nav&&['back_forward','reload'].includes(nav.type)&&!location.hash.startsWith('#guide-')){const v=sessionStorage.getItem('ar_shop_country');if(v&&Array.from(sel.options).some(o=>o.value===v)){sel.value=v;sel.dispatchEvent(new Event('change'));}}}catch(e){}
   /* страну выбрали иначе (ссылка #guide-…) — показываем её и в списке */
-  wrap.addEventListener('change',e=>{ if(e.target.name==='country' && e.target.checked){ sel.value=e.target.value; soon.hidden=true; } });
+  wrap.addEventListener('change',e=>{ if(e.target.name==='country' && e.target.checked){ sel.value=e.target.value; soon.hidden=true; try{sessionStorage.setItem('ar_shop_country',sel.value);}catch(e){} } });
 })();
 /* ================= ПОДРОБНЕЕ: окно с описанием товара ================= */
 (function(){
