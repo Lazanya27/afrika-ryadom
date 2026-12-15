@@ -391,6 +391,20 @@ button,input{font:inherit;color:inherit}
 @media(max-width:1024px){#builder .builder__grid{gap:12px}#builder{padding-top:20px;padding-bottom:24px}}
 @media(min-width:1025px){#builder .ginside{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}}
 
+/* Art catalogue: align anchor and use all three columns */
+#art{scroll-margin-top:var(--bar-h,68px);padding:16px 0 24px}
+#art .section__lead{margin:8px 0 16px;max-width:none}
+#art .kicker{margin-bottom:6px}
+#art .shop__grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+#art .item__ph{aspect-ratio:1/1;height:clamp(150px,calc(100dvh - 365px),360px);width:100%;overflow:hidden}
+#art .item__ph img{width:100%;height:100%;object-fit:contain}
+#art .item__body{padding:10px 14px;gap:3px}
+#art .item__acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0}
+#art .item__more-btn{margin:0}
+#art .item__price{padding-top:0;margin:0}
+@media(min-width:861px){#art .wrap{max-width:1200px}#art .item__acts .btn{width:auto;flex:1;min-width:0;padding:8px 12px}}
+@media(max-width:760px){#art .shop__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#art .item__ph{height:auto;aspect-ratio:1/1}#art .item__body{padding:10px}}
+@media(max-width:380px){#art .shop__grid{grid-template-columns:1fr}}
 </style>
   <script>document.documentElement.classList.add('js')</script>
   <script>/* Чек-листы переехали на отдельную страницу — старые ссылки ведут туда */
