@@ -181,6 +181,20 @@
   <link rel="apple-touch-icon" href="img/icons/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="Африка рядом">
 <style>#map{scroll-margin-top:calc(var(--bar-h,68px) + 12px)}#collage{cursor:pointer}</style>
+
+<style>
+/* Desktop hero: compact balanced composition, mobile unchanged */
+@media (min-width:860px){
+  .hero{padding-top:clamp(24px,4vh,44px);padding-bottom:clamp(20px,4vh,40px)}
+  .hero .hero__grid{width:100%;max-width:1160px;margin-inline:auto;box-sizing:border-box;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center}
+  .hero .hero__text{align-self:center;padding-top:0}
+  .hero h1.hero__manifest{line-height:1.16;font-size:clamp(28px,3.4vw,48px)}
+  .hero .hero__lead2{margin-top:20px}
+  .hero .hero__cta{margin-top:24px}
+  .hero .hero__collage{width:100%;max-width:min(500px,66vh);margin:0 auto;transform:none}
+  .hero .hero__collage svg{max-height:none}
+}
+</style>
 </head>
 <body>
 
