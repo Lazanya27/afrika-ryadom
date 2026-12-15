@@ -100,25 +100,47 @@
       function hide() { g.classList.remove('is-on'); }
       g.addEventListener('pointerenter', show);
       g.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hide(); else t = setTimeout(hide, 2200); });
-      g.addEventListener('click', function () { show(); t = setTimeout(hide, 2200); tapped(); });
+      g.addEventListener('click', function () { show(); t = setTimeout(hide, 2200); });
       g.querySelector('.cap-dot__core').addEventListener('animationend', function () { g.remove(); });
     }
     /* Нажали на точки три раза — человек ищет, куда поехать: показываем плашку с переходом к карте по темам */
-    var taps = 0, nudge = null;
-    function tapped() {
-      if (++taps < 3 || nudge) return;
-      var fig = svg.closest('figure') || svg.parentNode;
-      nudge = document.createElement('div');
-      nudge.className = 'cap-nudge'; nudge.setAttribute('role', 'dialog'); nudge.setAttribute('aria-label', 'Подсказка');
-      nudge.innerHTML = '<button class="cap-nudge__x" type="button" aria-label="Закрыть">×</button>' +
-        '<p>Не можешь определиться, куда поехать?</p>' +
-        '<a class="btn btn--accent" href="#map">К карте&nbsp;↓</a>';
-      fig.appendChild(nudge);
-      requestAnimationFrame(function () { nudge.classList.add('is-on'); });
-      nudge.querySelector('a').focus({ preventScroll: true });
-      nudge.querySelector('.cap-nudge__x').addEventListener('click', function () { nudge.classList.remove('is-on'); setTimeout(function () { nudge.hidden = true; }, 300); taps = 0; nudge = null; });
-      nudge.querySelector('a').addEventListener('click', function () { nudge.hidden = true; });
+    var taps = 0, countries = [], pending = null, labelTimer;
+    var topics = {
+      '012':'Пустыня','024':'Побережье','204':'Традиционное искусство','072':'Сафари','854':'Маски','108':'Природа','120':'Традиционное искусство','132':'Море','140':'Природа','148':'Пустыня','174':'Море','178':'Тропические леса','180':'Маски','384':'Традиционное искусство','262':'Море','818':'Древняя история','226':'Тропические леса','232':'Архитектура','748':'Традиции','231':'Древняя история','266':'Маски','270':'Наблюдение за птицами','288':'Мода','324':'Природа','624':'Острова','404':'Сафари','426':'Горы','430':'Побережье','434':'Древняя история','450':'Уникальная природа','454':'Озёра','466':'Традиционное искусство','478':'Пустыня','480':'Море','504':'Ремёсла и дизайн','508':'Море','516':'Пустыня','562':'Пустыня','566':'Мода','646':'Сафари','678':'Острова','686':'Современное искусство','690':'Море','694':'Побережье','706':'Побережье','710':'Сафари','728':'Природа','729':'Древняя история','834':'Сафари','768':'Традиции','788':'Море','800':'Сафари','732':'Пустыня','894':'Сафари','716':'Сафари'
+    };
+    var names = new Intl.DisplayNames(['ru'], {type:'region'});
+    var iso = {'012':'DZ','024':'AO','204':'BJ','072':'BW','854':'BF','108':'BI','120':'CM','132':'CV','140':'CF','148':'TD','174':'KM','178':'CG','180':'CD','384':'CI','262':'DJ','818':'EG','226':'GQ','232':'ER','748':'SZ','231':'ET','266':'GA','270':'GM','288':'GH','324':'GN','624':'GW','404':'KE','426':'LS','430':'LR','434':'LY','450':'MG','454':'MW','466':'ML','478':'MR','480':'MU','504':'MA','508':'MZ','516':'NA','562':'NE','566':'NG','646':'RW','678':'ST','686':'SN','690':'SC','694':'SL','706':'SO','710':'ZA','728':'SS','729':'SD','834':'TZ','768':'TG','788':'TN','800':'UG','732':'EH','894':'ZM','716':'ZW'};
+    var label = document.createElement('div');
+    label.setAttribute('role','status');
+    label.style.cssText='position:absolute;bottom:8%;left:50%;transform:translateX(-50%);background:#100D0B;color:#FFF8E7;border:2px solid #C80B83;border-radius:16px;padding:10px 18px;font:700 16px/1.35 Manrope,sans-serif;text-align:center;pointer-events:none;z-index:5;max-width:90%;width:max-content';
+    label.hidden=true;
+    (svg.closest('figure') || svg.parentNode).appendChild(label);
+    function choose(coords) {
+      var f=countries.find(function(f){return d3.geoContains(f,coords);});
+      if(!f)return;
+      var id=String(f.id).padStart(3,'0');
+      label.textContent=names.of(iso[id])+' · '+topics[id];
+      label.hidden=false;
+      clearTimeout(labelTimer);
+      if(++taps===3){
+        taps=0;
+        labelTimer=setTimeout(function(){
+          label.hidden=true;
+          var target=document.getElementById('map');
+          if(target)target.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+        },650);
+      }else labelTimer=setTimeout(function(){label.hidden=true;},3000);
     }
+    if(window.d3 && window.topojson) fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json').then(function(r){return r.json();}).then(function(t){
+      countries=topojson.feature(t,t.objects.countries).features.filter(function(f){return topics[String(f.id).padStart(3,'0')];});
+      if(pending){choose(pending);pending=null;}
+    }).catch(function(){});
+    svg.addEventListener('click',function(e){
+      var matrix=svg.getScreenCTM();if(!matrix)return;
+      var p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;p=p.matrixTransform(matrix.inverse());
+      var coords=[(p.x-40)/10-19,38-(p.y-40)/10];
+      if(countries.length)choose(coords);else pending=coords;
+    });
     function nextCapital() { capital(); setTimeout(nextCapital, 3800 + Math.random() * 900); }
 
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) setTimeout(nextCapital, 600);
