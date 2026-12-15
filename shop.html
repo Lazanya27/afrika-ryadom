@@ -445,6 +445,16 @@ button,input{font:inherit;color:inherit}
 #books .item__origin{order:2}
 #books .item__price{order:3}
 #books .item__acts{order:4}
+/* Align corresponding product fields across each catalogue row. */
+#books .item,#art .item{display:flex;flex-direction:column}
+#books .item__body,#art .item__body{flex:1;display:grid;align-content:start;grid-template-columns:minmax(0,1fr);gap:6px}
+#books .item__body{grid-template-rows:auto auto auto 1fr}
+#art .item__body{grid-template-rows:auto auto 1fr}
+#books .item__name,#art .item__name{margin:0;min-height:var(--catalog-title-height,0px)}
+#books .item__origin{margin:0;min-height:var(--catalog-author-height,0px)}
+#books .item__acts,#art .item__acts{align-self:end;display:flex;flex-direction:column;align-items:stretch;gap:6px;margin:4px 0 0}
+#books .item__acts .btn,#art .item__acts .btn{width:100%;flex:none}
+#books .item__more-btn,#art .item__more-btn{text-align:center}
 </style>
   <script>document.documentElement.classList.add('js')</script>
   <script>/* Чек-листы переехали на отдельную страницу — старые ссылки ведут туда */
@@ -1169,5 +1179,26 @@ route();
     apply(); fromHash();
   })();
   </script>
+<script>
+(function(){
+ function alignCards(){
+  document.querySelectorAll('#books .shop__grid,#art .shop__grid').forEach(function(grid){
+   var cards=Array.from(grid.querySelectorAll('.item'));
+   cards.forEach(function(c){c.style.removeProperty('--catalog-title-height');c.style.removeProperty('--catalog-author-height');});
+   var rows={};
+   cards.filter(function(c){return c.getClientRects().length;}).forEach(function(c){var k=Math.round(c.getBoundingClientRect().top);(rows[k]||(rows[k]=[])).push(c);});
+   Object.values(rows).forEach(function(row){
+    [['.item__name','--catalog-title-height'],['.item__origin','--catalog-author-height']].forEach(function(pair){
+     var h=Math.max(0,...row.map(function(c){var el=c.querySelector(pair[0]);return el?el.getBoundingClientRect().height:0;}));
+     row.forEach(function(c){c.style.setProperty(pair[1],Math.ceil(h)+'px');});
+    });
+   });
+  });
+ }
+ var queued=false;function schedule(){if(queued)return;queued=true;requestAnimationFrame(function(){queued=false;alignCards();});}
+ window.addEventListener('resize',schedule);window.addEventListener('load',schedule);window.addEventListener('hashchange',schedule);
+ document.addEventListener('click',schedule);if(document.fonts)document.fonts.ready.then(schedule);schedule();
+})();
+</script>
 </body>
 </html>
