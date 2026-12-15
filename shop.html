@@ -455,6 +455,45 @@ button,input{font:inherit;color:inherit}
 #books .item__acts,#art .item__acts{align-self:end;display:flex;flex-direction:column;align-items:stretch;gap:6px;margin:4px 0 0}
 #books .item__acts .btn,#art .item__acts .btn{width:100%;flex:none}
 #books .item__more-btn,#art .item__more-btn{text-align:center}
+/* Mobile catalogue navigation: brand dot + four equal category buttons. */
+.sfilter__label--mobile{display:none}
+@media (max-width:760px){
+  .sfilter .wrap{padding-left:16px;padding-right:16px}
+  .sfilter__row{
+    display:grid;
+    grid-template-columns:56px repeat(2,minmax(0,1fr));
+    grid-template-rows:48px 48px;
+    align-items:stretch;
+    gap:6px 8px;
+    padding:8px 0;
+    overflow:visible;
+  }
+  .sfilter__chip{
+    min-width:0;width:100%;height:48px;min-height:48px;
+    padding:4px 6px;border-radius:12px;
+    white-space:normal;overflow-wrap:anywhere;
+    font-size:clamp(11px,3vw,13px);line-height:1.2;
+    display:flex;align-items:center;justify-content:center;text-align:center;
+  }
+  .sfilter__chip[data-show="all"]{
+    grid-column:1;grid-row:1 / span 2;
+    align-self:center;
+    width:56px;height:56px;min-height:56px;padding:0;
+    border-radius:50%;border-color:var(--g-fuchsia);
+    background:transparent;color:var(--g-fuchsia);
+    font-size:13px;
+  }
+  .sfilter__chip[data-show="all"][aria-pressed="true"]{
+    background:var(--g-fuchsia);border-color:var(--g-fuchsia);color:var(--g-latte);
+  }
+  .sfilter__chip[data-show="guides"]{grid-column:2;grid-row:1}
+  .sfilter__chip[data-show="art"]{grid-column:3;grid-row:1}
+  .sfilter__chip[data-show="books"]{grid-column:2;grid-row:2}
+  .sfilter__chip[data-show="culture"]{grid-column:3;grid-row:2}
+  .sfilter__label--desktop{display:none}
+  .sfilter__label--mobile{display:inline}
+  #builder,#art,#books,#culture{scroll-margin-top:calc(var(--bar-h,68px) + 124px)}
+}
 </style>
   <script>document.documentElement.classList.add('js')</script>
   <script>/* Чек-листы переехали на отдельную страницу — старые ссылки ведут туда */
@@ -525,10 +564,10 @@ button,input{font:inherit;color:inherit}
     <div class="wrap">
       <div class="sfilter__row" role="group" aria-label="Что показать">
         <button type="button" class="sfilter__chip" data-show="all" aria-pressed="true">Всё</button>
-        <button type="button" class="sfilter__chip" data-show="guides" aria-pressed="false">Гайды для путешественников</button>
+        <button type="button" class="sfilter__chip" data-show="guides" aria-pressed="false"><span class="sfilter__label--desktop">Гайды для путешественников</span><span class="sfilter__label--mobile">Тревел-гайды</span></button>
         <button type="button" class="sfilter__chip" data-show="art" aria-pressed="false">Арт-объекты</button>
         <button type="button" class="sfilter__chip" data-show="books" aria-pressed="false">Книги</button>
-        <button type="button" class="sfilter__chip" data-show="culture" aria-pressed="false">Гайды для знакомства с&nbsp;культурой</button>
+        <button type="button" class="sfilter__chip" data-show="culture" aria-pressed="false"><span class="sfilter__label--desktop">Гайды для знакомства с&nbsp;культурой</span><span class="sfilter__label--mobile">Гайды по культуре</span></button>
       </div>
     </div>
   </div>
