@@ -56,6 +56,9 @@ button,input{font:inherit;color:inherit}
 .shero{padding:56px 0 20px}
 .shero h1{font-size:clamp(32px,5.4vw,64px);max-width:16ch;margin-bottom:16px}
 .shero p{font-size:18px;max-width:560px;color:var(--text)}
+/* «Назад» в шапке магазина: обычный элемент страницы, не поверх каталога. */
+.shero .back{position:static;z-index:auto;margin-bottom:16px;box-shadow:none}
+.shero .back.is-hidden{opacity:1;pointer-events:auto}
 .sfilter{position:sticky;top:var(--bar-h,68px);z-index:40;background:rgba(255,248,231,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid rgba(185,169,154,.35);margin-bottom:24px}
 .sfilter__row{display:flex;gap:8px;padding:12px 0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .sfilter__row::-webkit-scrollbar{display:none}
@@ -1189,6 +1192,13 @@ route();
 }
   </script>
   <script src="js/main.js?v=202612131935"></script>
+  <script>
+  /* Сохраняем общий маршрут «Назад», но располагаем кнопку перед заголовком магазина. */
+  (function(){
+    var back=document.querySelector('body > .back'), hero=document.querySelector('.shero .wrap');
+    if(back && hero) hero.insertBefore(back,hero.firstChild);
+  })();
+  </script>
   <script>
   /* Фильтр разделов магазина: кнопки взаимоисключающие — «Всё» или один раздел.
      Ссылка с якорем (#builder, #art, #books) всегда показывает свой раздел. */
