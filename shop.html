@@ -440,6 +440,11 @@ button,input{font:inherit;color:inherit}
  #art .item__acts .btn,#books .item__acts .btn{width:100%;flex:none}
  #art .item__more-btn,#books .item__more-btn{text-align:center}
 }
+/* Books: author on card, edition and condition in details. */
+#books .item__body > .item__tag,#books .item__body > .item__unique,#books .book-edition{display:none!important}
+#books .item__origin{order:2}
+#books .item__price{order:3}
+#books .item__acts{order:4}
 </style>
   <script>document.documentElement.classList.add('js')</script>
   <script>/* Чек-листы переехали на отдельную страницу — старые ссылки ведут туда */
@@ -635,7 +640,7 @@ button,input{font:inherit;color:inherit}
             <div class="item__body">
               <p class="item__tag">Книга</p>
               <h2 class="item__name">Искусство тропической Африки</h2>
-              <p class="item__origin">В.&nbsp;Б.&nbsp;Мириманов · «Искусство», 1986</p>
+              <p class="item__origin">В.&nbsp;Б.&nbsp;Мириманов<span class="book-edition"> · «Искусство», 1986</span></p>
               <p class="item__unique">Букинистика, один экземпляр</p>
               <p class="item__price">2&nbsp;500&nbsp;₽</p>
               <div class="item__acts">
@@ -652,7 +657,7 @@ button,input{font:inherit;color:inherit}
             <div class="item__body">
               <p class="item__tag">Книга</p>
               <h2 class="item__name">Матисс в&nbsp;Марокко. Путь&nbsp;света и&nbsp;цвета</h2>
-              <p class="item__origin">Джефф Кёлер · «КоЛибри», 2026</p>
+              <p class="item__origin">Джефф Кёлер<span class="book-edition"> · «КоЛибри», 2026</span></p>
               <p class="item__unique">Новая</p>
               <p class="item__price">1&nbsp;200&nbsp;₽</p>
               <div class="item__acts">
