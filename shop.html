@@ -405,6 +405,20 @@ button,input{font:inherit;color:inherit}
 @media(min-width:861px){#art .wrap{max-width:1200px}#art .item__acts .btn{width:auto;flex:1;min-width:0;padding:8px 12px}}
 @media(max-width:760px){#art .shop__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#art .item__ph{height:auto;aspect-ratio:1/1}#art .item__body{padding:10px}}
 @media(max-width:380px){#art .shop__grid{grid-template-columns:1fr}}
+/* Compact books catalogue, consistent with art objects */
+#books{padding:16px 0 24px;scroll-margin-top:calc(var(--bar-h,68px) + 66px)}
+#books .kicker{margin-bottom:6px}
+#books .section__lead{margin:8px 0 16px;max-width:none}
+#books .shop__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
+#books .item__ph{aspect-ratio:1/1;height:clamp(150px,calc(100dvh - 420px),340px);width:100%;overflow:hidden}
+#books .item__ph img{width:100%;height:100%;object-fit:contain}
+#books .item__body{padding:10px 14px;gap:3px}
+#books .item__acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0}
+#books .item__more-btn{margin:0}
+#books .item__price{padding-top:0;margin:0}
+@media(min-width:861px){#books .wrap{max-width:1200px}#books .item__acts .btn{width:auto;flex:1;min-width:0;padding:8px 12px}}
+@media(max-width:760px){#books .item__ph{height:auto;aspect-ratio:1/1}#books .shop__grid{gap:10px}#books .item__body{padding:10px}}
+@media(max-width:380px){#books .shop__grid{grid-template-columns:1fr}}
 </style>
   <script>document.documentElement.classList.add('js')</script>
   <script>/* Чек-листы переехали на отдельную страницу — старые ссылки ведут туда */
@@ -1124,8 +1138,8 @@ route();
     }); });
     function fromHash(){
       var id=location.hash.slice(1), k=ANCH[id]; if(!k) return;
-      if(on.length && on[0]!==k){ on=[k]; apply(); }
-      var el=document.getElementById(id); if(el) setTimeout(function(){ el.scrollIntoView({behavior:'smooth'}); },30);
+      on=[k]; apply();
+      var el=document.getElementById(id); if(el) requestAnimationFrame(function(){ var bar=document.getElementById('sfilter'); var top=(parseFloat(getComputedStyle(bar).top)||68)+bar.offsetHeight; window.scrollTo({top:Math.max(0,el.getBoundingClientRect().top+window.scrollY-top),behavior:'instant'}); });
     }
     window.addEventListener('hashchange', fromHash);
     apply(); fromHash();
