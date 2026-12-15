@@ -359,3 +359,9 @@ body .kicker, body .art-feature__tag, body .item__tag { border:0; border-radius:
 body .cpick__badge, body .cpick__badge--yes { background:none; border:0; border-radius:0; color:inherit; padding:0; }
 body .co-done__num { background:none; color:var(--black,#201b18); border-radius:0; padding:0; }
 body .btn:focus-visible, body .gbtn:focus-visible { outline:2px solid #C80B83; outline-offset:3px; }
+
+/* Readable text: no automatic hyphenation or forced word splitting. */
+html body :is(p,h1,h2,h3,h4,li,blockquote,figcaption,label,a,button,span,strong,b,small,div){-webkit-hyphens:none!important;hyphens:none!important;word-break:normal!important;overflow-wrap:normal!important;}
+html body :is(p,h1,h2,h3,h4,li,blockquote,div){text-align:inherit;}
+html body main :is(p,h1,h2,h3,h4,li,blockquote,.sub,.about__text,.about__accent){text-align:left!important;}
+html body :is(input,textarea,.map-flight,.fb__msg){overflow-wrap:anywhere!important;}
