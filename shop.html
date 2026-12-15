@@ -423,6 +423,23 @@ button,input{font:inherit;color:inherit}
 #art .item__body > .item__tag,#art .item__body > .item__origin,#art .item__body > .item__unique{display:none!important}
 #art .item__body{gap:6px}
 #art .item__acts{margin:4px 0 0}
+/* Shared catalogue grid: empty tracks stay empty, cards never stretch to fill a row. */
+@media(min-width:1100px){
+ #art .wrap,#books .wrap{max-width:var(--g-wrap)}
+ #art .shop__grid,#books .shop__grid,#culture .shop__grid,#culture .gcards{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+}
+@media(min-width:861px) and (max-width:1099px){
+ #art .shop__grid,#books .shop__grid,#culture .shop__grid,#culture .gcards{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+}
+@media(min-width:761px) and (max-width:860px){
+ #art .shop__grid,#books .shop__grid,#culture .shop__grid,#culture .gcards{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+}
+@media(min-width:761px){
+ #art .item__ph,#books .item__ph{height:auto;aspect-ratio:1/1}
+ #art .item__acts,#books .item__acts{flex-direction:column;align-items:stretch;gap:4px}
+ #art .item__acts .btn,#books .item__acts .btn{width:100%;flex:none}
+ #art .item__more-btn,#books .item__more-btn{text-align:center}
+}
 </style>
   <script>document.documentElement.classList.add('js')</script>
   <script>/* Чек-листы переехали на отдельную страницу — старые ссылки ведут туда */
