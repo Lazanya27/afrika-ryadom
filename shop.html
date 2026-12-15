@@ -419,6 +419,10 @@ button,input{font:inherit;color:inherit}
 @media(min-width:861px){#books .wrap{max-width:1200px}#books .item__acts .btn{width:auto;flex:1;min-width:0;padding:8px 12px}}
 @media(max-width:760px){#books .item__ph{height:auto;aspect-ratio:1/1}#books .shop__grid{gap:10px}#books .item__body{padding:10px}}
 @media(max-width:380px){#books .shop__grid{grid-template-columns:1fr}}
+/* Keep metadata available in the details dialog, not on art cards. */
+#art .item__body > .item__tag,#art .item__body > .item__origin,#art .item__body > .item__unique{display:none!important}
+#art .item__body{gap:6px}
+#art .item__acts{margin:4px 0 0}
 </style>
   <script>document.documentElement.classList.add('js')</script>
   <script>/* Чек-листы переехали на отдельную страницу — старые ссылки ведут туда */
