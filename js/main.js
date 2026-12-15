@@ -519,7 +519,6 @@ window.ArCart = (function () {
 
 /* Navigation labels distinguish pages from shop sections; one Telegram action in footer. */
 (function(){
- document.querySelectorAll('.nav__drop[data-section="shop"] .nav__drop-list').forEach(function(list){var label=document.createElement('span');label.textContent='Разделы магазина';label.style.cssText='display:block;padding:8px 12px;font-size:12px;opacity:.75;pointer-events:none';list.prepend(label);});
  document.querySelectorAll('.footer__social a[data-net="tg"]').forEach(function(a){a.remove();});
  document.querySelectorAll('.footer__social a.social[href*="t.me/"]').forEach(function(a){a.setAttribute('title','Перейти в Telegram-канал');});
 })();
