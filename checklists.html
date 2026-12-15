@@ -411,6 +411,11 @@ main section h2.reveal{font-size:clamp(26px, 1.6vw + 18px, 40px);line-height:1.1
 .where .sub{max-width:none}
 .where h2 .where__sub{display:block;margin-top:6px;font-size:.5em;font-weight:600;color:var(--taupe);letter-spacing:0}
 #where{scroll-margin-top:calc(var(--bar-h,68px) + 12px)}
+/* Compact spacing between travel sections only */
+#articles,#ready,#where{padding-top:18px;padding-bottom:18px;margin-top:0;margin-bottom:0;min-height:0}
+#articles h2,#ready h2,#where h2{margin-bottom:10px}
+#articles .section__lead,#ready .section__lead,#where .section__lead{margin-bottom:16px}
+@media(max-width:600px){#articles,#ready,#where{padding-top:12px;padding-bottom:12px}}
 </style>
   <script>document.documentElement.classList.add('js')</script>
   <link rel="manifest" href="manifest.webmanifest">
