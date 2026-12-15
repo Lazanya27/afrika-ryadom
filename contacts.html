@@ -26,7 +26,22 @@
     /* Контакты: Telegram — иконка и ссылка в одну строку */
     .stub__contacts .tg-line { align-items: center; gap: 14px; }
     .stub__contacts .tg-line .social { color: #FFF8E7; border-bottom: 0; flex: none; }
-  </style>
+  @media (min-width: 900px) {
+ main > .stub { min-height:0; padding:16px 0 24px; }
+ main > .stub .wide { display:grid; grid-template-columns:minmax(0, .8fr) minmax(0, 1.2fr); column-gap:40px; align-items:start; }
+ main > .stub h1 { grid-column:1; grid-row:1; margin:0 0 12px; }
+ main > .stub .sub { grid-column:1; grid-row:2; margin:0 0 12px; }
+ main > .stub .stub__contacts { grid-column:1; grid-row:3; margin:0; }
+ #fbForm { grid-column:2; grid-row:1 / span 4; width:100%; max-width:none; margin:0; padding:16px; gap:10px; }
+ #fbForm .fb__field { gap:4px; margin:0; }
+ #fbForm textarea { height:clamp(72px,15vh,120px); min-height:72px; padding:10px; resize:vertical; }
+ #fbForm input:not([type=checkbox]) { min-height:44px; padding:8px 12px; }
+ #fbForm .fb__row { gap:12px; }
+ #fbForm .fb__consent { margin:4px 0; font-size:13px; line-height:1.35; }
+ #fbForm .btn { min-height:44px; padding:8px 24px; margin:0; }
+ #fbMsg:empty { display:none; }
+}
+</style>
 </head>
 <body>
 
