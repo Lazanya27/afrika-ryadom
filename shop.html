@@ -367,6 +367,30 @@ button,input{font:inherit;color:inherit}
 .shero h1.shero__title{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .shero{padding-top:36px}
 .shero p{max-width:none}
+
+/* Compact country guide: purchase controls before contents */
+.builder__grid{gap:16px 24px}
+#builderForm .q{margin-bottom:0}
+#builderForm .q legend{margin-bottom:8px;font-size:16px}
+#builder .csel__sel{min-height:44px;font-size:15px}
+#builder .csel__arr{top:22px}
+#guideCard{display:flex;align-items:center;background:var(--g-fuchsia);color:var(--g-latte);padding:14px 16px;gap:12px;flex-wrap:wrap}
+#guideCard[hidden]{display:none}
+#guideCard .gcover{aspect-ratio:auto;padding:0;background:transparent;flex:1;min-width:100px;gap:3px}
+#guideCard .gcover__name{font-size:clamp(18px,2vw,26px);overflow-wrap:anywhere}
+#guideCard .gcover__dots{display:none}
+#guideCard .gcard-guide__body{padding:0}
+#guideCard .gcard-guide__row{gap:8px}
+#guideCard .gcard-guide__price{font-size:18px}
+#guideCard .gbtn{background:var(--g-latte);color:var(--g-black);border-color:var(--g-latte);padding:8px 12px;min-height:44px;font-size:14px}
+#builder .gin{grid-column:1/-1;max-width:none;margin:0}
+#builder .ginside li{padding:7px 0 7px 18px}
+#builder .ginside li::before{top:13px;width:7px;height:7px}
+#builder .ginside b{font-size:14px}
+#builder .ginside span{font-size:13px;line-height:1.35;margin-top:1px;color:var(--g-latte)}
+@media(max-width:1024px){#builder .builder__grid{gap:12px}#builder{padding-top:20px;padding-bottom:24px}}
+@media(min-width:1025px){#builder .ginside{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}}
+
 </style>
   <script>document.documentElement.classList.add('js')</script>
   <script>/* Чек-листы переехали на отдельную страницу — старые ссылки ведут туда */
@@ -456,15 +480,7 @@ button,input{font:inherit;color:inherit}
             <legend>Выбери страну</legend>
             <div class="chips" id="countries"></div>
           </fieldset>
-          <div class="gin" id="gInWrap" hidden>
-            <h3 class="gin__title">Что внутри гайда</h3>
-            <ul class="ginside" id="gInside">
-              <li><b>Маршруты по&nbsp;дням</b><span>Логистика и&nbsp;все точки на&nbsp;карте</span></li>
-              <li><b>Где жить и&nbsp;где поесть</b><span>Отели, кафе и&nbsp;рынки на&nbsp;разный бюджет</span></li>
-              <li><b>Организация поездки</b><span>Визы, связь, деньги, транспорт</span></li>
-              <li><b>Места не&nbsp;из&nbsp;туристических топов</b><span>То, что обычно пропускают</span></li>
-            </ul>
-          </div>
+
         </form>
 
         <!-- Гайд по выбранной стране: обложка, цена и «Что внутри» -->
@@ -481,6 +497,15 @@ button,input{font:inherit;color:inherit}
             </div>
           </div>
         </aside>
+          <div class="gin" id="gInWrap" hidden>
+            <h3 class="gin__title">Что внутри гайда</h3>
+            <ul class="ginside" id="gInside">
+              <li><b>Маршруты по&nbsp;дням</b><span>Логистика и&nbsp;все точки на&nbsp;карте</span></li>
+              <li><b>Где жить и&nbsp;где поесть</b><span>Отели, кафе и&nbsp;рынки на&nbsp;разный бюджет</span></li>
+              <li><b>Организация поездки</b><span>Визы, связь, деньги, транспорт</span></li>
+              <li><b>Места не&nbsp;из&nbsp;туристических топов</b><span>То, что обычно пропускают</span></li>
+            </ul>
+          </div>
       </div>
     </div>
   </section>
