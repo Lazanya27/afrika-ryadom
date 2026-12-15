@@ -124,12 +124,23 @@
       clearTimeout(labelTimer);
       if(++taps===3){
         taps=0;
-        labelTimer=setTimeout(function(){
-          label.hidden=true;
-          var target=document.getElementById('map');
-          if(target)target.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
-        },650);
-      }else labelTimer=setTimeout(function(){label.hidden=true;},3000);
+        var fig=svg.closest('figure')||svg.parentNode;
+        var nudge=fig.querySelector('.cap-nudge');
+        if(!nudge){
+          nudge=document.createElement('div');
+          nudge.className='cap-nudge';
+          nudge.innerHTML='<button class="cap-nudge__x" type="button" aria-label="Закрыть">×</button><a class="btn btn--accent" href="#map">Давай поможем выбрать тебе страну по интересам ↓</a>';
+          fig.appendChild(nudge);
+          nudge.querySelector('button').addEventListener('click',function(){nudge.remove();});
+          nudge.querySelector('a').addEventListener('click',function(e){
+            e.preventDefault();nudge.remove();label.hidden=true;
+            var target=document.getElementById('map');
+            if(target)target.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+          });
+          requestAnimationFrame(function(){nudge.classList.add('is-on');});
+        }
+      }
+      labelTimer=setTimeout(function(){label.hidden=true;},3000);
     }
     if(window.d3 && window.topojson) fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json').then(function(r){return r.json();}).then(function(t){
       countries=topojson.feature(t,t.objects.countries).features.filter(function(f){return topics[String(f.id).padStart(3,'0')];});
