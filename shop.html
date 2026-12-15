@@ -1009,8 +1009,8 @@ function cpickInit(chipsWrap, radioPrefix, below){
       ? AVAILABLE[c.name].map(id=>opt(hl(COUNTRIES.find(x=>x.id===id).name,q),{id},true)).join('')
       : opt(hl(c.name,q),{soon:c.name},false);
     if(!q){
-      html+='<li class="cpick__grp">Есть материалы</li>'+ALL.filter(c=>AVAILABLE[c.name]).map(row).join('');
-      AFRICA.forEach(([reg])=>{ const cs=ALL.filter(c=>c.reg===reg&&!AVAILABLE[c.name]); if(cs.length) html+=`<li class="cpick__grp">${reg}</li>`+cs.map(row).join(''); });
+      html+='<li class="cpick__grp">Популярное</li>'+ALL.filter(c=>AVAILABLE[c.name]).map(row).join('');
+      html+='<li class="cpick__grp">Все остальные страны</li>'+ALL.filter(c=>!AVAILABLE[c.name]).sort((a,b)=>a.name.localeCompare(b.name,'ru')).map(row).join('');
     } else html = res.length ? res.map(row).join('') : '<li class="cpick__none">Такой страны в Африке не нашли — проверь написание</li>';
     list.innerHTML=html; list.hidden=false; inp.setAttribute('aria-expanded','true');
   }
@@ -1061,11 +1061,9 @@ function cpickInit(chipsWrap, radioPrefix, below){
   wrap.hidden=true;
   const box=document.createElement('div'); box.className='csel';
   const opt=(v,t)=>`<option value="${v}">${t}</option>`;
-  let html='<option value="">Все страны — выбери страну</option><optgroup label="Есть гайд">'+COUNTRIES.map(c=>opt(c.id,c.name)).join('')+'</optgroup>';
-  AFRICA.forEach(([reg,list])=>{
-    const cs=list.map(n=>n.split('|')[0]).filter(n=>!AVAILABLE[n]).sort((a,b)=>a.localeCompare(b,'ru'));
-    if(cs.length) html+=`<optgroup label="${reg} — гайда пока нет">`+cs.map(n=>opt('soon:'+n,n)).join('')+'</optgroup>';
-  });
+  let html='<option value="">Все страны — выбери страну</option><optgroup label="Популярное">'+COUNTRIES.map(c=>opt(c.id,c.name)).join('')+'</optgroup>';
+  const cs=Array.from(new Set(AFRICA.flatMap(([,list])=>list.map(n=>n.split('|')[0])))).filter(n=>!AVAILABLE[n]).sort((a,b)=>a.localeCompare(b,'ru'));
+  if(cs.length) html+='<optgroup label="Все остальные страны">'+cs.map(n=>opt('soon:'+n,n)).join('')+'</optgroup>';
   box.innerHTML=`<select class="csel__sel" aria-label="Выбери страну">${html}</select><span class="csel__arr" aria-hidden="true">▾</span><div class="cpick__soon" hidden></div>`;
   wrap.parentNode.insertBefore(box, wrap);
   const sel=box.querySelector('select'), soon=box.querySelector('.cpick__soon');
