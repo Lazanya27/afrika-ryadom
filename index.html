@@ -183,7 +183,7 @@
 <style>#map{scroll-margin-top:calc(var(--bar-h,68px) + 12px)}#collage{cursor:pointer}</style>
 
 <style>
-/* Desktop hero: full first viewport, mobile unchanged */
+/* Desktop hero: full first viewport */
 @media (min-width:860px){
   .hero{min-height:calc(100vh - var(--home-bar-height,69px));min-height:calc(100dvh - var(--home-bar-height,69px));display:grid;align-items:center;padding-top:clamp(24px,4vh,44px);padding-bottom:clamp(20px,4vh,40px)}
   #start{padding-top:clamp(24px,4vh,44px);scroll-margin-top:max(0px,calc(var(--home-bar-height,69px) - 72px))}
@@ -198,6 +198,33 @@
 </style>
 
 <style>
+/* Mobile hero: the first screen ends after the collage, before the next section. */
+@media (max-width:859px){
+  .hero{
+    min-height:calc(100vh - var(--home-bar-height,69px));
+    min-height:calc(100dvh - var(--home-bar-height,69px));
+    display:grid;
+    align-items:center;
+  }
+  .hero .hero__grid{width:100%}
+  .hero .hero__collage{
+    width:100%;
+    max-width:min(420px,43vh);
+    max-width:min(420px,43dvh);
+    margin:clamp(20px,4vh,36px) auto 0;
+  }
+  #start{
+    padding-top:clamp(20px,4vh,32px);
+    scroll-margin-top:max(0px,calc(var(--home-bar-height,69px) - 72px));
+  }
+}
+@media (max-width:859px) and (max-height:640px){
+  .hero{padding-top:16px;padding-bottom:16px}
+  .hero .hero__lead2{margin-top:12px}
+  .hero .hero__cta{margin-top:16px}
+  .hero .hero__collage{margin-top:16px;max-width:min(420px,40vh);max-width:min(420px,40dvh)}
+}
+
 /* Mobile map only: map, interests, results in the same reading and navigation order. */
 .map-sec .map-intro--mobile{display:none}
 .map-sec .map-country-jump{display:none}
@@ -272,7 +299,7 @@
     </div>
   </header>
   <script>
-  /* Measure the sticky header so the first desktop screen fills the remaining viewport. */
+  /* Measure the sticky header so the first screen fills the remaining viewport. */
   (function () {
     var bar = document.querySelector('.bar');
     function measure() { document.documentElement.style.setProperty('--home-bar-height', Math.ceil(bar.getBoundingClientRect().height) + 'px'); }
