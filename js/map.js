@@ -86,12 +86,27 @@
   var countEl = document.getElementById('mapCount');
   var resetBtn = document.getElementById('mapReset');
   var mobileMap = window.matchMedia('(max-width: 859px)');
+  var countryJump = document.getElementById('mapCountryJump');
+  var countryJumpName = '';
+  function renderCountryJump(){
+    if(!countryJump) return;
+    countryJump.hidden = !mobileMap.matches || !countryJumpName;
+    if(countryJumpName) countryJump.querySelector('.map-country-jump__name').textContent = countryJumpName + ' — подробнее';
+  }
+  if(countryJump) countryJump.addEventListener('click', function(){
+    if(!mobileMap.matches || !countryJumpName) return;
+    var card = document.getElementById('mapCard');
+    if(!card) return;
+    nameEl.setAttribute('tabindex','-1');
+    nameEl.focus({preventScroll:true});
+    card.scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  });
   function mapHint(){ return mobileMap.matches ? 'Выбери интересы или нажми на страну на карте' : DEF.name; }
   function renderCount(){
     var n = matchedIds().filter(function(id){return RU[id];}).length;
     countEl.textContent = selected.length ? (mobileMap.matches ? (n % 10 === 1 && n % 100 !== 11 ? 'Подходит ' : 'Подходят ') + n + ' ' + word(n) : 'Выбрано тем: ' + selected.length) : 'Выбери интересы';
   }
-  function updateMapViewport(){ renderCount(); if(nameEl.classList.contains('is-hint')) nameEl.textContent = mapHint(); }
+  function updateMapViewport(){ renderCount(); renderCountryJump(); if(nameEl.classList.contains('is-hint')) nameEl.textContent = mapHint(); }
   if(mobileMap.addEventListener) mobileMap.addEventListener('change', updateMapViewport); else mobileMap.addListener(updateMapViewport);
   var legend = document.getElementById('mapLegend');
   THEMES.forEach(function (t) {
@@ -142,6 +157,7 @@
     var info = INFO[id] || SOON;
     var th = themesOf(id);
     nameEl.textContent = name; nameEl.classList.remove('is-hint');
+    countryJumpName = name; renderCountryJump();
     listBox().hidden = true;
     textEl.textContent = info.text;
     linkEl.hidden = false;
@@ -183,6 +199,7 @@
 
   function applyFilter() {
     currentCountry = null; saveMap();
+    countryJumpName = ''; renderCountryJump();
     chips.querySelectorAll('.map-chip').forEach(function (b) { b.setAttribute('aria-pressed', selected.indexOf(b.dataset.theme) > -1 ? 'true' : 'false'); });
     resetBtn.disabled = !selected.length;
     if (window.__mapApply) window.__mapApply();
@@ -275,13 +292,7 @@
     });
     status.hidden = true;
 
-    function select(el, id, name) {
-      showCountry(id, name, false);
-      if(mobileMap.matches){
-        var card = document.getElementById('mapCard');
-        if(card) card.scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
-      }
-    }
+    function select(el, id, name) { showCountry(id, name, false); }
     /* подсветить выбранную страну на карте */
     window.__mapMark = function (id) {
       if (active) active.classList.remove('is-active');
