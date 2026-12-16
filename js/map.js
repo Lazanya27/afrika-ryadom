@@ -88,6 +88,8 @@
   var mobileMap = window.matchMedia('(max-width: 859px)');
   var countryJump = document.getElementById('mapCountryJump');
   var countryJumpName = '';
+  var listPage = 0;
+  function pageSize(){return window.innerHeight < 620 ? 4 : 6;}
   function renderReset(){ resetBtn.disabled = !selected.length && currentCountry === null; }
   function renderCountryJump(){
     renderReset();
@@ -118,7 +120,8 @@
   function resultHeading(n){
     return !selected.length ? mapHint() : n ? (mobileMap.matches ? 'Тебе ' + (n % 10 === 1 && n % 100 !== 11 ? 'подходит ' : 'подходят ') + n + '\u00a0' + word(n) : 'Выбери страну') : 'Таких стран пока нет';
   }
-  function updateMapViewport(){ renderCount(); renderCountryJump(); renderBack(); if(currentCountry === null) nameEl.textContent = resultHeading(matchedIds().filter(function(id){return RU[id];}).length); }
+  function updateMapViewport(){ renderCount(); renderCountryJump(); renderBack(); if(currentCountry === null){ nameEl.textContent = resultHeading(matchedIds().filter(function(id){return RU[id];}).length); renderList(); } }
+  window.addEventListener('resize',function(){if(!mobileMap.matches && currentCountry===null)renderList();});
   if(mobileMap.addEventListener) mobileMap.addEventListener('change', updateMapViewport); else mobileMap.addListener(updateMapViewport);
   var legend = document.getElementById('mapLegend');
   THEMES.forEach(function (t) {
@@ -141,12 +144,34 @@
     if (!box) { box = document.createElement('ul'); box.id = 'mapList'; box.className = 'map-list'; nameEl.parentNode.insertBefore(box, nameEl.nextSibling); }
     return box;
   }
+  function pageNav(){
+    var nav=document.getElementById('mapPageNav');
+    if(!nav){
+      nav=document.createElement('div'); nav.id='mapPageNav'; nav.className='map-page-nav';
+      nav.innerHTML='<button type="button" aria-label="Предыдущие страны">‹ Назад</button><span aria-live="polite"></span><button type="button" aria-label="Следующие страны">Далее ›</button>';
+      nav.firstElementChild.addEventListener('click',function(){if(listPage>0){listPage--;renderList();}});
+      nav.lastElementChild.addEventListener('click',function(){listPage++;renderList();});
+      listBox().after(nav);
+    }
+    return nav;
+  }
   function renderList() {
     var box = listBox(); box.innerHTML = '';
+    var nav=pageNav(); nav.hidden=true;
     var back = document.getElementById('mapBack'); if (back) back.hidden = true;
     if (!selected.length) { box.hidden = true; return; }
     var ids = matchedIds().filter(function (id) { return RU[id]; })
       .sort(function (a, b) { return RU[a].localeCompare(RU[b], 'ru'); });
+    var allCount=ids.length;
+    if(!mobileMap.matches){
+      var size=pageSize(), pages=Math.max(1,Math.ceil(allCount/size));
+      listPage=Math.min(listPage,pages-1);
+      nav.hidden=pages<=1;
+      nav.firstElementChild.disabled=listPage===0;
+      nav.lastElementChild.disabled=listPage>=pages-1;
+      nav.querySelector('span').textContent=(listPage+1)+' / '+pages;
+      ids=ids.slice(listPage*size,(listPage+1)*size);
+    }
     ids.forEach(function (id) {
       var hit = THEMES.filter(function (t) { return selected.indexOf(t.id) > -1 && t.ids.indexOf(id) > -1; });
       var li = document.createElement('li'), b = document.createElement('button');
@@ -170,7 +195,7 @@
     var th = themesOf(id);
     nameEl.textContent = name; nameEl.classList.remove('is-hint');
     countryJumpName = name; renderCountryJump(); renderCount();
-    listBox().hidden = true;
+    listBox().hidden = true; pageNav().hidden=true;
     textEl.textContent = info.text;
     linkEl.hidden = false;
     linkEl.setAttribute('href', info.link);
@@ -198,6 +223,17 @@
     fl.classList.toggle('is-direct', !!FLIGHTS[id]);
     if(VISA_FREE[id]) { fl.appendChild(document.createElement('br')); var visa=document.createElement('strong'); visa.textContent='Без визы для граждан РФ: '+VISA_FREE[id]; fl.appendChild(visa); fl.appendChild(document.createTextNode(' · МИД РФ, 13.11.2026. Проверь условия перед поездкой.')); }
     fl.hidden = false;
+    var card=document.getElementById('mapCard'), more=document.getElementById('mapMore');
+    if(!more){
+      more=document.createElement('button');more.type='button';more.id='mapMore';more.className='map-more';
+      more.addEventListener('click',function(){
+        var opened=card.classList.toggle('is-flight');
+        more.textContent=opened?'← О стране':'Рейсы и виза ›';
+        more.setAttribute('aria-expanded',String(opened));
+      });
+      more.setAttribute('aria-controls','mapFlight');card.appendChild(more);
+    }
+    card.classList.remove('is-flight');more.hidden=false;more.textContent='Рейсы и виза ›';more.setAttribute('aria-expanded','false');
     var back = document.getElementById('mapBack');
     if (!back) {
       back = document.createElement('button'); back.type = 'button'; back.id = 'mapBack'; back.className = 'map-back';
@@ -228,9 +264,11 @@
     linkEl.hidden = true; /* кнопка появляется только у выбранной страны */
     var tb = document.getElementById('mapThemes'); if (tb) tb.hidden = true;
     var fb = document.getElementById('mapFlight'); if (fb) fb.hidden = true;
+    var more=document.getElementById('mapMore');if(more)more.hidden=true;
+    document.getElementById('mapCard').classList.remove('is-flight');
     renderList();
     var sel = THEMES.filter(function (t) { return selected.indexOf(t.id) > -1; });
-    legend.innerHTML = '';
+    legend.innerHTML = ''; legend.classList.toggle('is-multi',sel.length>1);
     var items = sel.length
       ? sel.map(function (t) { return [t.c, t.name]; }).concat(sel.length > 1 ? [[MULTI, 'Несколько тем сразу']] : [])
       : [['var(--ochre)', 'Есть гайды и чек-листы'], ['var(--land)', 'Скоро']];
@@ -243,9 +281,9 @@
     var b = e.target.closest('.map-chip'); if (!b) return;
     var id = b.dataset.theme, k = selected.indexOf(id);
     if (k > -1) selected.splice(k, 1); else selected.push(id);
-    applyFilter();
+    listPage=0; applyFilter();
   });
-  resetBtn.addEventListener('click', function () { selected = []; applyFilter(); if(mobileMap.matches) hideTip(); });
+  resetBtn.addEventListener('click', function () { selected = []; listPage=0; applyFilter(); if(mobileMap.matches) hideTip(); });
   var restoreCountry = currentCountry;
   applyFilter();
   if (restoreCountry && RU[restoreCountry]) showCountry(restoreCountry, RU[restoreCountry], true);
