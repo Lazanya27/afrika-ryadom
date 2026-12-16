@@ -183,9 +183,10 @@
 <style>#map{scroll-margin-top:calc(var(--bar-h,68px) + 12px)}#collage{cursor:pointer}</style>
 
 <style>
-/* Desktop hero: compact balanced composition, mobile unchanged */
+/* Desktop hero: full first viewport, mobile unchanged */
 @media (min-width:860px){
-  .hero{padding-top:clamp(24px,4vh,44px);padding-bottom:clamp(20px,4vh,40px)}
+  .hero{min-height:calc(100vh - var(--home-bar-height,69px));min-height:calc(100dvh - var(--home-bar-height,69px));display:grid;align-items:center;padding-top:clamp(24px,4vh,44px);padding-bottom:clamp(20px,4vh,40px)}
+  #start{padding-top:clamp(24px,4vh,44px);scroll-margin-top:max(0px,calc(var(--home-bar-height,69px) - 72px))}
   .hero .hero__grid{width:100%;max-width:1160px;margin-inline:auto;box-sizing:border-box;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center}
   .hero .hero__text{align-self:center;padding-top:0}
   .hero h1.hero__manifest{line-height:1.16;font-size:clamp(28px,3.4vw,48px)}
@@ -270,6 +271,16 @@
       </a>
     </div>
   </header>
+  <script>
+  /* Measure the sticky header so the first desktop screen fills the remaining viewport. */
+  (function () {
+    var bar = document.querySelector('.bar');
+    function measure() { document.documentElement.style.setProperty('--home-bar-height', Math.ceil(bar.getBoundingClientRect().height) + 'px'); }
+    measure();
+    if ('ResizeObserver' in window) new ResizeObserver(measure).observe(bar);
+    window.addEventListener('resize', measure);
+  })();
+  </script>
 
   <main>
 
