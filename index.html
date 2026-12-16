@@ -195,6 +195,31 @@
   .hero .hero__collage svg{max-height:none}
 }
 </style>
+
+<style>
+/* Mobile map only: map, interests, results in the same reading and navigation order. */
+.map-sec .map-intro--mobile{display:none}
+@media (max-width:859px){
+  .map-sec{padding-top:24px}
+  .map-sec .map-intro--desktop{display:none}
+  .map-sec .map-intro--mobile{display:block;margin-top:8px;font-size:15px;line-height:1.45}
+  .map-sec .map-grid{margin-top:12px;gap:14px;align-items:start}
+  .map-sec .map-wrap{width:100%;max-width:280px;max-width:min(300px,max(220px,34svh));margin-inline:auto}
+  .map-sec .map-wrap svg{max-height:none}
+  .map-sec .map-filters{margin-top:0}
+  .map-sec .map-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .map-sec .map-chips .map-chip{width:100%;min-height:44px;height:auto;padding:6px 9px;justify-content:flex-start;gap:7px;text-align:left;white-space:normal;font-size:12px;line-height:1.25;border-radius:12px}
+  .map-sec .map-chip i{width:10px;height:10px}
+  .map-sec .map-filters__row{flex-wrap:nowrap;gap:8px;min-height:44px;margin:0 0 6px}
+  .map-sec .map-count{font-size:13px;color:var(--bg)}
+  .map-sec .map-reset{min-height:44px;padding:0 10px;font-size:12px;gap:4px}
+  .map-sec .map-reset span{font-size:20px}
+  .map-sec .map-card{padding:16px;scroll-margin-top:12px}
+  .map-sec .map-card__btns{margin-top:14px}
+  .map-sec .map-card__btns:has(.btn[hidden]){margin-top:0}
+  .map-sec .map-legend{min-height:0;margin-top:14px;gap:8px 12px}
+}
+</style>
 </head>
 <body>
 
@@ -305,7 +330,8 @@
     <section class="map-sec" id="map">
       <div class="wide">
         <h2 class="reveal map-ask" style="font-size:clamp(26px, 1.6vw + 18px, 40px);line-height:1.12;max-width:none">Выбирай направление</h2>
-        <p class="sub reveal">Можно ориентироваться на&nbsp;известного блогера, а&nbsp;можно выбрать что-то по&nbsp;душе. Давай попробуем! Отметь, что тебе интересно,&nbsp;— страны подсветятся цветом темы. Можно выбрать несколько тем сразу. Нажми на&nbsp;страну, чтобы узнать, что в&nbsp;ней есть.</p>
+        <p class="sub reveal map-intro--desktop">Можно ориентироваться на&nbsp;известного блогера, а&nbsp;можно выбрать что-то по&nbsp;душе. Давай попробуем! Отметь, что тебе интересно,&nbsp;— страны подсветятся цветом темы. Можно выбрать несколько тем сразу. Нажми на&nbsp;страну, чтобы узнать, что в&nbsp;ней есть.</p>
+        <p class="sub map-intro--mobile">Выбери один или несколько интересов — подходящие страны подсветятся на карте. Нажми на страну, чтобы узнать о ней больше.</p>
 
         <div class="map-filters reveal" role="group" aria-label="Темы путешествия">
           <div class="map-chips" id="mapChips"></div>
@@ -452,6 +478,24 @@
   <script defer src="js/main.js?v=202612131935"></script>
   <script defer src="js/collage.js?v=202612152245"></script>
   <script defer src="js/cursor.js?v=202612092230"></script>
-  <script defer src="js/map.js?v=202612141832"></script>
+  <script>
+  (function(){
+    var mq=window.matchMedia('(max-width: 859px)');
+    var filters=document.querySelector('#map .map-filters'), grid=document.querySelector('#map .map-grid');
+    var chips=document.getElementById('mapChips'), row=filters.querySelector('.map-filters__row'), card=document.getElementById('mapCard');
+    function layout(){
+      if(mq.matches){
+        grid.insertBefore(filters,card);
+        filters.insertBefore(row,chips);
+      }else{
+        grid.parentNode.insertBefore(filters,grid);
+        filters.appendChild(row);
+      }
+    }
+    layout();
+    if(mq.addEventListener) mq.addEventListener('change',layout); else mq.addListener(layout);
+  })();
+  </script>
+  <script defer src="js/map.js?v=20261216-mobile-map"></script>
 </body>
 </html>
