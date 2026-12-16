@@ -85,6 +85,14 @@
   var chips = document.getElementById('mapChips');
   var countEl = document.getElementById('mapCount');
   var resetBtn = document.getElementById('mapReset');
+  var mobileMap = window.matchMedia('(max-width: 859px)');
+  function mapHint(){ return mobileMap.matches ? 'Выбери интересы или нажми на страну на карте' : DEF.name; }
+  function renderCount(){
+    var n = matchedIds().filter(function(id){return RU[id];}).length;
+    countEl.textContent = selected.length ? (mobileMap.matches ? (n % 10 === 1 && n % 100 !== 11 ? 'Подходит ' : 'Подходят ') + n + ' ' + word(n) : 'Выбрано тем: ' + selected.length) : 'Выбери интересы';
+  }
+  function updateMapViewport(){ renderCount(); if(nameEl.classList.contains('is-hint')) nameEl.textContent = mapHint(); }
+  if(mobileMap.addEventListener) mobileMap.addEventListener('change', updateMapViewport); else mobileMap.addListener(updateMapViewport);
   var legend = document.getElementById('mapLegend');
   THEMES.forEach(function (t) {
     var b = document.createElement('button');
@@ -185,11 +193,11 @@
       THEMES.forEach(function (t) { if (selected.indexOf(t.id) > -1) t.ids.forEach(function (id) { seen[id] = 1; }); });
       n = Object.keys(seen).length;
     }
-    countEl.textContent = selected.length ? 'Выбрано тем: ' + selected.length : 'Выбери интересы';
+    renderCount();
     /* заголовок карточки справа: «Вам подходят N стран» вместо «54 страны» */
     if (window.__mapDeselect) window.__mapDeselect();
     nameEl.classList.toggle('is-hint', !selected.length);
-    nameEl.textContent = !selected.length ? DEF.name
+    nameEl.textContent = !selected.length ? mapHint()
       : n ? 'Тебе ' + (n % 10 === 1 && n % 100 !== 11 ? 'подходит ' : 'подходят ') + n + '\u00a0' + word(n)
       : 'Таких стран пока нет';
     textEl.textContent = ''; /* в карточке только заголовок; текст появляется у выбранной страны */
@@ -267,7 +275,13 @@
     });
     status.hidden = true;
 
-    function select(el, id, name) { showCountry(id, name, false); }
+    function select(el, id, name) {
+      showCountry(id, name, false);
+      if(mobileMap.matches){
+        var card = document.getElementById('mapCard');
+        if(card) card.scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+      }
+    }
     /* подсветить выбранную страну на карте */
     window.__mapMark = function (id) {
       if (active) active.classList.remove('is-active');
