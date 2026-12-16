@@ -88,7 +88,7 @@
   var mobileMap = window.matchMedia('(max-width: 859px)');
   var countryJump = document.getElementById('mapCountryJump');
   var countryJumpName = '';
-  function renderReset(){ resetBtn.disabled = !selected.length && !(mobileMap.matches && currentCountry !== null); }
+  function renderReset(){ resetBtn.disabled = !selected.length && currentCountry === null; }
   function renderCountryJump(){
     renderReset();
     if(!countryJump) return;
@@ -103,12 +103,22 @@
     nameEl.focus({preventScroll:true});
     card.scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
   });
-  function mapHint(){ return mobileMap.matches ? 'Выбери интересы или нажми на страну на карте' : DEF.name; }
+  function mapHint(){ return 'Выбери интересы или нажми на страну на карте'; }
   function renderCount(){
     var n = matchedIds().filter(function(id){return RU[id];}).length;
-    countEl.textContent = selected.length ? (mobileMap.matches ? (n % 10 === 1 && n % 100 !== 11 ? 'Подходит ' : 'Подходят ') + n + ' ' + word(n) : 'Выбрано тем: ' + selected.length) : 'Выбери интересы';
+    countEl.textContent = selected.length ? (n % 10 === 1 && n % 100 !== 11 ? 'Подходит ' : 'Подходят ') + n + ' ' + word(n) : (!mobileMap.matches && currentCountry ? 'Выбрана страна: ' + RU[currentCountry] : 'Выбери интересы');
   }
-  function updateMapViewport(){ renderCount(); renderCountryJump(); if(nameEl.classList.contains('is-hint')) nameEl.textContent = mapHint(); }
+  function renderBack(){
+    var back = document.getElementById('mapBack');
+    if (!back || currentCountry === null) return;
+    var n = matchedIds().length;
+    back.textContent = mobileMap.matches ? '← Ко всем ' + n + ' ' + (n % 10 === 1 && n % 100 !== 11 ? 'стране' : 'странам') : (selected.length ? '← Ко всем результатам' : '× Закрыть карточку');
+    back.hidden = mobileMap.matches && !selected.length;
+  }
+  function resultHeading(n){
+    return !selected.length ? mapHint() : n ? (mobileMap.matches ? 'Тебе ' + (n % 10 === 1 && n % 100 !== 11 ? 'подходит ' : 'подходят ') + n + '\u00a0' + word(n) : 'Выбери страну') : 'Таких стран пока нет';
+  }
+  function updateMapViewport(){ renderCount(); renderCountryJump(); renderBack(); if(currentCountry === null) nameEl.textContent = resultHeading(matchedIds().filter(function(id){return RU[id];}).length); }
   if(mobileMap.addEventListener) mobileMap.addEventListener('change', updateMapViewport); else mobileMap.addListener(updateMapViewport);
   var legend = document.getElementById('mapLegend');
   THEMES.forEach(function (t) {
@@ -159,7 +169,7 @@
     var info = INFO[id] || SOON;
     var th = themesOf(id);
     nameEl.textContent = name; nameEl.classList.remove('is-hint');
-    countryJumpName = name; renderCountryJump();
+    countryJumpName = name; renderCountryJump(); renderCount();
     listBox().hidden = true;
     textEl.textContent = info.text;
     linkEl.hidden = false;
@@ -194,9 +204,7 @@
       back.addEventListener('click', function () { applyFilter(); });
       nameEl.parentNode.insertBefore(back, nameEl);
     }
-    var n = matchedIds().length;
-    back.textContent = '← Ко всем ' + n + ' ' + (n % 10 === 1 && n % 100 !== 11 ? 'стране' : 'странам');
-    back.hidden = !selected.length;
+    renderBack();
   }
 
   function applyFilter() {
@@ -215,9 +223,7 @@
     /* заголовок карточки справа: «Вам подходят N стран» вместо «54 страны» */
     if (window.__mapDeselect) window.__mapDeselect();
     nameEl.classList.toggle('is-hint', !selected.length);
-    nameEl.textContent = !selected.length ? mapHint()
-      : n ? 'Тебе ' + (n % 10 === 1 && n % 100 !== 11 ? 'подходит ' : 'подходят ') + n + '\u00a0' + word(n)
-      : 'Таких стран пока нет';
+    nameEl.textContent = resultHeading(n);
     textEl.textContent = ''; /* в карточке только заголовок; текст появляется у выбранной страны */
     linkEl.hidden = true; /* кнопка появляется только у выбранной страны */
     var tb = document.getElementById('mapThemes'); if (tb) tb.hidden = true;
@@ -293,7 +299,7 @@
     });
     status.hidden = true;
 
-    function select(el, id, name) { showCountry(id, name, false); }
+    function select(el, id, name) { showCountry(id, name, false); if(!mobileMap.matches) hideTip(); }
     /* подсветить выбранную страну на карте */
     window.__mapMark = function (id) {
       if (active) active.classList.remove('is-active');
