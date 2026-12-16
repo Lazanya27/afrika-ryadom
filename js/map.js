@@ -88,7 +88,9 @@
   var mobileMap = window.matchMedia('(max-width: 859px)');
   var countryJump = document.getElementById('mapCountryJump');
   var countryJumpName = '';
+  function renderReset(){ resetBtn.disabled = !selected.length && !(mobileMap.matches && currentCountry !== null); }
   function renderCountryJump(){
+    renderReset();
     if(!countryJump) return;
     countryJump.hidden = !mobileMap.matches || !countryJumpName;
     if(countryJumpName) countryJump.querySelector('.map-country-jump__name').textContent = countryJumpName + ' — подробнее';
@@ -201,7 +203,6 @@
     currentCountry = null; saveMap();
     countryJumpName = ''; renderCountryJump();
     chips.querySelectorAll('.map-chip').forEach(function (b) { b.setAttribute('aria-pressed', selected.indexOf(b.dataset.theme) > -1 ? 'true' : 'false'); });
-    resetBtn.disabled = !selected.length;
     if (window.__mapApply) window.__mapApply();
     var n = matchedIds().filter(function(id){return RU[id];}).length;
     /* число стран считаем и без загруженной карты: страна подходит, если есть хотя бы в одной выбранной теме */
@@ -238,7 +239,7 @@
     if (k > -1) selected.splice(k, 1); else selected.push(id);
     applyFilter();
   });
-  resetBtn.addEventListener('click', function () { selected = []; applyFilter(); });
+  resetBtn.addEventListener('click', function () { selected = []; applyFilter(); if(mobileMap.matches) hideTip(); });
   var restoreCountry = currentCountry;
   applyFilter();
   if (restoreCountry && RU[restoreCountry]) showCountry(restoreCountry, RU[restoreCountry], true);
