@@ -1,5 +1,5 @@
 /* Africa nearby: network-first navigation with a bounded wait and offline fallback. */
-var CACHE = 'afrika-ryadom-v4-demand';
+var CACHE = 'afrika-ryadom-v5-map';
 var CORE = ['./', 'index.html', 'art.html', 'shop.html', 'cart.html', 'checkout.html', 'checklists.html', 'about.html', 'contacts.html', 'privacy.html', 'consent.html', 'css/layout.css', 'css/style.css', 'js/main.js', 'img/logo.webp'];
 self.addEventListener('install', function(e) {
   e.waitUntil(caches.open(CACHE).then(function(c) {
