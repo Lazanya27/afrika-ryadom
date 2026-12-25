@@ -506,12 +506,12 @@ button,input{font:inherit;color:inherit}
 
 <main class="gp">
   <section class="cp">
-    <div class="wrap" id="coBox"></div>
+    <div class="wrap" id="coBox"><section style="padding:32px 0"><h1>Продажи пока не открыты</h1><p>Мы готовим каталог и собираем интерес. Оформление заказа и оплата временно недоступны.</p><p><a class="btn btn--accent" href="shop.html">Посмотреть каталог</a></p></section></div>
   </section>
 </main>
 
 
-<div class="toast" id="toast" role="status"><span id="toastText"></span><a href="cart.html">В корзину</a></div>
+
 
 
   <!-- ===== ПОДВАЛ (общий для всех страниц) ===== -->
@@ -607,105 +607,7 @@ button,input{font:inherit;color:inherit}
     </div>
   </footer>
 
-  <script>
-
-const CART_KEY = 'ar_cart';
-const Cart = {
-  get(){ try{ return JSON.parse(localStorage.getItem(CART_KEY)) || []; }catch(e){ return []; } },
-  set(items){ try{ localStorage.setItem(CART_KEY, JSON.stringify(items)); }catch(e){} renderCount(true); render(); },
-  add(item){ const items = Cart.get(); if(items.some(i=>i.id===item.id)) return false; items.push(item); Cart.set(items); return true; },
-  remove(id){ Cart.set(Cart.get().filter(i=>i.id!==id && i.id!=='desc-'+id)); },
-  has(id){ return Cart.get().some(i=>i.id===id); },
-  total(){ return Cart.get().reduce((s,i)=>s+i.price*(i.qty||1),0); }
-};
-const rub = n => n.toLocaleString('ru-RU') + ' ₽';
-const esc = t => String(t==null?'':t).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const isPhys = i => i.type==='art' || i.type==='book';
-function renderCount(bump){
-  const n = Cart.get().reduce((s,i)=>s+(i.qty||1),0);
-  document.querySelectorAll('[data-cart-count]').forEach(el=>{
-    el.textContent = n>99 ? '99+' : n; el.hidden = n===0;
-    if(bump && n>0){ el.classList.remove('is-bump'); void el.offsetWidth; el.classList.add('is-bump'); }
-  });
-}
-let toastT;
-function showToast(t){ document.getElementById('toastText').textContent=t; const el=document.getElementById('toast'); const b=el.querySelector('a'); if(b) b.hidden=true; el.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),3000); }
-window.addEventListener('storage', e=>{ if(e.key===CART_KEY){ renderCount(false); render(); } });
-
-const ORD_KEY='ar_orders';
-const box=document.getElementById('coBox');
-function render(){ /* корзину поменяли в другой вкладке — перерисовываем, если форма ещё не отправлена */
-  if(!box.dataset.done) draw();
-}
-function draw(){
-  const items=Cart.get();
-  if(!items.length){
-    let last=null; try{ last=JSON.parse(sessionStorage.getItem('ar_last_order')||'null'); }catch(e){}
-    if(last){ done(last); return; }
-    box.innerHTML=`<h1>Оформление заказа</h1><div class="cp-empty"><p>Корзина пуста — оформлять пока нечего.</p>
-      <a class="gbtn gbtn--accent" href="shop.html#builder">Гайды по странам</a><a class="gbtn" href="shop.html#art">Арт-объекты и книги</a></div>`;
-    return;
-  }
-  const phys=items.some(isPhys), digital=items.some(i=>!isPhys(i));
-  let saved={}; try{ saved=JSON.parse(localStorage.getItem('ar_news')||'{}')||{}; }catch(e){}
-  box.innerHTML=`<h1>Оформление заказа</h1>
-  <div class="cp__grid">
-    <form class="co-form" id="coForm" novalidate>
-      <h2>Контакты</h2>
-      <label class="fld" data-f="name"><span>Имя</span><input name="name" autocomplete="given-name"><em>Напиши, как к тебе обращаться.</em></label>
-      <label class="fld" data-f="email"><span>Почта</span><input name="email" type="email" autocomplete="email" value="${esc(saved.email||'')}"><em>Кажется, в адресе опечатка — проверь, пожалуйста.</em></label>
-      ${phys?`<label class="fld" data-f="phone"><span>Телефон или Telegram</span><input name="phone" type="tel" autocomplete="tel" placeholder="+7 … или @ник"><em>Оставь телефон или ник в Telegram — менеджер свяжется по доставке.</em></label>
-      <div class="co-ship"><b>Доставка — по договорённости.</b> После оформления менеджер свяжется в течение рабочего дня и согласует способ, сроки и стоимость доставки.</div>`:''}
-      <label class="chk" data-f="agree"><input type="checkbox" name="agree"> <span>Даю согласие на обработку персональных данных по <a href="privacy.html" target="_blank">политике конфиденциальности</a></span></label>
-      <label class="chk"><input type="checkbox" name="news"> <span>Хочу получать рассылку о&nbsp;новых гайдах и&nbsp;материалах (<a href="consent.html" target="_blank">согласие на&nbsp;рассылку</a>)</span></label>
-      <p class="co-err" id="coErr" aria-live="assertive"></p>
-      <div class="co-action"><button class="gbtn gbtn--accent" type="submit">Подтвердить заказ · ${rub(Cart.total())}</button></div>
-    </form>
-    <aside class="cp-sum">
-      <h2>Твой заказ</h2>
-      <ul class="co-mini">${items.map(i=>`<li><span>${esc(i.title)}</span><span>${rub(i.price*(i.qty||1))}</span></li>`).join('')}</ul>
-      <div class="cp-sum__row cp-sum__row--total"><span>${phys?'Без доставки':'К оплате'}</span><span>${rub(Cart.total())}</span></div>
-      <a class="co-edit" href="cart.html">← Изменить корзину</a>
-    </aside>
-  </div>`;
-  const f=document.getElementById('coForm'), err=document.getElementById('coErr');
-  f.addEventListener('input',e=>{ const l=e.target.closest('[data-f]'); if(l) l.classList.remove('is-bad'); err.textContent=''; });
-  f.addEventListener('submit',e=>{
-    e.preventDefault();
-    f.querySelectorAll('.is-bad').forEach(x=>x.classList.remove('is-bad'));
-    const bad=(n,t)=>{ const l=f.querySelector(`[data-f="${n}"]`); l.classList.add('is-bad'); (l.querySelector('input')).focus(); err.textContent=t; };
-    const name=f.name.value.trim(), email=f.email.value.trim(), phone=f.phone?f.phone.value.trim():'';
-    if(!name) return bad('name','Заполни имя.');
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return bad('email','Проверь адрес почты.');
-    if(f.phone && phone.length<5) return bad('phone','Оставь телефон или Telegram.');
-    if(!f.agree.checked) return bad('agree','Нужно согласие на обработку данных.');
-    const list=Cart.get();
-    const order={num:'AR-'+String(Date.now()).slice(-6), name, email, phone, newsletter:f.news.checked,
-      delivery: list.some(isPhys)?'по согласованию с менеджером':'не нужна', items:list, total:Cart.total(), date:new Date().toISOString()};
-    let all=[]; try{ all=JSON.parse(localStorage.getItem(ORD_KEY)||'[]'); }catch(er){}
-    all.push(order); try{ localStorage.setItem(ORD_KEY, JSON.stringify(all)); sessionStorage.setItem('ar_last_order', JSON.stringify(order)); }catch(er){}
-    /* Здесь можно отправить заказ себе: Formspree, Telegram-бот или форма Tilda */
-    box.dataset.done='1';
-    try{ localStorage.setItem(CART_KEY,'[]'); }catch(er){} renderCount(false);
-    done(order); window.scrollTo(0,0);
-  });
-}
-function done(o){
-  const phys=o.items.some(isPhys), egypt=o.items.some(i=>i.id==='guide-eg'), pending=o.items.some(i=>!isPhys(i)&&i.id!=='guide-eg');
-  const pdf=encodeURIComponent('гайд_Африка_рядом_Египет.pdf')+'?v=0d0c20ca3c';
-  box.dataset.done='1';
-  box.innerHTML=`<div class="co-done"><span class="co-done__num">Заказ ${esc(o.num)}</span>
-    <h1>Спасибо, ${esc(o.name)}! Заказ принят</h1>
-    
-    ${egypt?`<section style="padding:20px 0;margin:12px 0 20px;border-bottom:1px solid #ddd"><h2>Твой гайд по Египту готов!</h2><p>Африка рядом · PDF · 662 КБ</p><a class="gbtn gbtn--accent" href="egypt-guide.html">Открыть гайд →</a><a class="gbtn" href="${pdf}" download="гайд_Африка_рядом_Египет.pdf">Скачать PDF ↓</a></section>`:''}
-    <ol>${pending?'<li>Остальные цифровые материалы пока готовятся.</li>':''}${phys?'<li>Доставка физических товаров пока недоступна.</li>':''}<li>Если что-то пойдёт не так — напиши нам в <a href="contacts.html">«Контактах»</a>, номер заказа: ${esc(o.num)}.</li></ol>
-    <ul class="co-mini">${o.items.map(i=>`<li><span>${esc(i.title)}</span><span>${rub(i.price*(i.qty||1))}</span></li>`).join('')}</ul>
-    <div class="cp-sum__row cp-sum__row--total" style="margin-bottom:24px"><span>Итого</span><span>${rub(o.total)}</span></div>
-    <a class="gbtn" href="checklists.html">Чек-листы к поездке</a><a class="gbtn" href="index.html">На главную</a></div>`;
-}
-renderCount(false); draw();
-
-  </script>
+  
   <script src="js/main.js?v=202612131935"></script>
 </body>
 </html>

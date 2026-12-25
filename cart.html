@@ -489,20 +489,16 @@ button,input{font:inherit;color:inherit}
 <main class="gp">
   <section class="cp">
     <div class="wrap">
-      <h1>Корзина</h1>
-      <p class="cp__lead" id="cpLead">&nbsp;</p>
-      <div id="cpBox"></div>
-      <div class="cp-up" id="cpUp" hidden>
-        <h2>Добавить к&nbsp;заказу</h2>
-        <p class="cp-up__lead" id="cpUpLead">Что ещё может пригодиться</p>
-        <div class="cp-up__grid" id="cpUpGrid"></div>
-      </div>
+      
+      
+      <div id="cpBox"><section style="padding:32px 0"><h1>Продажи пока не открыты</h1><p>Мы готовим каталог и собираем интерес. Оформление заказа и оплата временно недоступны.</p><p><a class="btn btn--accent" href="shop.html">Посмотреть каталог</a></p></section></div>
+      
     </div>
   </section>
 </main>
 
 
-<div class="toast" id="toast" role="status"><span id="toastText"></span><a href="cart.html">В корзину</a></div>
+
 
 
   <!-- ===== ПОДВАЛ (общий для всех страниц) ===== -->
@@ -598,106 +594,7 @@ button,input{font:inherit;color:inherit}
     </div>
   </footer>
 
-  <script>
-
-const CART_KEY = 'ar_cart';
-const Cart = {
-  get(){ try{ return JSON.parse(localStorage.getItem(CART_KEY)) || []; }catch(e){ return []; } },
-  set(items){ try{ localStorage.setItem(CART_KEY, JSON.stringify(items)); }catch(e){} renderCount(true); render(); },
-  add(item){ const items = Cart.get(); if(items.some(i=>i.id===item.id)) return false; items.push(item); Cart.set(items); return true; },
-  remove(id){ Cart.set(Cart.get().filter(i=>i.id!==id && i.id!=='desc-'+id)); },
-  has(id){ return Cart.get().some(i=>i.id===id); },
-  total(){ return Cart.get().reduce((s,i)=>s+i.price*(i.qty||1),0); }
-};
-const rub = n => n.toLocaleString('ru-RU') + ' ₽';
-const esc = t => String(t==null?'':t).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const isPhys = i => i.type==='art' || i.type==='book';
-function renderCount(bump){
-  const n = Cart.get().reduce((s,i)=>s+(i.qty||1),0);
-  document.querySelectorAll('[data-cart-count]').forEach(el=>{
-    el.textContent = n>99 ? '99+' : n; el.hidden = n===0;
-    if(bump && n>0){ el.classList.remove('is-bump'); void el.offsetWidth; el.classList.add('is-bump'); }
-  });
-}
-let toastT;
-function showToast(t){ document.getElementById('toastText').textContent=t; const el=document.getElementById('toast'); const b=el.querySelector('a'); if(b) b.hidden=true; el.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),3000); }
-window.addEventListener('storage', e=>{ if(e.key===CART_KEY){ renderCount(false); render(); } });
-
-/* к каким предметам можно добавить культурологическое описание (+199 ₽) */
-const DESC_FOR = {'art-mask-fang-ngil':'Маска нгиль, Фанг','art-mask-punu-okuyi':'Маска окуйи, Пуну'};
-/* что предлагаем добавить: то, чего ещё нет в корзине */
-const CATALOG = [
-  {id:'book-matisse-morocco', title:'Кёлер. Матисс в Марокко', sub:'Книга · 1 200 ₽', price:1200, type:'book', img:'img/shop/book-matisse.webp', why:'guide-ma'},
-  {id:'book-mirimanov', title:'Мириманов. Искусство тропической Африки', sub:'Книга, букинистика · 2 500 ₽', price:2500, type:'book', img:'img/shop/book-mirimanov.webp'},
-  {id:'art-mask-punu-okuyi', title:'Маска окуйи, Пуну', sub:'Арт-объект · 32 000 ₽', price:32000, type:'art', img:'img/shop/mask-punu-okuyi.webp'},
-  {id:'art-mask-fang-ngil', title:'Маска нгиль, Фанг', sub:'Арт-объект · 39 000 ₽', price:39000, type:'art', img:'img/shop/mask-fang-ngil.webp'}
-];
-const word = n => { const a=n%10,b=n%100; return a===1&&b!==11?'товар':(a>=2&&a<=4&&(b<12||b>14)?'товара':'товаров'); };
-function ph(i){
-  if(i.img) return `<div class="cp-item__ph is-img"><img src="${esc(i.img)}" alt="" loading="lazy"></div>`;
-  if(i.id.indexOf('guide-')===0) return `<div class="cp-item__ph cp-item__ph--guide">Гайд</div>`;
-  return `<div class="cp-item__ph cp-item__ph--service"></div>`;
-}
-function tag(i){ return i.id.indexOf('guide-')===0 ? 'Гайд · файл на почту' : i.type==='book' ? 'Книга · доставка' : i.type==='art' ? 'Арт-объект · доставка' : i.type==='service' ? 'Дополнение' : ''; }
-function render(){
-  const items = Cart.get(), main = items.filter(i=>i.id.indexOf('desc-')!==0), box = document.getElementById('cpBox');
-  const n = items.reduce((s,i)=>s+(i.qty||1),0);
-  document.getElementById('cpLead').textContent = n ? `${n} ${word(n)} — проверь, всё ли на месте, и переходи к оформлению.` : '';
-  if(!items.length){
-    box.innerHTML = `<div class="cp-empty"><p>В корзине пока ничего нет.</p>
-      <a class="gbtn gbtn--accent" href="shop.html#builder">Гайды по странам</a><a class="gbtn" href="shop.html#art">Арт-объекты и книги</a></div>`;
-  } else {
-    const hasDesc = id => items.some(x=>x.id==='desc-'+id);
-    const phys = items.some(isPhys);
-    box.innerHTML = `<div class="cp__grid">
-      <div class="cp-list">${main.map(i=>`
-        <div class="cp-item">
-          ${ph(i)}
-          <div class="cp-item__info"><b>${esc(i.title)}</b>${i.sub?`<small>${esc(i.sub)}</small>`:''}<span class="cp-item__tag">${tag(i)}</span>
-            ${DESC_FOR[i.id] ? `<label class="cp-item__opt"><input type="checkbox" data-desc="${i.id}" ${hasDesc(i.id)?'checked':''}> Культурологическое описание <b>+199&nbsp;₽</b></label>` : ''}
-          </div>
-          <div class="cp-item__side"><span class="cp-item__price">${rub(i.price*(i.qty||1))}</span><button class="cp-item__rm" type="button" data-rm="${i.id}">Удалить</button></div>
-        </div>`).join('')}
-      </div>
-      <aside class="cp-sum">
-        <h2>Итого</h2>
-        ${main.map(i=>`<div class="cp-sum__row"><span>${esc(i.title)}</span><span>${rub(i.price*(i.qty||1))}</span></div>`).join('')}
-        ${items.filter(i=>i.id.indexOf('desc-')===0).map(i=>`<div class="cp-sum__row"><span>${esc(i.title)}</span><span>${rub(i.price)}</span></div>`).join('')}
-        <div class="cp-sum__row cp-sum__row--total"><span>${phys?'Без доставки':'К оплате'}</span><span>${rub(Cart.total())}</span></div>
-        <p class="cp-sum__note">${phys?'Доставку арт-объектов и книг согласует менеджер после оформления. ':''}${items.some(i=>!isPhys(i))?'Гайды придут файлом на почту.':''}</p>
-        <a class="gbtn gbtn--accent" href="checkout.html">Перейти к оформлению</a>
-        <a class="cp-sum__back" href="shop.html">Продолжить покупки</a>
-      </aside>
-    </div>`;
-    box.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{ Cart.remove(b.dataset.rm); showToast('Убрали из корзины'); });
-    box.querySelectorAll('[data-desc]').forEach(cb=>cb.onchange=()=>{
-      const id=cb.dataset.desc;
-      if(cb.checked) Cart.add({id:'desc-'+id, title:'Культурологическое описание: '+DESC_FOR[id], price:199, type:'service'});
-      else Cart.set(Cart.get().filter(x=>x.id!=='desc-'+id));
-    });
-  }
-  renderUp(items);
-}
-/* «Добавить к заказу»: в корзине гайд — сначала гайд о том, как смотреть искусство (скоро), и книга под страну */
-function renderUp(items){
-  const up=document.getElementById('cpUp'), grid=document.getElementById('cpUpGrid');
-  if(!items.length){ up.hidden=true; return; }
-  const ids=items.map(i=>i.id), hasGuide=ids.some(id=>id.indexOf('guide-')===0);
-  const cards=[];
-  if(hasGuide) cards.push(`<div class="cp-card"><div class="cp-card__ph cp-card__ph--soon"><i></i><i></i><i></i></div>
-    <div class="cp-card__info"><b>Гайд «Как смотреть непонятное искусство»</b><small>Скоро · для поездки и музеев</small>
-    <button class="cp-card__btn" type="button" data-soon>Хочу, когда выйдет</button></div></div>`);
-  const pool=CATALOG.filter(p=>!ids.includes(p.id)).sort((a,b)=>(b.why&&ids.includes(b.why))-(a.why&&ids.includes(a.why)));
-  pool.slice(0, 3-cards.length).forEach(p=>cards.push(`<div class="cp-card"><div class="cp-card__ph"><img src="${p.img}" alt="" loading="lazy"></div>
-    <div class="cp-card__info"><b>${esc(p.title)}</b><small>${esc(p.sub)}</small><button class="cp-card__btn" type="button" data-up="${p.id}">Добавить</button></div></div>`));
-  document.getElementById('cpUpLead').textContent = hasGuide ? 'К гайду для поездки — чтобы лучше понимать то, что увидишь' : 'Что ещё может пригодиться';
-  grid.innerHTML=cards.join(''); up.hidden=!cards.length;
-  grid.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{ const p=CATALOG.find(x=>x.id===b.dataset.up); Cart.add({id:p.id,title:p.title,price:p.price,type:p.type,img:p.img,qty:1}); showToast('Добавили в корзину'); });
-  const s=grid.querySelector('[data-soon]'); if(s) s.onclick=()=>{ if(window.arRequest) window.arRequest.open({kind:'culture', text:'Гайд «Как смотреть непонятное искусство»'}); };
-}
-renderCount(false); render();
-
-  </script>
+  
   <script src="js/main.js?v=202612131935"></script>
 </body>
 </html>

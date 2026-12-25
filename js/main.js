@@ -93,189 +93,45 @@
   window.addEventListener('pageshow', function () { close(); });
 })();
 
-/* ===== Корзина =====
-   Товары хранятся в браузере посетителя (localStorage, ключ ar_cart), поэтому корзина
-   общая для всех страниц сайта и не пропадает при переходах.
-
-   Кнопка «В корзину» на любой странице:
-   <button type="button" class="btn btn--gold"
-           data-add-to-cart data-id="checklist-senegal"
-           data-title="Чек-лист по Сенегалу" data-price="990" data-type="checklist">В корзину</button>
-   data-type: checklist (чек-лист) или art (предмет искусства).
-   Из скрипта: ArCart.add({id, title, price, type}), ArCart.remove(id), ArCart.items(), ArCart.count() */
-window.ArCart = (function () {
-  var KEY = 'ar_cart';
-  var memory = []; /* запасной вариант, если браузер не даёт хранить данные */
-
-  function items() {
-    try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return memory.slice(); }
+/* Продажи временно закрыты: каталог показывает интерес, не принимает заказы. */
+window.ArCart = (function(){
+  function render(){
+    document.querySelectorAll('[data-cart-link]').forEach(function(a){ a.hidden=true; a.style.display='none'; });
+    document.querySelectorAll('[data-cart-count]').forEach(function(a){ a.hidden=true; a.textContent='0'; });
+    document.querySelectorAll('[data-add-to-cart]').forEach(function(b){ b.textContent='Мне интересно'; });
   }
-  function save(list) {
-    memory = list;
-    try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {}
-    render(true);
-  }
-  function count() { return items().reduce(function (s, it) { return s + (it.qty || 1); }, 0); }
-
-  function add(item) {
-    var list = items(), found = null;
-    list.forEach(function (it) { if (it.id === item.id) found = it; });
-    /* чек-листы и арт-объекты (каждый в единственном экземпляре) второй раз не добавляем */
-    if (found) { if (item.type === 'multi') found.qty = (found.qty || 1) + 1; }
-    else list.push({ id: item.id, title: item.title, price: +item.price || 0, type: item.type || 'art', img: item.img || '', qty: 1 });
-    save(list);
-    return found && item.type !== 'multi' ? 'already' : 'added';
-  }
-  function remove(id) { save(items().filter(function (it) { return it.id !== id; })); }
-  function clear() { save([]); }
-
-  function word(n) {
-    var m10 = n % 10, m100 = n % 100;
-    if (m10 === 1 && m100 !== 11) return 'товар';
-    if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return 'товара';
-    return 'товаров';
-  }
-  function render(bump) {
-    var n = count();
-    document.querySelectorAll('[data-cart-count]').forEach(function (el) {
-      el.textContent = n > 99 ? '99+' : n;
-      el.hidden = n === 0;
-      if (bump && n > 0) { el.classList.remove('is-bump'); void el.offsetWidth; el.classList.add('is-bump'); }
-    });
-    document.querySelectorAll('[data-cart-link]').forEach(function (a) {
-      a.setAttribute('aria-label', n ? 'Корзина: ' + n + ' ' + word(n) : 'Корзина: товаров нет');
-    });
-  }
-
-  /* кнопки «В корзину» */
-  document.addEventListener('click', function (e) {
-    var btn = e.target.closest('[data-add-to-cart]');
-    if (!btn) return;
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-add-to-cart]'); if(!b)return;
     e.preventDefault();
-    var res = add({ id: btn.dataset.id, title: btn.dataset.title, price: btn.dataset.price, type: btn.dataset.type, img: btn.dataset.img }); /* img — превью в корзине */
-    var text = btn.dataset.label || btn.textContent;
-    btn.dataset.label = text;
-    btn.textContent = res === 'already' ? 'Уже в корзине' : 'Добавлено ✓';
-    clearTimeout(btn._t);
-    btn._t = setTimeout(function () { btn.textContent = text; }, 1600);
+    if(window.arRequest) window.arRequest.open({kind:'interest',text:'Интересует: '+(b.dataset.title||'товар каталога')});
   });
-
-  /* если корзину поменяли в другой вкладке — обновляем счётчик и здесь */
-  window.addEventListener('storage', function (e) { if (e.key === KEY) render(false); });
-  /* при возврате кнопкой «Назад» страница может прийти из кэша — пересчитываем */
-  window.addEventListener('pageshow', function () { render(false); });
-
-  render(false);
-  return { items: items, add: add, remove: remove, clear: clear, count: count };
+  window.addEventListener('pageshow',render);
+  render();
+  return {items:function(){return [];}, count:function(){return 0;}, add:function(){return 'disabled';}, remove:function(){}, clear:function(){}};
 })();
-
-/* Подписка: пока без сервера, только сообщение.
-   Чтобы письма реально приходили, подключите Formspree:
-   в index.html укажите action="https://formspree.io/f/ВАШ_КОД" и удалите этот обработчик. */
-(function () {
-  var form = document.getElementById('subscribe');
-  if (!form) return;
-  var input = form.querySelector('input[type=email]');
-  var ok = form.querySelector('.subscribe__ok');
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim())) {
-      ok.textContent = 'Проверь адрес почты';
-      input.focus();
-      return;
-    }
-    ok.textContent = 'Спасибо! Напишем, как только появится новое.';
-    form.reset();
-  });
+(function(){
+  var f=document.getElementById('subscribe');
+  if(f){f.addEventListener('submit',function(e){e.preventDefault();}); f.hidden=true;f.style.display='none';}
+  var box=document.getElementById('news'), form=document.getElementById('newsForm'), done=document.getElementById('newsDone');
+  if(!box||!form)return;
+  form.addEventListener('submit',function(e){e.preventDefault();});form.hidden=true;form.style.display='none';
+  if(done){done.hidden=true;done.style.display='none';}
+  var lead=box.querySelector('.news__lead'), title=box.querySelector('.news__title');
+  if(title)title.textContent='Новости «Африка рядом»';
+  if(lead){lead.textContent='Рассылка готовится. Пока новости проекта доступны в Telegram. ';
+    var a=document.createElement('a');a.href='https://t.me/africanearby';a.target='_blank';a.rel='noopener';a.textContent='Открыть Telegram';lead.appendChild(a);}
 })();
-
-/* Рассылка в подвале: конверт открывается, письмо подпрыгивает, после подписки улетает */
+/* Запрос интереса: локальный черновик, без отправки и хранения. */
 (function () {
-  var box = document.getElementById('news');
-  var form = document.getElementById('newsForm');
-  if (!box || !form) return;
-  var input = document.getElementById('newsEmail');
-  var msg = document.getElementById('newsMsg');
-  var done = document.getElementById('newsDone');
-  var doneText = document.getElementById('newsDoneText');
-  var KEY = 'ar_news';
-  var NAMES = { travel: 'путешествия', art: 'искусство', exhibitions: 'выставки' };
-  var valid = function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()); };
-  var hint = 'Конверт уже ждёт — осталось вписать адрес.';
-
-  function topics() {
-    return [].slice.call(form.querySelectorAll('input[name=topic]:checked')).map(function (c) { return NAMES[c.value]; });
-  }
-  /* Нет нужной страны или темы — ссылка на «Запрос гайда» (окно ниже, window.arRequest) */
-  var ask = document.createElement('p');
-  ask.className = 'news__ask';
-  ask.innerHTML = 'Нет гайда по нужной стране? <button type="button" class="news__ask-btn">Оставь запрос</button> — учтём пожелания и напишем, когда он выйдет.';
-  ask.querySelector('button').addEventListener('click', function () { if (window.arRequest) window.arRequest.open({}); });
-  (box.querySelector('.news__text') || box).appendChild(ask);
-  function bump() { box.classList.remove('is-bump'); void box.offsetWidth; box.classList.add('is-bump'); }
-  function showDone(list, email) {
-    form.hidden = true; done.hidden = false;
-    var about = list && list.length ? 'про ' + list.join(', ') : 'обо всём понемногу';
-    var to = email ? ' на ' + email : '';
-    doneText.textContent = 'Будем писать ' + about + to + '. Первое письмо прилетит, как только выйдет новый гайд.';
-  }
-
-  input.addEventListener('focus', function () { box.classList.add('is-open'); });
-  input.addEventListener('blur', function () { if (!input.value) box.classList.remove('is-open'); });
-  input.addEventListener('input', function () {
-    box.classList.add('is-open');
-    msg.classList.toggle('is-ok', valid(input.value));
-    msg.textContent = !input.value ? hint : valid(input.value) ? 'Адрес подходит — можно отправлять!' : 'Пишем адрес…';
-  });
-  form.addEventListener('change', function (e) {
-    if (e.target.name !== 'topic') return;
-    bump();
-    var t = topics();
-    msg.classList.remove('is-ok');
-    msg.textContent = t.length ? 'В письме будет: ' + t.join(', ') + '.' : 'Ничего не выбрано — пришлём обо всём понемногу.';
-  });
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    if (!valid(input.value)) {
-      box.classList.remove('is-error'); void box.offsetWidth; box.classList.add('is-error');
-      msg.classList.remove('is-ok'); msg.textContent = 'Кажется, в адресе опечатка — проверь, пожалуйста.';
-      input.focus(); return;
-    }
-    var email = input.value.trim(), t = topics();
-    box.classList.remove('is-open', 'is-error'); box.classList.add('is-sent');
-    try { localStorage.setItem(KEY, JSON.stringify({ email: email, topics: t })); } catch (err) {}
-    setTimeout(function () { showDone(t, email); }, 700);
-    /* Чтобы письма реально приходили, подключите сервис рассылок (например, Formspree или Unisender) — здесь отправьте email и темы */
-  });
-  document.getElementById('newsAgain').addEventListener('click', function () {
-    try { localStorage.removeItem(KEY); } catch (err) {}
-    box.classList.remove('is-sent'); done.hidden = true; form.hidden = false;
-    form.reset(); msg.classList.remove('is-ok'); msg.textContent = 'Впиши адрес друга — пришлём и ему.'; input.focus();
-  });
-
-  /* если уже подписались на другой странице — сразу показываем «спасибо» */
-  try {
-    var saved = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if (saved && saved.email) { box.classList.add('is-sent'); showDone(saved.topics, saved.email); }
-  } catch (err) {}
-})();
-
-/* ================= Запрос гайда =================
-   Окно, которое открывается там, где человек не нашёл нужного: страна без гайда (поиск, карта),
-   разделы «Скоро». Страны + пожелание своими словами + почта. Запросы сохраняются в браузере
-   (localStorage 'ar_requests'); чтобы они приходили тебе, подключи Formspree или Telegram-бота в submit.
-   Открыть из любого места: window.arRequest.open({ countries: ['Судан'], kind: 'travel' | 'culture' | 'articles' }) */
-(function () {
-  var KEY = 'ar_requests';
+  /* Черновики не отправляются и не сохраняются без подключённого сервиса. */
   var ALL = ['Алжир','Ливия','Судан','Тунис','Бенин','Буркина-Фасо','Кабо-Верде','Кот-д’Ивуар','Гамбия','Гана','Гвинея','Гвинея-Бисау','Либерия','Мали','Мавритания','Нигер','Нигерия','Сенегал','Сьерра-Леоне','Того','Ангола','Камерун','ЦАР','Чад','Республика Конго','ДР Конго','Экваториальная Гвинея','Габон','Сан-Томе и Принсипи','Бурунди','Коморы','Джибути','Эритрея','Эфиопия','Кения','Мадагаскар','Малави','Маврикий','Мозамбик','Руанда','Сейшелы','Сомали','Южный Судан','Уганда','Замбия','Зимбабве','Ботсвана','Эсватини','Лесото','Намибия','ЮАР','Египет','Марокко','Танзания'].sort(function (a, b) { return a.localeCompare(b, 'ru'); });
   var KIND = {
-    travel:   { title: 'Какой гайд тебе нужен?', lead: 'Напишем, когда он выйдет, и учтём твои пожелания.', need: true, label: 'Страны' },
+    travel:   { title: 'Какой гайд тебе нужен?', lead: 'Гайд готовится. Подготовь сообщение о том, что тебе интересно.', need: true, label: 'Страны' },
     culture:  { title: 'Какой гайд о культуре тебе интересен?', lead: 'Традиции, искусство, повседневная жизнь — расскажи, что хочется понять.', need: false, label: 'Страны (можно не выбирать)' },
-    articles: { title: 'О чём написать статью?', lead: 'Страна, тема, вопрос — напишем и пришлём, когда статья выйдет.', need: false, label: 'Страны (можно не выбирать)' }
+    interest: { title: 'Что тебя заинтересовало?', lead: 'Продажи пока не открыты. Подготовь сообщение о пожелании. Автоматическая отправка пока не подключена.', need: false, label: 'Страны (необязательно)' },
+    articles: { title: 'О чём написать статью?', lead: 'Страна, тема, вопрос — подготовь своё пожелание.', need: false, label: 'Страны (можно не выбирать)' }
   };
   var fix = function (n) { return String(n).replace(/'/g, '’'); };
-  var load = function () { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } };
-  var valid = function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()); };
   var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
 
   var el = document.createElement('div');
@@ -286,23 +142,20 @@ window.ArCart = (function () {
     '<div class="rq__box">' +
       '<button class="rq__x" type="button" data-rq-close aria-label="Закрыть">×</button>' +
       '<form class="rq__form" novalidate>' +
-        '<p class="rq__kicker">Запрос гайда</p>' +
+        '<p class="rq__kicker">Интерес к проекту</p>' +
         '<h2 class="rq__title" id="rqTitle"></h2>' +
         '<p class="rq__lead"></p>' +
         '<div class="rq__field"><span class="rq__label" id="rqCLabel"></span>' +
           '<div class="rq__chips" aria-live="polite"></div>' +
           '<select class="rq__add" aria-labelledby="rqCLabel"><option value="">+ Добавить страну</option>' +
             ALL.map(function (n) { return '<option>' + n + '</option>'; }).join('') + '</select></div>' +
-        '<label class="rq__field"><span class="rq__label">Чего ты ждёшь от гайда? <small>можно коротко</small></span>' +
+        '<label class="rq__field"><span class="rq__label">Что тебе интересно? <small>можно коротко</small></span>' +
           '<textarea name="text" rows="3" maxlength="600" placeholder="Например: еду с детьми, хочу на рынки и в мастерские, бюджет небольшой"></textarea></label>' +
-        '<label class="rq__field"><span class="rq__label">Почта</span>' +
-          '<input name="email" type="email" autocomplete="email" placeholder="name@example.ru"></label>' +
-        '<label class="rq__consent"><input name="agree" type="checkbox"> <span>Даю согласие на обработку персональных данных по <a href="privacy.html" target="_blank">политике конфиденциальности</a></span></label>' +
         '<p class="rq__err" aria-live="assertive"></p>' +
-        '<button class="rq__send" type="submit">Отправить запрос</button>' +
+        '<button class="rq__send" type="submit">Подготовить сообщение</button>' +
       '</form>' +
-      '<div class="rq__done" hidden><p class="rq__kicker">Готово</p><h2 class="rq__title">Запрос принят</h2><p class="rq__lead" id="rqDoneText"></p>' +
-        '<button class="rq__send" type="button" data-rq-close>Хорошо</button></div>' +
+      '<div class="rq__done" hidden><p class="rq__kicker">Готово</p><h2 class="rq__title">Сообщение подготовлено</h2><p class="rq__lead" id="rqDoneText"></p>' +
+        '<textarea id="rqDraft" rows="4" readonly aria-label="Текст сообщения" style="width:100%;margin:12px 0"></textarea><button class="rq__send" id="rqCopy" type="button">Скопировать текст</button><p><a href="https://t.me/africanearby" target="_blank" rel="noopener">Открыть Telegram проекта</a></p><button class="rq__send" type="button" data-rq-close>Закрыть</button></div>' +
     '</div>';
   document.body.appendChild(el);
 
@@ -328,10 +181,8 @@ window.ArCart = (function () {
     form.querySelector('.rq__title').textContent = k.title;
     form.querySelector('.rq__lead').textContent = k.lead;
     el.querySelector('#rqCLabel').textContent = k.label;
-    form.reset(); err.textContent = '';
+    form.reset(); err.textContent = ''; el.querySelector('#rqCopy').textContent='Скопировать текст';
     [].forEach.call(form.querySelectorAll('.is-bad'), function (x) { x.classList.remove('is-bad'); });
-    try { var n = JSON.parse(localStorage.getItem('ar_news') || 'null'); if (n && n.email) form.email.value = n.email; } catch (e) {}
-    var last = load().slice(-1)[0]; if (last && last.email && !form.email.value) form.email.value = last.email;
     if (opts.text) form.text.value = opts.text;
     drawChips();
     form.hidden = false; done.hidden = true;
@@ -366,27 +217,23 @@ window.ArCart = (function () {
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     [].forEach.call(form.querySelectorAll('.is-bad'), function (x) { x.classList.remove('is-bad'); });
-    var k = KIND[state.kind], text = form.text.value.trim(), email = form.email.value.trim();
+    var k = KIND[state.kind], text = form.text.value.trim();
     if (k.need && !state.countries.length) return bad(add, 'Выбери хотя бы одну страну.');
     if (!k.need && !state.countries.length && text.length < 3) return bad(form.text, 'Выбери страну или напиши пару слов о том, что интересно.');
-    if (!email) return bad(form.email, 'Оставь почту — туда придёт ответ.');
-    if (!valid(email)) return bad(form.email, 'Кажется, в адресе опечатка — проверь, пожалуйста.');
-    if (!form.agree.checked) return bad(form.agree, 'Нужно согласие на обработку данных.');
-    var item = { kind: state.kind, countries: state.countries.slice(), text: text, email: email, date: new Date().toISOString() };
-    var list = load(); list.push(item);
-    try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (er) {}
-    /* Здесь можно отправить запрос себе: fetch('https://formspree.io/f/…', { method: 'POST', body: JSON.stringify(item) }) */
-    var what = item.countries.length ? (item.countries.length > 1 ? 'выйдут гайды: ' : 'выйдет гайд: ') + item.countries.join(', ') : 'выйдет материал на эту тему';
-    if (state.kind === 'articles') what = item.countries.length ? 'выйдут статьи: ' + item.countries.join(', ') : 'выйдет статья на эту тему';
-    el.querySelector('#rqDoneText').textContent = 'Напишем на ' + email + ', когда ' + what + '.' + (text ? ' Пожелание тоже учтём.' : '');
-    form.hidden = true; done.hidden = false;
-    done.querySelector('button').focus();
-    document.dispatchEvent(new CustomEvent('ar:requested', { detail: item }));
+    var draft = [k.title, state.countries.length ? 'Страны: '+state.countries.join(', ') : '', text].filter(Boolean).join('\n');
+    el.querySelector('#rqDraft').value=draft;
+    el.querySelector('#rqDoneText').textContent='Запрос не отправлен автоматически. Скопируй текст; связаться с проектом можно через Telegram, если там доступна отправка сообщений.';
+    form.hidden=true; done.hidden=false; done.querySelector('button').focus();
   });
 
+  el.querySelector('#rqCopy').addEventListener('click',function(){
+    var t=el.querySelector('#rqDraft');t.select();
+    if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t.value).then(function(){el.querySelector('#rqCopy').textContent='Скопировано';},function(){t.focus();t.select();});
+    else {try {if(document.execCommand('copy'))el.querySelector('#rqCopy').textContent='Скопировано';}catch(e){}}
+  });
   window.arRequest = {
     open: open,
-    has: function (name) { name = fix(name); return load().some(function (r) { return r.countries.indexOf(name) > -1; }); }
+    has: function () { return false; }
   };
   /* старое событие с карты и из поиска страны — открывает окно с этой страной */
   document.addEventListener('ar:wish', function (e) { if (e.detail && e.detail.name) open({ countries: [e.detail.name], kind: 'travel' }); });

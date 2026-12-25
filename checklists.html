@@ -973,9 +973,9 @@ function ckItems(type, cid){
 /* ================= КОРЗИНА (общая для всех страниц сайта) ================= */
 const CART_KEY = 'ar_cart';
 const Cart = {
-  get(){ try{ return JSON.parse(localStorage.getItem(CART_KEY)) || []; }catch(e){ return []; } },
-  set(items){ try{ localStorage.setItem(CART_KEY, JSON.stringify(items)); }catch(e){} renderCount(true); renderCart(); },
-  add(item){ const items = Cart.get(); if(items.some(i=>i.id===item.id)) return false; items.push(item); Cart.set(items); return true; },
+  get(){ return []; },
+  set(items){},
+  add(item){ return false; },
   remove(id){ Cart.set(Cart.get().filter(i=>i.id!==id && i.id!=='desc-'+id)); }, /* вместе с маской убираем и её описание */
   has(id){ return Cart.get().some(i=>i.id===id); },
   total(){ return Cart.get().reduce((s,i)=>s+i.price,0); }
@@ -1010,7 +1010,7 @@ function renderCart(){
   const body = document.getElementById('cartBody'), foot = document.getElementById('cartFoot');
   const items = Cart.get();
   if(!items.length){
-    body.innerHTML = '<div class="c-empty">Корзина пока пуста.<br><br><a href="shop.html#builder" class="gbtn gbtn--accent">Выбрать гайд</a></div>';
+    body.innerHTML = '<div class="c-empty">Продажи пока не открыты.<br><br><a href="shop.html#builder" class="gbtn gbtn--accent">Выбрать гайд</a></div>';
     foot.innerHTML = ''; return;
   }
   /* Культурологическое описание (+199 ₽) — дополнительная опция к маскам, выбирается прямо в корзине */
@@ -1047,22 +1047,7 @@ function renderCart(){
   document.getElementById('orderForm').onsubmit = submitOrder;
 }
 
-function submitOrder(e){
-  e.preventDefault();
-  const f = e.target, email = f.email.value.trim(), name = f.name.value.trim();
-  if(!name){ f.name.focus(); return; }
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ f.email.focus(); f.email.style.borderColor='#C80B83'; return; }
-  if(f.phone && f.phone.value.trim().length<5){ f.phone.focus(); f.phone.style.borderColor='#C80B83'; return; }
-  if(!f.agree.checked){ f.agree.focus(); return; }
-  // Здесь будет отправка заказа (оплата / форма Tilda / Telegram-бот)
-  const items = Cart.get(), phys = items.some(i=>i.type==='art' || i.type==='book'), digital = items.some(i=>!(i.type==='art' || i.type==='book'));
-  const order = {name, email, phone: f.phone ? f.phone.value.trim() : '', delivery: phys ? 'по согласованию с менеджером' : 'не нужна', newsletter:f.news.checked, items, total:Cart.total(), date:new Date().toISOString()};
-  console.log('Заказ:', order);
-  Cart.set([]);
-  document.getElementById('cartFoot').innerHTML = '';
-  const msg = (digital ? `Файлы придут на ${email}.` : '') + (phys ? ` Менеджер свяжется с тобой в течение рабочего дня, чтобы согласовать доставку.` : '');
-  document.getElementById('cartBody').innerHTML = `<div class="done"><h3>Спасибо, ${name}!</h3><p>Заказ принят. ${msg}</p><br><button class="gbtn" type="button" data-cart-close>Продолжить</button></div>`;
-}
+function submitOrder(e){ e.preventDefault(); closeCart(); }
 
 /* ---------- Toast ---------- */
 let toastT;
@@ -1177,7 +1162,7 @@ function cpickInit(chipsWrap, radioPrefix, below){
       chipsWrap.querySelectorAll('input[type=radio]:checked').forEach(r=>{ r.checked=false; });
       chipsWrap.dispatchEvent(new Event('change',{bubbles:true}));
       const asked=window.arRequest && window.arRequest.has(d.soon);
-      soon.innerHTML=`Гайда по стране «${d.soon}» пока нет. Оставь запрос — напишем, когда он выйдет, и учтём твои пожелания.<br><button class="gbtn gbtn--accent" type="button">${asked?'✓ Запрос отправлен — дополнить':'Хочу гайд: '+d.soon}</button>`;
+      soon.innerHTML=`Гайда по стране «${d.soon}» пока нет. Подготовь сообщение о том, что тебе интересно.<br><button class="gbtn gbtn--accent" type="button">${asked?'✓ Запрос отправлен — дополнить':'Хочу гайд: '+d.soon}</button>`;
       soon.hidden=false;
       const btn=soon.querySelector('button');
       btn.onclick=()=>{ if(window.arRequest) window.arRequest.open({countries:[d.soon], kind:'travel'}); };
@@ -1220,7 +1205,7 @@ function cpickInit(chipsWrap, radioPrefix, below){
     go.disabled=!(topic.value && v && !isSoon);
     if(isSoon){
       const name=v.slice(5), asked=window.arRequest && window.arRequest.has(name);
-      soon.innerHTML=`Чек-листов по стране «${name}» пока нет. Оставь запрос — напишем, когда появятся, и учтём твои пожелания.<br><button class="gbtn gbtn--accent" type="button">${asked?'✓ Запрос отправлен — дополнить':'Хочу материалы: '+name}</button>`;
+      soon.innerHTML=`Чек-листов по стране «${name}» пока нет. Подготовь сообщение о том, что тебе интересно.<br><button class="gbtn gbtn--accent" type="button">${asked?'✓ Запрос отправлен — дополнить':'Хочу материалы: '+name}</button>`;
       soon.hidden=false;
       const b=soon.querySelector('button');
       b.onclick=()=>{ if(window.arRequest) window.arRequest.open({countries:[name], kind:'travel'}); };

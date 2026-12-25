@@ -100,19 +100,7 @@
             <a class="social" href="https://t.me/africanearby" target="_blank" rel="noopener" aria-label="Написать нам в Telegram" title="Написать в Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 4.2 3.5 10.8c-1 .4-1 1.6 0 1.9l4.3 1.4 1.7 5.3c.2.7 1.1.9 1.6.4l2.4-2.3 4.4 3.3c.6.5 1.5.1 1.7-.6l2.8-13.1c.2-1-.8-1.9-1.8-1.5Zm-3.3 4.1-7.6 6.9-.3 3-1.3-4.2 8.7-5.9c.4-.3.8.1.5.2Z" fill="currentColor"/></svg></a>
           </li>
         </ul>
-        <form class="fb" id="fbForm" novalidate>
-          <label class="fb__field"><span>Сообщение</span>
-            <textarea name="message" rows="5" placeholder="Вопрос, идея, предложение о сотрудничестве…" required></textarea></label>
-          <div class="fb__row">
-            <label class="fb__field"><span>Как к тебе обращаться</span>
-              <input type="text" name="name" placeholder="Имя" autocomplete="given-name"></label>
-            <label class="fb__field"><span>Как с тобой связаться</span>
-              <input type="text" name="contact" placeholder="Email, телефон или Telegram" autocomplete="email" required></label>
-          </div>
-          <label class="fb__consent"><input type="checkbox" name="agree" required> <span>Согласна(ен) на&nbsp;обработку персональных данных по&nbsp;<a href="privacy.html" target="_blank">политике конфиденциальности</a></span></label>
-          <button class="btn btn--accent" type="submit">Отправить</button>
-          <p class="fb__msg" id="fbMsg" aria-live="polite"></p>
-        </form>
+        <p>Форма обратной связи готовится. Пока можно открыть Telegram проекта по ссылке выше.</p>
       </div>
     </section>
   </main>
@@ -210,24 +198,7 @@
     </div>
   </footer>
 
-  <script>
-  /* Форма обратной связи. Пока без сервера: показывает подтверждение.
-     Чтобы письма приходили на почту, подключите Formspree (formspree.io): укажите action="https://formspree.io/f/ВАШ_КОД" method="post" у формы и удалите preventDefault ниже. */
-  (function(){
-    var f=document.getElementById('fbForm'), msg=document.getElementById('fbMsg');
-    f.addEventListener('submit', function(e){
-      e.preventDefault();
-      var bad=function(el,t){ el.classList.add('is-bad'); el.focus(); msg.className='fb__msg is-err'; msg.textContent=t; };
-      [].forEach.call(f.querySelectorAll('.is-bad'), function(el){ el.classList.remove('is-bad'); });
-      if(f.message.value.trim().length<3) return bad(f.message,'Напиши, пожалуйста, сообщение.');
-      if(f.contact.value.trim().length<4) return bad(f.contact,'Оставь email, телефон или Telegram — иначе мы не сможем ответить.');
-      if(!f.agree.checked){ f.agree.focus(); msg.className='fb__msg is-err'; msg.textContent='Нужно согласие на обработку данных.'; return; }
-      msg.className='fb__msg is-ok';
-      msg.textContent='Спасибо'+(f.name.value.trim()? ', '+f.name.value.trim() : '')+'! Сообщение отправлено — ответим по указанному контакту.';
-      f.reset();
-    });
-  })();
-  </script>
+  
   <script src="js/main.js?v=202612131935"></script>
 </body>
 </html>
